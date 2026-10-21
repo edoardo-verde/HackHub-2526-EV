@@ -1,5 +1,6 @@
 public class Main {
-    public static void main() {
-        System.out.println("buonasera");
+    static void main(String[] args) {
+        int a=1;
+
     }
 }
