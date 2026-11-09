@@ -1,0 +1,14 @@
+package it.unicam.hackhub.service;
+
+import it.unicam.hackhub.model.Utente;
+
+import java.util.List;
+
+public interface IUtenteService {
+    void registraUtente(Utente utente) throws Exception;
+    void cambiaPassword(Utente utente, String vecchiaPsw, String NuovaPsw) throws Exception;
+
+    Utente getUtenteById(long id);
+    Utente getUtenteByEmail(String email);
+    List<Utente> getUtenti();
+}

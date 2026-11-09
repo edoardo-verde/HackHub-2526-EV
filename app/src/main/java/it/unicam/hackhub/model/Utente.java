@@ -2,10 +2,12 @@ package it.unicam.hackhub.model;
 
 public class Utente {
 
+    private long id;
     private String nomeCognome, username, email, password;
     private Team team;
 
     public Utente(String nomeCognome, String username, String email, String password) {
+        //TODO metodo per generare id
         this.nomeCognome = nomeCognome;
         this.username = username;
         this.email = email;
@@ -20,6 +22,7 @@ public class Utente {
         this.team = team;
     }
 
+    public long getId() {return this.id;}
 
     public String getNomeCognome() {return nomeCognome;}
     public void setNomeCognome(String nomeCognome) {this.nomeCognome = nomeCognome;}
@@ -33,7 +36,9 @@ public class Utente {
     public String getPassword() {return password;}
     public void setPassword(String password) {this.password = password;}
 
+    public Team getTeam() {return team;}
+    public void setTeam(Team team) {this.team = team;}
     public boolean hasTeam(){
-        return (team!=null) ? true : false;
+        return team!=null;
     }
 }

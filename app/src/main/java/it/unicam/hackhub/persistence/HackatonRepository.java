@@ -1,11 +1,13 @@
-package it.unicam.hackhub.model;
+package it.unicam.hackhub.persistence;
+
+import it.unicam.hackhub.model.Hackathon;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class ListaHackathon {
+public class HackatonRepository {
     private List<Hackathon> listahackathon;
-    public ListaHackathon()
+    public HackatonRepository()
     {
         this.listahackathon = new ArrayList<>();
     }
@@ -19,4 +21,6 @@ public class ListaHackathon {
     {
         return this.listahackathon;
     }
+
+    //TODO Metodo per caricare lista da database
 }
