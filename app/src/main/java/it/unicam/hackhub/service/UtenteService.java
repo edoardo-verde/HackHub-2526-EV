@@ -1,7 +1,7 @@
 package it.unicam.hackhub.service;
 
 import it.unicam.hackhub.model.Utente;
-import it.unicam.hackhub.persistence.UtenteRepository;
+import it.unicam.hackhub.repository.UtenteRepository;
 
 import java.util.List;
 

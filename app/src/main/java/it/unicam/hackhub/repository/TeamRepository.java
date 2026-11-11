@@ -1,4 +1,4 @@
-package it.unicam.hackhub.persistence;
+package it.unicam.hackhub.repository;
 
 import it.unicam.hackhub.model.Team;
 
@@ -11,6 +11,10 @@ public class TeamRepository {
         this.teams = teams;
     }
 
+    public void save(){
+        //TODO metodo per salvare lista in DB
+    }
+
     public void aggiungiTeam(Team team){
         teams.add(team);
     }
@@ -19,5 +23,4 @@ public class TeamRepository {
         return teams;
     }
 
-    //TODO Metodo per caricare lista da database
 }

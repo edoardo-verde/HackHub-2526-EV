@@ -1,4 +1,4 @@
-package it.unicam.hackhub.persistence;
+package it.unicam.hackhub.repository;
 
 import it.unicam.hackhub.model.Utente;
 

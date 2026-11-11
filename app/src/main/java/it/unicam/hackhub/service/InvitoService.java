@@ -3,7 +3,7 @@ package it.unicam.hackhub.service;
 import it.unicam.hackhub.model.Invito;
 import it.unicam.hackhub.model.StatoInvito;
 import it.unicam.hackhub.model.Utente;
-import it.unicam.hackhub.persistence.InvitoRepository;
+import it.unicam.hackhub.repository.InvitoRepository;
 
 import java.util.List;
 import java.util.stream.Collectors;

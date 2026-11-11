@@ -1,27 +1,26 @@
 package it.unicam.hackhub.model;
 
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.time.LocalDate;
 
 public class Hackathon {
-    private String nome, luogo, stato;
+    private String nome, luogo;
     private LocalDate dataSottomissione, inizioIscrizioni, scadenzaIscrizioni, dataInizio, dataFine;
     private double premioInDenaro;
-    private int dimensioneMaxTeam, idHackathon;
+    private int dimensioneMaxTeam;
     private Utente giudice, organizzatore, visitatore;
     private List<Utente> mentori;
     private List<Team> elencoTeam;
-    java.time.LocalDate dataAttuale;
-    {
-        dataAttuale = java.time.LocalDate.now();
-    }
+    private long idHackathon;
+    private StatoHackathon stato;
+    private final LocalDate dataAttuale = LocalDate.now();
 
-    public Hackathon(String nome, String luogo, String stato, LocalDate dataSottomissione, LocalDate inizioIscrizioni, LocalDate scadenzaIscrizioni, LocalDate dataInizio, LocalDate dataFine, double premioInDenaro, int dimensioneMaxTeam, Utente giudice, Utente organizzatore, Utente visitatore)
+
+    public Hackathon(String nome, String luogo, LocalDate dataSottomissione, LocalDate inizioIscrizioni, LocalDate scadenzaIscrizioni, LocalDate dataInizio, LocalDate dataFine, double premioInDenaro, int dimensioneMaxTeam, Utente giudice, Utente organizzatore, Utente visitatore)
     {
-        this.stato = stato;
-        this.idHackathon = idHackathon;
+        //TODO metodo per generare id
+        this.stato = StatoHackathon.ISCRIZIONE;
         this.nome = nome;
         this.luogo = luogo;
         this.scadenzaIscrizioni = scadenzaIscrizioni;
@@ -132,12 +131,8 @@ public class Hackathon {
         this.elencoTeam = elencoTeam;
     }
 
-    public int getIdHackathon() {
+    public long getIdHackathon() {
         return idHackathon;
-    }
-
-    public void setIdHackathon(int idHackathon) {
-        this.idHackathon = idHackathon;
     }
 
     public void aggiungiMentore(Utente mentore)
@@ -150,7 +145,7 @@ public class Hackathon {
         this.elencoTeam.add(team);
     }
 
-    public String getStato() {
+    public StatoHackathon getStato() {
         return stato;
     }
 
@@ -170,19 +165,19 @@ public class Hackathon {
         this.dataSottomissione = dataSottomissione;
     }
 
-    public void setStato(String stato) {
+    public void setStato(StatoHackathon stato) {
         if(dataAttuale.isAfter(dataInizio) && dataAttuale.isBefore(dataSottomissione))
         {
-            this.stato = StatoHackathon.CORSO.name();
+            this.stato = StatoHackathon.CORSO;
         } else if (dataAttuale.isAfter(dataFine))
         {
-            this.stato = StatoHackathon.CONCLUSO.name();
+            this.stato = StatoHackathon.CONCLUSO;
         } else if (dataAttuale.isBefore(dataInizio))
         {
-            this.stato = StatoHackathon.ISCRIZIONE.name();
+            this.stato = StatoHackathon.ISCRIZIONE;
         } else
         {
-            this.stato = StatoHackathon.VALUTAZIONE.name();
+            this.stato = StatoHackathon.VALUTAZIONE;
         }
     }
 }

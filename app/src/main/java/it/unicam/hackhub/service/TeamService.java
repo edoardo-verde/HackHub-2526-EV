@@ -2,7 +2,7 @@ package it.unicam.hackhub.service;
 
 import it.unicam.hackhub.model.Team;
 import it.unicam.hackhub.model.Utente;
-import it.unicam.hackhub.persistence.TeamRepository;
+import it.unicam.hackhub.repository.TeamRepository;
 
 public class TeamService implements ITeamService{
     private final TeamRepository teamRepository;
