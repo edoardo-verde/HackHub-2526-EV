@@ -1,11 +1,11 @@
 package it.unicam.hackhub.service;
 
-public interface SistemaPagamento {/*
+public interface IPagamentoService {/*
 
     private int importoVincita;
     private String metodoPagamento, tipoCoordinata, coordinata;
 
-    public SistemaPagamento(int importoVincita, String metodoPagamento, String tipoCoordinata, String coordinata) {
+    public IPagamentoService(int importoVincita, String metodoPagamento, String tipoCoordinata, String coordinata) {
         this.importoVincita = importoVincita;
         this.metodoPagamento = metodoPagamento;
         this.tipoCoordinata = tipoCoordinata;

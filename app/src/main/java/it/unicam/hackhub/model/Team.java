@@ -41,6 +41,10 @@ public class Team {
         componenti.remove(utente);
     }
 
+    public Hackathon getHackatonInCorso(){
+        return this.hackatonInCorso;
+    }
+
     public long getId() {return this.id;}
 
     public boolean teamImpegnato(){

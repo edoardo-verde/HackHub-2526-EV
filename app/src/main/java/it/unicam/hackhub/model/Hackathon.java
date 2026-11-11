@@ -6,10 +6,10 @@ import java.time.LocalDate;
 
 public class Hackathon {
     private String nome, luogo;
-    private LocalDate dataSottomissione, inizioIscrizioni, scadenzaIscrizioni, dataInizio, dataFine;
+    private LocalDate inizioIscrizioni, scadenzaIscrizioni, dataInizio, dataFine;
     private double premioInDenaro;
-    private int dimensioneMaxTeam;
-    private Utente giudice, organizzatore, visitatore;
+    protected int dimensioneMaxTeam;
+    private Utente giudice, organizzatore;
     private List<Utente> mentori;
     private List<Team> elencoTeam;
     private long idHackathon;
@@ -17,7 +17,7 @@ public class Hackathon {
     private final LocalDate dataAttuale = LocalDate.now();
 
 
-    public Hackathon(String nome, String luogo, LocalDate dataSottomissione, LocalDate inizioIscrizioni, LocalDate scadenzaIscrizioni, LocalDate dataInizio, LocalDate dataFine, double premioInDenaro, int dimensioneMaxTeam, Utente giudice, Utente organizzatore, Utente visitatore)
+    public Hackathon(String nome, String luogo, LocalDate inizioIscrizioni, LocalDate scadenzaIscrizioni, LocalDate dataInizio, LocalDate dataFine, double premioInDenaro, int dimensioneMaxTeam, Utente giudice, Utente organizzatore)
     {
         //TODO metodo per generare id
         this.stato = StatoHackathon.ISCRIZIONE;
@@ -30,7 +30,6 @@ public class Hackathon {
         this.dimensioneMaxTeam = dimensioneMaxTeam;
         this.giudice = giudice;
         this.organizzatore = organizzatore;
-        this.visitatore = visitatore;
         this.mentori = new ArrayList<>();
         this.elencoTeam = new ArrayList<>();
     }
@@ -107,14 +106,6 @@ public class Hackathon {
         this.organizzatore = organizzatore;
     }
 
-    public Utente getVisitatore() {
-        return visitatore;
-    }
-
-    public void setVisitatore(Utente visitatore) {
-        this.visitatore = visitatore;
-    }
-
     public List<Utente> getMentori() {
         return mentori;
     }
@@ -157,16 +148,8 @@ public class Hackathon {
         this.inizioIscrizioni = inizioIscrizioni;
     }
 
-    public LocalDate getDataSottomissione() {
-        return dataSottomissione;
-    }
-
-    public void setDataSottomissione(LocalDate dataSottomissione) {
-        this.dataSottomissione = dataSottomissione;
-    }
-
     public void setStato(StatoHackathon stato) {
-        if(dataAttuale.isAfter(dataInizio) && dataAttuale.isBefore(dataSottomissione))
+        if(dataAttuale.isAfter(dataInizio) && dataAttuale.isBefore(dataFine))
         {
             this.stato = StatoHackathon.CORSO;
         } else if (dataAttuale.isAfter(dataFine))

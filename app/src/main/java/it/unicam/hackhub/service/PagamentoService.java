@@ -1,11 +1,13 @@
 package it.unicam.hackhub.service;
 
-public class Pagamento implements SistemaPagamento {
-
-    private double importoVincita;
+public class PagamentoService implements IPagamentoService {
+    //TODO Da aggiustare in base alla struttura di un service
+    /*private double importoVincita;
     private String metodoPagamento, coordinata;
 
-    public Pagamento(double importoVincita, String metodoPagamento, String coordinata) {
+    //private final pagamentoRepository pagamentoRepository;
+
+    public PagamentoService(double importoVincita, String metodoPagamento, String coordinata) {
         this.importoVincita = importoVincita;
         this.metodoPagamento = metodoPagamento;
         this.coordinata = coordinata;
@@ -17,18 +19,19 @@ public class Pagamento implements SistemaPagamento {
         verificaMetodo();
         verificaCoordinata();
 
+        //sto pensando a cosa scrivere
 
     }
 
-    private void verificaMetodo() throws Exception {
-        if(!metodoPagamento.equals("PayPal") || !metodoPagamento.equals("Bonifico Bancario"))
-            throw new Exception(metodoPagamento + " non è un metodo di pagamento supportato. Utilizzare PayPal o Bonifico Bancario.");
+    private void verificaMetodo() {
+        if(!metodoPagamento.matches("PayPal|Bonifico Bancario"))
+            throw new IllegalArgumentException(metodoPagamento + " non è un metodo di pagamento supportato. Utilizzare PayPal o Bonifico Bancario.");
     }
 
-    private void verificaCoordinata() throws Exception {
+    private void verificaCoordinata() {
         if((metodoPagamento.equals("PayPal") && !coordinata.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"))
            || (metodoPagamento.equals("Bonifico Bancario") && !coordinata.matches("^[A-Z]{2}\\d{2}[A-Z0-9]{11,30}$")))
-            throw new Exception(coordinata + " non è una coordinata valida per " + metodoPagamento);
+            throw new IllegalArgumentException(coordinata + " non è una coordinata valida per " + metodoPagamento);
     }
 
 
@@ -39,5 +42,5 @@ public class Pagamento implements SistemaPagamento {
     public void setMetodoPagamento(String metodoPagamento) {this.metodoPagamento = metodoPagamento;}
 
     public String getCoordinata() {return coordinata;}
-    public void setCoordinata(String coordinata) {this.coordinata = coordinata;}
+    public void setCoordinata(String coordinata) {this.coordinata = coordinata;}*/
 }
