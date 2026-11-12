@@ -1,7 +1,7 @@
 package it.unicam.hackhub.repository;
 
 import it.unicam.hackhub.model.Hackathon;
-import it.unicam.hackhub.model.StatoHackathon;
+import it.unicam.hackhub.model.stato.StatoHackathon;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,5 +1,7 @@
 package it.unicam.hackhub.model;
 
+import it.unicam.hackhub.model.stato.StatoInvito;
+
 import java.time.LocalDateTime;
 
 public class Invito {

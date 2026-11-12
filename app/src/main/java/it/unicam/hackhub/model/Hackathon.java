@@ -1,5 +1,7 @@
 package it.unicam.hackhub.model;
 
+import it.unicam.hackhub.model.stato.StatoHackathon;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.time.LocalDate;
@@ -17,7 +19,7 @@ public class Hackathon {
     private final LocalDate dataAttuale = LocalDate.now();
 
 
-    public Hackathon(String nome, String luogo, LocalDate inizioIscrizioni, LocalDate scadenzaIscrizioni, LocalDate dataInizio, LocalDate dataFine, double premioInDenaro, int dimensioneMaxTeam, Utente giudice, Utente organizzatore)
+    public Hackathon(String nome, String luogo, LocalDate inizioIscrizioni, LocalDate scadenzaIscrizioni, LocalDate dataInizio, LocalDate dataFine, double premioInDenaro, int dimensioneMaxTeam, Utente giudice, Utente organizzatore, List<Utente> mentori)
     {
         //TODO metodo per generare id
         this.stato = StatoHackathon.ISCRIZIONE;
@@ -30,7 +32,10 @@ public class Hackathon {
         this.dimensioneMaxTeam = dimensioneMaxTeam;
         this.giudice = giudice;
         this.organizzatore = organizzatore;
-        this.mentori = new ArrayList<>();
+        if(mentori.isEmpty())
+            this.mentori = new ArrayList<>();
+        else
+            this.mentori = mentori;
         this.elencoTeam = new ArrayList<>();
     }
 
@@ -136,6 +141,8 @@ public class Hackathon {
         this.elencoTeam.add(team);
     }
 
+    public boolean eliminaTeam(Team team){ return elencoTeam.remove(team); }
+
     public StatoHackathon getStato() {
         return stato;
     }
@@ -148,19 +155,10 @@ public class Hackathon {
         this.inizioIscrizioni = inizioIscrizioni;
     }
 
-    public void setStato(StatoHackathon stato) {
+    public void aggiornaStato() {
         if(dataAttuale.isAfter(dataInizio) && dataAttuale.isBefore(dataFine))
-        {
             this.stato = StatoHackathon.CORSO;
-        } else if (dataAttuale.isAfter(dataFine))
-        {
-            this.stato = StatoHackathon.CONCLUSO;
-        } else if (dataAttuale.isBefore(dataInizio))
-        {
-            this.stato = StatoHackathon.ISCRIZIONE;
-        } else
-        {
+        if(dataAttuale.isAfter(dataFine))
             this.stato = StatoHackathon.VALUTAZIONE;
-        }
     }
 }

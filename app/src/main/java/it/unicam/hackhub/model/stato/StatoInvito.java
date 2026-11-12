@@ -1,4 +1,4 @@
-package it.unicam.hackhub.model;
+package it.unicam.hackhub.model.stato;
 
 public enum StatoInvito {
     ACCETTATO,

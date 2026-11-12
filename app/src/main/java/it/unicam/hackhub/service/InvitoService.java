@@ -1,7 +1,7 @@
 package it.unicam.hackhub.service;
 
 import it.unicam.hackhub.model.Invito;
-import it.unicam.hackhub.model.StatoInvito;
+import it.unicam.hackhub.model.stato.StatoInvito;
 import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.repository.InvitoRepository;
 

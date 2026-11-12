@@ -78,12 +78,12 @@ public class HackathonBuilder {
         valida();
         return new Hackathon(
                 nome, luogo, inizioIscrizioni, scadenzaIscrizioni, dataInizio, dataFine, premioInDenaro,
-                dimensioneMaxTeam, giudice, organizzatore);
+                dimensioneMaxTeam, giudice, organizzatore, mentori);
     }
 
     private void valida() throws Exception {
-        richiedi(nome == null && nome.isBlank(), "Nome obbligatorio.");
-        richiedi(luogo == null && luogo.isBlank(), "Luogo obbligatorio.");
+        richiedi(nome == null || nome.isBlank(), "Nome obbligatorio.");
+        richiedi(luogo == null || luogo.isBlank(), "Luogo obbligatorio.");
         richiedi(inizioIscrizioni == null || scadenzaIscrizioni == null || dataInizio == null || dataFine == null,
                 "Date obbligatorie.");
         richiedi(inizioIscrizioni.isAfter(scadenzaIscrizioni) || scadenzaIscrizioni.isAfter(dataInizio),
