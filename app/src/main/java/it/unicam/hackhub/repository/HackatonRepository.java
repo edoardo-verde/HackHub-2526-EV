@@ -5,6 +5,7 @@ import it.unicam.hackhub.model.stato.StatoHackathon;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class HackatonRepository {
     private List<Hackathon> listaHackathon;
@@ -31,7 +32,7 @@ public class HackatonRepository {
         return listaHackathon.stream().filter(hackathon -> hackathon.getStato().equals(stato)).toList();
     }
 
-    public List<Hackathon> getHackathonById(long id){
-        return listaHackathon.stream().filter(hackathon -> hackathon.getIdHackathon() == id).toList();
+    public Optional<Hackathon> getHackathonById(long id){
+        return listaHackathon.stream().filter(hackathon -> hackathon.getIdHackathon() == id).findFirst();
     }
 }

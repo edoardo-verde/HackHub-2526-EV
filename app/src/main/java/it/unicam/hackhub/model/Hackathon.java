@@ -131,10 +131,7 @@ public class Hackathon {
         return idHackathon;
     }
 
-    public void aggiungiMentore(Utente mentore)
-    {
-        this.mentori.add(mentore);
-    }
+    public void aggiungiMentore(Utente mentore) {this.mentori.add(mentore);}
 
     public void iscriviTeam(Team team)
     {
@@ -160,5 +157,10 @@ public class Hackathon {
             this.stato = StatoHackathon.CORSO;
         if(dataAttuale.isAfter(dataFine))
             this.stato = StatoHackathon.VALUTAZIONE;
+    }
+
+    private void verificaOrganizzatore(Utente organizzatore) throws Exception {
+        if(!this.organizzatore.equals(organizzatore))
+            throw new Exception("Solo l'organizzatore può farlo.");
     }
 }
