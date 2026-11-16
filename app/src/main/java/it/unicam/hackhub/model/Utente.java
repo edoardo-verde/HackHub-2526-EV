@@ -4,15 +4,13 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class Utente {
+public class Utente extends Entita{
     Scanner scanner = new Scanner(System.in);
-    private long id;
     private String nomeCognome, username, email, password, nomeTeamCreato, nomeUtente;
     List<Utente> nomeUtentiAggiuntiAlTeam = new ArrayList<>();
     private Team team;
 
     public Utente(String nomeCognome, String username, String email, String password) {
-        //TODO metodo per generare id
         this.nomeCognome = nomeCognome;
         this.username = username;
         this.email = email;
@@ -26,8 +24,6 @@ public class Utente {
         this.password = password;
         this.team = team;
     }
-
-    public long getId() {return this.id;}
 
     public String getNomeCognome() {return nomeCognome;}
     public void setNomeCognome(String nomeCognome) {this.nomeCognome = nomeCognome;}

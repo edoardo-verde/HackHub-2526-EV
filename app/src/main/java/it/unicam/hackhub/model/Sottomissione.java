@@ -2,9 +2,7 @@ package it.unicam.hackhub.model;
 
 import java.time.LocalDate;
 
-public class Sottomissione {
-
-    private long id;
+public class Sottomissione extends Entita{
     private String nome;
     private Team team;
     private Hackathon hackathon;
@@ -12,16 +10,11 @@ public class Sottomissione {
     private int punteggio;
 
     public Sottomissione(String nome, Team team) {
-        //TODO metodo per generare id
         this.nome = nome;
         this.team = team;
         this.hackathon = team.getHackatonInCorso();
         this.dataSottomissione = LocalDate.now();
         this.punteggio = 0;
-    }
-
-    public long getId() {
-        return id;
     }
 
     public String getNome() {

@@ -16,7 +16,7 @@ public class InvitoService implements IInvitoService{
     }
 
     public void invita(Invito invito){
-        invitoRepository.aggiungiInvito(invito);
+        invitoRepository.addElement(invito);
         //TODO notifica a utente invitato
     };
     public void accettaInvito(Invito invito) throws Exception {
@@ -27,7 +27,7 @@ public class InvitoService implements IInvitoService{
     };
 
     public List<Invito> getListaInvito(Utente utente){
-        return invitoRepository.getInviti().stream()
+        return invitoRepository.getAll().stream()
                 .filter(invito -> invito.getInvitato().equals(utente)).collect(Collectors.toList());
     };
 }

@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.time.LocalDate;
 
-public class Hackathon {
+public class Hackathon extends Entita{
     private String nome, luogo;
     private LocalDate inizioIscrizioni, scadenzaIscrizioni, dataInizio, dataFine;
     private double premioInDenaro;
@@ -14,14 +14,12 @@ public class Hackathon {
     private Utente giudice, organizzatore;
     private List<Utente> mentori;
     private List<Team> elencoTeam;
-    private long idHackathon;
     private StatoHackathon stato;
     private final LocalDate dataAttuale = LocalDate.now();
 
 
     public Hackathon(String nome, String luogo, LocalDate inizioIscrizioni, LocalDate scadenzaIscrizioni, LocalDate dataInizio, LocalDate dataFine, double premioInDenaro, int dimensioneMaxTeam, Utente giudice, Utente organizzatore, List<Utente> mentori)
     {
-        //TODO metodo per generare id
         this.stato = StatoHackathon.ISCRIZIONE;
         this.nome = nome;
         this.luogo = luogo;
@@ -125,10 +123,6 @@ public class Hackathon {
 
     public void setElencoTeam(List<Team> elencoTeam) {
         this.elencoTeam = elencoTeam;
-    }
-
-    public long getIdHackathon() {
-        return idHackathon;
     }
 
     public void aggiungiMentore(Utente mentore) {this.mentori.add(mentore);}

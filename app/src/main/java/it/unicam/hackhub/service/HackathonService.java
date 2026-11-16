@@ -24,7 +24,7 @@ public class HackathonService implements IHackathonService{
     @Override
     public Hackathon creaHackathon(NuovoHackathonDto hackathonDto, Utente organizzatore) throws Exception {
         Hackathon hackathon = costruisci(hackathonDto, organizzatore);
-        hackathons.aggiungiHackathon(hackathon);
+        hackathons.addElement(hackathon);
         return hackathon;
     }
 
@@ -45,7 +45,7 @@ public class HackathonService implements IHackathonService{
 
     @Override
     public List<Hackathon> elencaTutti() {
-        return hackathons.getHackathon();
+        return hackathons.getAll();
     }
 
     @Override
@@ -55,7 +55,7 @@ public class HackathonService implements IHackathonService{
 
     @Override
     public Hackathon getHackathon(Long id) throws Exception {
-        return hackathons.getHackathonById(id)
+        return hackathons.getById(id)
                 .orElseThrow(() -> new Exception("Nessun hackathon trovato con questo id"));
     }
 

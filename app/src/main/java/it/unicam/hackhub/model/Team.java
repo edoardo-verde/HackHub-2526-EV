@@ -3,20 +3,17 @@ package it.unicam.hackhub.model;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Team {
-    private long id;
+public class Team extends Entita{
     private String nome;
     private List<Utente> componenti;
     private Hackathon hackatonInCorso;
 
     public Team(String nome){
-        //TODO metodo generazione id
         this.nome = nome;
         this.componenti = new ArrayList<>();
     }
 
     public Team(String nome, List<Utente> componenti){
-        //TODO metodo generazione id
         this.nome = nome;
         this.componenti = componenti;
     }
@@ -44,8 +41,6 @@ public class Team {
     public Hackathon getHackatonInCorso(){
         return this.hackatonInCorso;
     }
-
-    public long getId() {return this.id;}
 
     public boolean teamImpegnato(){
         return hackatonInCorso != null;

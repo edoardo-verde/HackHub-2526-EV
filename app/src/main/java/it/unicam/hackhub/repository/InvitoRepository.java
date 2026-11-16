@@ -1,26 +1,21 @@
 package it.unicam.hackhub.repository;
 
 import it.unicam.hackhub.model.Invito;
+import it.unicam.hackhub.model.stato.StatoInvito;
 
 import java.util.List;
 
-public class InvitoRepository {
-        private List<Invito> inviti;
+public class InvitoRepository extends Repository<Invito>{
+    public InvitoRepository(){super();}
 
-        public InvitoRepository(List<Invito> inviti){
-            this.inviti = inviti;
-        }
+    public InvitoRepository(List<Invito> inviti){super(inviti);}
 
-        public void save(){
-            //TODO metodo per salvare lista in DB
-        }
+    public void save() {
+        //TODO metodo per salvare lista in DB
+    }
 
-        public void aggiungiInvito(Invito invito){
-            inviti.add(invito);
-        }
-
-        public List<Invito> getInviti(){
-            return inviti;
-        }
+    public List<Invito> getInvitiByState(StatoInvito stato){
+        return getAll().stream().filter(i -> i.getStato().equals(stato)).toList();
+    }
 }
 

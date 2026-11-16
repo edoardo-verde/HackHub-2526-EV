@@ -12,13 +12,13 @@ public class TeamService implements ITeamService{
     }
 
     public void creaTeam(Team nuovoTeam){
-        if(teamRepository.getTeams().stream().noneMatch(team -> team.getNome().equals(nuovoTeam.getNome()))){
-            teamRepository.aggiungiTeam(nuovoTeam);
+        if(teamRepository.getAll().stream().noneMatch(team -> team.getNome().equals(nuovoTeam.getNome()))){
+            teamRepository.addElement(nuovoTeam);
         }
     }
     public boolean abbandonaTeam(Utente utente){
         if(utente.hasTeam() && !utente.getTeam().teamImpegnato()){
-            teamRepository.getTeams()
+            teamRepository.getAll()
                     .stream().filter(team -> team.equals(utente.getTeam())).findFirst()
                     .ifPresent(team -> {team.eliminaUtente(utente);});
             utente.setTeam(null);
@@ -32,10 +32,11 @@ public class TeamService implements ITeamService{
     };
 
     public Team getTeam(long id){
-        return teamRepository.getTeams().stream().filter(team -> team.getId() == id).findFirst().orElse(null);
+        return teamRepository.getById(id).orElse(null);
     };
     public Team getTeamOf(Utente utente){
-        return teamRepository.getTeams().stream().filter(team -> team.getComponenti().contains(utente)).findFirst().orElse(null);
+        return teamRepository.getAll().stream()
+                .filter(team -> team.getComponenti().contains(utente)).findFirst().orElse(null);
     };
 
 }

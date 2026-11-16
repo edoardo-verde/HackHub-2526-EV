@@ -4,8 +4,7 @@ import it.unicam.hackhub.model.stato.StatoSegnalazione;
 
 import java.time.LocalDate;
 
-public class Segnalazione {
-    private long id;
+public class Segnalazione extends Entita{
     private Team team;
     private Utente mentore;
     private StatoSegnalazione statoSegnalazione;
@@ -14,17 +13,12 @@ public class Segnalazione {
     private String descrizione;
 
     public Segnalazione(Team team, Utente mentore, String descrizione){
-        //TODO metodo per creare id
         this.team = team;
         this.mentore = mentore;
         this.hackathon = team.getHackatonInCorso();
         this.statoSegnalazione = StatoSegnalazione.APERTA;
         this.dataSegnalazione = LocalDate.now();
         this.descrizione = descrizione;
-    }
-
-    public long getId() {
-        return id;
     }
 
     public Team getTeam() {

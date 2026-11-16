@@ -6,24 +6,17 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class UtenteRepository {
-    private List<Utente> listaUtenti;
-    public UtenteRepository()
-    {
-        this.listaUtenti = new ArrayList<>();
-    }
+public class UtenteRepository extends Repository<Utente>{
+    public UtenteRepository(){super();}
 
-    public void aggiungiUtente(Utente utente) {this.listaUtenti.add(utente);}
+    public UtenteRepository(List<Utente> utenti){super(utenti);}
 
-    public List<Utente> getLista()
-    {
-        return this.listaUtenti;
+    public void save(){
+        //TODO metodo per salvare lista in DB
     }
 
     public Optional<Utente> getUtenteByUsername(String username){
-        return listaUtenti.stream()
+        return getAll().stream()
                 .filter(u -> u.getUsername().equals(username)).findFirst();
     }
-
-    //TODO Metodo per caricare lista da database
 }
