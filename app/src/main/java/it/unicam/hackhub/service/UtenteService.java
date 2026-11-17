@@ -27,8 +27,8 @@ public class UtenteService implements IUtenteService{
             throw new Exception("Password errata.");
     }
 
-    public Utente getUtenteById(long id){
-        return utenteRepository.getById(id).orElse(null);
+    public Utente getUtenteById(long id) throws Exception {
+        return utenteRepository.getById(id);
     }
 
     public Utente getUtenteByEmail(String email){

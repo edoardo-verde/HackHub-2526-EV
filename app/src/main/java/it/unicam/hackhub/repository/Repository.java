@@ -22,8 +22,9 @@ public abstract class Repository <T extends Entita>{
         return this.repository;
     }
 
-    public Optional<T> getById(Long id){
-        return repository.stream().filter(e -> e.getId().equals(id)).findFirst();
+    public T getById(Long id) throws Exception {
+        return repository.stream().filter(e -> e.getId().equals(id)).findFirst()
+                .orElseThrow(() -> new Exception("Id errato."));
     }
 
     public void addElement(T element){

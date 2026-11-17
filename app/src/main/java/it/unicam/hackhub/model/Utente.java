@@ -10,6 +10,7 @@ public class Utente extends Entita{
     List<Utente> nomeUtentiAggiuntiAlTeam = new ArrayList<>();
     private Team team;
 
+
     public Utente(String nomeCognome, String username, String email, String password) {
         this.nomeCognome = nomeCognome;
         this.username = username;

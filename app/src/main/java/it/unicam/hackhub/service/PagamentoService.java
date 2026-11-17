@@ -1,46 +1,29 @@
 package it.unicam.hackhub.service;
 
-public class PagamentoService implements IPagamentoService {
-    //TODO Da aggiustare in base alla struttura di un service
-    /*private double importoVincita;
-    private String metodoPagamento, coordinata;
+import it.unicam.hackhub.model.Pagamento;
+import it.unicam.hackhub.repository.PagamentoRepository;
 
-    //private final pagamentoRepository pagamentoRepository;
+import java.util.Set;
 
-    public PagamentoService(double importoVincita, String metodoPagamento, String coordinata) {
-        this.importoVincita = importoVincita;
-        this.metodoPagamento = metodoPagamento;
-        this.coordinata = coordinata;
+//TODO import servizio
+public class PagamentoService /*implements IPagamentoService*/ {
+
+    private final PagamentoRepository pagamentoRepository;
+
+    public PagamentoService(PagamentoRepository pagamentoRepository) {
+        this.pagamentoRepository = pagamentoRepository;
     }
 
-    //public boolean verificaVincita() {return false;}
-
-    public void eseguiPagamento() throws Exception {
-        verificaMetodo();
-        verificaCoordinata();
-
-        //sto pensando a cosa scrivere
-
+    public void eseguiPagamento(Pagamento pagamento) {
+        pagamento.verificaDatiPagamento();
+        pagamentoRepository.addElement(pagamento);
     }
 
-    private void verificaMetodo() {
-        if(!metodoPagamento.matches("PayPal|Bonifico Bancario"))
-            throw new IllegalArgumentException(metodoPagamento + " non è un metodo di pagamento supportato. Utilizzare PayPal o Bonifico Bancario.");
-    }
+    /*public void checkSePagamentoGiaFatto() {
+        if(pagamentoRepository.getAll().stream()
+                .filter(pagamento -> pagamento.getTeamVincitore().findFirst()) )
+            return;
+    }*/
 
-    private void verificaCoordinata() {
-        if((metodoPagamento.equals("PayPal") && !coordinata.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"))
-           || (metodoPagamento.equals("Bonifico Bancario") && !coordinata.matches("^[A-Z]{2}\\d{2}[A-Z0-9]{11,30}$")))
-            throw new IllegalArgumentException(coordinata + " non è una coordinata valida per " + metodoPagamento);
-    }
-
-
-    public double getImportoVincita() {return importoVincita;}
-    public void setImportoVincita(double importoVincita) {this.importoVincita = importoVincita;}
-
-    public String getMetodoPagamento() {return metodoPagamento;}
-    public void setMetodoPagamento(String metodoPagamento) {this.metodoPagamento = metodoPagamento;}
-
-    public String getCoordinata() {return coordinata;}
-    public void setCoordinata(String coordinata) {this.coordinata = coordinata;}*/
+    public Set<Pagamento> getPagamenti() {return pagamentoRepository.getAll();}
 }

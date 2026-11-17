@@ -159,4 +159,8 @@ public class Hackathon extends Entita{
         if(!this.organizzatore.equals(organizzatore))
             throw new Exception("Solo l'organizzatore può farlo.");
     }
+
+    public boolean isStaff(Utente staff){
+        return (organizzatore.equals(staff) || giudice.equals(staff) || mentori.contains(staff));
+    }
 }
