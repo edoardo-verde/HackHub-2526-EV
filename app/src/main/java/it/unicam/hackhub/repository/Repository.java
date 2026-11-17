@@ -3,24 +3,22 @@ package it.unicam.hackhub.repository;
 import it.unicam.hackhub.model.Entita;
 import it.unicam.hackhub.model.Hackathon;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 public abstract class Repository <T extends Entita>{
-    private final List<T> repository;
+    private final Set<T> repository;
 
     public Repository(){
-        this.repository = new ArrayList<>();
+        this.repository = new HashSet<>();
     }
 
-    public Repository(List<T> repository){
+    public Repository(Set<T> repository){
         this.repository = repository;
     }
 
     public abstract void save();
 
-    public List<T> getAll(){
+    public Set<T> getAll(){
         return this.repository;
     }
 

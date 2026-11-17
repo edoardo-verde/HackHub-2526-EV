@@ -3,8 +3,10 @@ package it.unicam.hackhub.model;
 import it.unicam.hackhub.model.stato.StatoHackathon;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.time.LocalDate;
+import java.util.Set;
 
 public class Hackathon extends Entita{
     private String nome, luogo;
@@ -12,13 +14,13 @@ public class Hackathon extends Entita{
     private double premioInDenaro;
     protected int dimensioneMaxTeam;
     private Utente giudice, organizzatore;
-    private List<Utente> mentori;
-    private List<Team> elencoTeam;
+    private Set<Utente> mentori;
+    private Set<Team> elencoTeam;
     private StatoHackathon stato;
     private final LocalDate dataAttuale = LocalDate.now();
 
 
-    public Hackathon(String nome, String luogo, LocalDate inizioIscrizioni, LocalDate scadenzaIscrizioni, LocalDate dataInizio, LocalDate dataFine, double premioInDenaro, int dimensioneMaxTeam, Utente giudice, Utente organizzatore, List<Utente> mentori)
+    public Hackathon(String nome, String luogo, LocalDate inizioIscrizioni, LocalDate scadenzaIscrizioni, LocalDate dataInizio, LocalDate dataFine, double premioInDenaro, int dimensioneMaxTeam, Utente giudice, Utente organizzatore, Set<Utente> mentori)
     {
         this.stato = StatoHackathon.ISCRIZIONE;
         this.nome = nome;
@@ -31,10 +33,10 @@ public class Hackathon extends Entita{
         this.giudice = giudice;
         this.organizzatore = organizzatore;
         if(mentori.isEmpty())
-            this.mentori = new ArrayList<>();
+            this.mentori = new HashSet<>();
         else
             this.mentori = mentori;
-        this.elencoTeam = new ArrayList<>();
+        this.elencoTeam = new HashSet<>();
     }
 
     public String getNome() {
@@ -109,19 +111,19 @@ public class Hackathon extends Entita{
         this.organizzatore = organizzatore;
     }
 
-    public List<Utente> getMentori() {
+    public Set<Utente> getMentori() {
         return mentori;
     }
 
-    public void setMentori(List<Utente> mentori) {
+    public void setMentori(Set<Utente> mentori) {
         this.mentori = mentori;
     }
 
-    public List<Team> getElencoTeam() {
+    public Set<Team> getElencoTeam() {
         return elencoTeam;
     }
 
-    public void setElencoTeam(List<Team> elencoTeam) {
+    public void setElencoTeam(Set<Team> elencoTeam) {
         this.elencoTeam = elencoTeam;
     }
 

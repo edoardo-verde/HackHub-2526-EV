@@ -5,11 +5,12 @@ import it.unicam.hackhub.model.Utente;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 public class TeamRepository extends Repository<Team>{
     public TeamRepository(){super();}
 
-    public TeamRepository(List<Team> teams){super(teams);}
+    public TeamRepository(Set<Team> teams){super(teams);}
 
     public void save(){
         //TODO metodo per salvare lista in DB

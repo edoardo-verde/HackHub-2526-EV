@@ -2,7 +2,7 @@ package it.unicam.hackhub.service;
 
 import it.unicam.hackhub.model.Utente;
 
-import java.util.List;
+import java.util.Set;
 
 public interface IUtenteService {
     void registraUtente(Utente utente) throws Exception;
@@ -10,5 +10,6 @@ public interface IUtenteService {
 
     Utente getUtenteById(long id);
     Utente getUtenteByEmail(String email);
-    List<Utente> getUtenti();
+    Utente getUtenteByUsername(String username);
+    Set<Utente> getUtenti();
 }

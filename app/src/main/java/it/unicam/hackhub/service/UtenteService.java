@@ -3,7 +3,7 @@ package it.unicam.hackhub.service;
 import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.repository.UtenteRepository;
 
-import java.util.List;
+import java.util.Set;
 
 public class UtenteService implements IUtenteService{
     private final UtenteRepository utenteRepository;
@@ -41,7 +41,7 @@ public class UtenteService implements IUtenteService{
                 .filter(utente -> utente.getEmail().equals(username)).findFirst().orElse(null);
     }
 
-    public List<Utente> getUtenti(){
+    public Set<Utente> getUtenti(){
         return utenteRepository.getAll();
     }
 }

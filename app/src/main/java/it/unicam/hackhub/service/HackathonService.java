@@ -11,6 +11,7 @@ import it.unicam.hackhub.repository.UtenteRepository;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 public class HackathonService implements IHackathonService{
     private HackatonRepository hackathons;
@@ -44,12 +45,12 @@ public class HackathonService implements IHackathonService{
     }
 
     @Override
-    public List<Hackathon> elencaTutti() {
+    public Set<Hackathon> elencaTutti() {
         return hackathons.getAll();
     }
 
     @Override
-    public List<Hackathon> elencaPerStato(StatoHackathon statoHackathon) {
+    public Set<Hackathon> elencaPerStato(StatoHackathon statoHackathon) {
         return hackathons.getHackathonbyStato(statoHackathon);
     }
 
@@ -65,8 +66,8 @@ public class HackathonService implements IHackathonService{
     }
 
     @Override
-    public List<Hackathon> getHackathonDoveStaff(Utente utente) {
-        return List.of();
+    public Set<Hackathon> getHackathonDoveStaff(Utente utente) {
+        return hackathons.getHackathonByStaff(utente);
     }
 
     private Utente trovaUtente(String username) throws Exception {

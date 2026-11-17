@@ -5,7 +5,7 @@ import it.unicam.hackhub.model.stato.StatoInvito;
 import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.repository.InvitoRepository;
 
-import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 public class InvitoService implements IInvitoService{
@@ -26,8 +26,8 @@ public class InvitoService implements IInvitoService{
         invito.rispondiInvito(StatoInvito.RIFIUTATO);
     };
 
-    public List<Invito> getListaInvito(Utente utente){
+    public Set<Invito> getListaInvito(Utente utente){
         return invitoRepository.getAll().stream()
-                .filter(invito -> invito.getInvitato().equals(utente)).collect(Collectors.toList());
+                .filter(invito -> invito.getInvitato().equals(utente)).collect(Collectors.toSet());
     };
 }

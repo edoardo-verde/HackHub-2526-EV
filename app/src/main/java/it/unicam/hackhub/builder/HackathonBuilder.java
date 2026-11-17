@@ -5,7 +5,9 @@ import it.unicam.hackhub.model.Utente;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class HackathonBuilder {
     private String nome, luogo;
@@ -13,10 +15,10 @@ public class HackathonBuilder {
     private double premioInDenaro;
     private int dimensioneMaxTeam;
     private Utente giudice, organizzatore;
-    private List<Utente> mentori;
+    private Set<Utente> mentori;
 
     public HackathonBuilder(){
-        this.mentori = new ArrayList<>();
+        this.mentori = new HashSet<>();
     }
 
     public HackathonBuilder setNome(String nome){

@@ -1,19 +1,21 @@
 package it.unicam.hackhub.model;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class Team extends Entita{
     private String nome;
-    private List<Utente> componenti;
+    private Set<Utente> componenti;
     private Hackathon hackatonInCorso;
 
     public Team(String nome){
         this.nome = nome;
-        this.componenti = new ArrayList<>();
+        this.componenti = new HashSet<>();
     }
 
-    public Team(String nome, List<Utente> componenti){
+    public Team(String nome, Set<Utente> componenti){
         this.nome = nome;
         this.componenti = componenti;
     }
@@ -26,7 +28,7 @@ public class Team extends Entita{
         this.nome = nome;
     }
 
-    public List<Utente> getComponenti(){
+    public Set<Utente> getComponenti(){
         return this.componenti;
     }
 
