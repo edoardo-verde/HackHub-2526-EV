@@ -1,7 +1,5 @@
 package it.unicam.hackhub.repository;
 
-import it.unicam.hackhub.model.Hackathon;
-import it.unicam.hackhub.model.Pagamento;
 import it.unicam.hackhub.model.Pagamento;
 import it.unicam.hackhub.model.Team;
 
