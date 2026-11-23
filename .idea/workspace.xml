@@ -5,28 +5,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2d1d3657-3ea7-4e8f-aa8c-70faa469c01b" name="Changes" comment="Sostituzione progetto gradle 2">
-      <change afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/dto/NuovaSottomissioneDto.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/dto/SottomissioneDto.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/dto/ValutazioneDto.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/repository/PagamentoRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/repository/SottomissioneRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/service/ISottomissioneService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/service/SottomissioneService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/model/Pagamento.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/model/Pagamento.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/service/IPagamentoService.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/service/IPagamentoService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/service/PagamentoService.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/service/PagamentoService.java" afterDir="false" />
-    </list>
-    <list id="89c1f770-d685-4184-8103-370cb4b6dcca" name="Changes by andreacolonnini" comment="">
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/builder/HackathonBuilder.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/builder/HackathonBuilder.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/model/Hackathon.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/model/Hackathon.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/model/Utente.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/model/Utente.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/model/Valutazione.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/model/Valutazione.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/repository/Repository.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/repository/Repository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/service/ITeamService.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/service/ITeamService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/service/IUtenteService.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/service/IUtenteService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/service/TeamService.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/service/TeamService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/service/HackathonService.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/service/HackathonService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/service/IHackathonService.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/service/IHackathonService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/service/UtenteService.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/service/UtenteService.java" afterDir="false" />
     </list>
+    <list id="89c1f770-d685-4184-8103-370cb4b6dcca" name="Changes by andreacolonnini" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -147,6 +135,17 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Sostituzione progetto gradle" />

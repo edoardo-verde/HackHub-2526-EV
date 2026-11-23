@@ -6,7 +6,7 @@ public class Valutazione {
 
     public Valutazione(String giudizio, int voto) {
         this.giudizio = giudizio;
-        if(voto < 0 || voto > 100)
+        if(voto < 0 || voto > 10)
             throw new IllegalArgumentException("Voto non valido");
         this.voto = voto;
     }

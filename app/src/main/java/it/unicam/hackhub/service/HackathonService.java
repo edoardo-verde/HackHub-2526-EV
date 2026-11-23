@@ -31,6 +31,7 @@ public class HackathonService implements IHackathonService{
 
     @Override
     public void aggiungiMentore(long idHackathon, Utente richiedente, String usernameMentore) throws Exception {
+        hackathons.getById(idHackathon).verificaOrganizzatore(richiedente);
         getHackathon(idHackathon).aggiungiMentore(trovaUtente(usernameMentore));
     }
 
@@ -40,8 +41,9 @@ public class HackathonService implements IHackathonService{
     }
 
     @Override
-    public void iscriviTeam(long idHackathon, Utente richiedente) {
-
+    public void iscriviTeam(long idHackathon, Team team, Utente richiedente) throws Exception {
+        hackathons.getById(idHackathon).verificaOrganizzatore(richiedente);
+        hackathons.getById(idHackathon).iscriviTeam(team);
     }
 
     @Override
@@ -56,8 +58,7 @@ public class HackathonService implements IHackathonService{
 
     @Override
     public Hackathon getHackathon(Long id) throws Exception {
-        return hackathons.getById(id)
-                .orElseThrow(() -> new Exception("Nessun hackathon trovato con questo id"));
+        return hackathons.getById(id);
     }
 
     @Override
