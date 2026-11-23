@@ -2,9 +2,7 @@ package it.unicam.hackhub.model;
 
 import it.unicam.hackhub.model.stato.StatoHackathon;
 
-import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.List;
 import java.time.LocalDate;
 import java.util.Set;
 
@@ -17,7 +15,7 @@ public class Hackathon extends Entita{
     private Set<Utente> mentori;
     private Set<Team> elencoTeam;
     private StatoHackathon stato;
-    private final LocalDate dataAttuale = LocalDate.now();
+    private LocalDate dataAttuale = LocalDate.now();
 
 
     public Hackathon(String nome, String luogo, LocalDate inizioIscrizioni, LocalDate scadenzaIscrizioni, LocalDate dataInizio, LocalDate dataFine, double premioInDenaro, int dimensioneMaxTeam, Utente giudice, Utente organizzatore, Set<Utente> mentori)
@@ -25,6 +23,7 @@ public class Hackathon extends Entita{
         this.stato = StatoHackathon.ISCRIZIONE;
         this.nome = nome;
         this.luogo = luogo;
+        this.inizioIscrizioni = dataAttuale;
         this.scadenzaIscrizioni = scadenzaIscrizioni;
         this.dataInizio = dataInizio;
         this.dataFine = dataFine;
@@ -32,10 +31,7 @@ public class Hackathon extends Entita{
         this.dimensioneMaxTeam = dimensioneMaxTeam;
         this.giudice = giudice;
         this.organizzatore = organizzatore;
-        if(mentori.isEmpty())
-            this.mentori = new HashSet<>();
-        else
-            this.mentori = mentori;
+        this.mentori = mentori;
         this.elencoTeam = new HashSet<>();
     }
 
@@ -155,7 +151,7 @@ public class Hackathon extends Entita{
             this.stato = StatoHackathon.VALUTAZIONE;
     }
 
-    private void verificaOrganizzatore(Utente organizzatore) throws Exception {
+    public void verificaOrganizzatore(Utente organizzatore) throws Exception {
         if(!this.organizzatore.equals(organizzatore))
             throw new Exception("Solo l'organizzatore può farlo.");
     }

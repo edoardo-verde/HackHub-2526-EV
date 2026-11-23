@@ -96,6 +96,7 @@ public class HackathonBuilder {
         richiedi(giudice == null, "Giudice obbligatorio.");
         richiedi(organizzatore == null, "Organizzatore obbligatorio.");
         richiedi(mentori.contains(giudice), "Il giudice non può essere un mentore.");
+        richiedi(mentori.isEmpty(), "Obbligatorio assegnare almeno un mentore.");
     }
 
     private void richiedi(boolean condizione, String messaggio) throws Exception {

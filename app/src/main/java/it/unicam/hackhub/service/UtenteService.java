@@ -38,7 +38,7 @@ public class UtenteService implements IUtenteService{
 
     public Utente getUtenteByUsername(String username){
         return utenteRepository.getAll().stream()
-                .filter(utente -> utente.getEmail().equals(username)).findFirst().orElse(null);
+                .filter(utente -> utente.getUsername().equals(username)).findFirst().orElse(null);
     }
 
     public Set<Utente> getUtenti(){

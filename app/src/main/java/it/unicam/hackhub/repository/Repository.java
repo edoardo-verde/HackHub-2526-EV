@@ -1,7 +1,6 @@
 package it.unicam.hackhub.repository;
 
 import it.unicam.hackhub.model.Entita;
-import it.unicam.hackhub.model.Hackathon;
 
 import java.util.*;
 
@@ -24,7 +23,7 @@ public abstract class Repository <T extends Entita>{
 
     public T getById(Long id) throws Exception {
         return repository.stream().filter(e -> e.getId().equals(id)).findFirst()
-                .orElseThrow(() -> new Exception("Id errato."));
+                .orElseThrow(() -> new Exception("Nessun elemento trovat con questo id."));
     }
 
     public void addElement(T element){

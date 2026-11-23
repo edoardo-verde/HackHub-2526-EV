@@ -12,7 +12,7 @@ public interface IHackathonService {
     Hackathon creaHackathon(NuovoHackathonDto hackathonDto, Utente organizzatore) throws Exception;
     void aggiungiMentore(long idHackathon, Utente richiedente, String usernameMentore) throws Exception;
     void proclamaVincitore(long idHackathon, Utente richiedente, long idTeam);
-    void iscriviTeam(long idHackathon, Utente richiedente);
+    void iscriviTeam(long idHackathon, Team team, Utente richiedente) throws Exception;
     Set<Hackathon> elencaTutti();
     Set<Hackathon> elencaPerStato(StatoHackathon statoHackathon);
     Hackathon getHackathon(Long id) throws Exception;
