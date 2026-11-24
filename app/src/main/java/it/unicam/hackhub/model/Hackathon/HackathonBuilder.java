@@ -1,12 +1,9 @@
-package it.unicam.hackhub.builder;
+package it.unicam.hackhub.model.Hackathon;
 
-import it.unicam.hackhub.model.Hackathon;
 import it.unicam.hackhub.model.Utente;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
 public class HackathonBuilder {
@@ -76,14 +73,14 @@ public class HackathonBuilder {
         return this;
     }
 
-    public Hackathon build() throws Exception {
+    public Hackathon build() {
         valida();
         return new Hackathon(
                 nome, luogo, inizioIscrizioni, scadenzaIscrizioni, dataInizio, dataFine, premioInDenaro,
                 dimensioneMaxTeam, giudice, organizzatore, mentori);
     }
 
-    private void valida() throws Exception {
+    private void valida() {
         richiedi(nome == null || nome.isBlank(), "Nome obbligatorio.");
         richiedi(luogo == null || luogo.isBlank(), "Luogo obbligatorio.");
         richiedi(inizioIscrizioni == null || scadenzaIscrizioni == null || dataInizio == null || dataFine == null,
@@ -99,9 +96,9 @@ public class HackathonBuilder {
         richiedi(mentori.isEmpty(), "Obbligatorio assegnare almeno un mentore.");
     }
 
-    private void richiedi(boolean condizione, String messaggio) throws Exception {
+    private void richiedi(boolean condizione, String messaggio) {
         if(condizione){
-            throw new Exception(messaggio);
+            throw new IllegalArgumentException(messaggio);
         }
     }
 

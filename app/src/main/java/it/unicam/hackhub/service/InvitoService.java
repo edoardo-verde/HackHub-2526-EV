@@ -19,10 +19,10 @@ public class InvitoService implements IInvitoService{
         invitoRepository.addElement(invito);
         //TODO notifica a utente invitato
     };
-    public void accettaInvito(Invito invito) throws Exception {
+    public void accettaInvito(Invito invito) {
         invito.rispondiInvito(StatoInvito.ACCETTATO);
     };
-    public void rifiutaInvito(Invito invito) throws Exception {
+    public void rifiutaInvito(Invito invito) {
         invito.rispondiInvito(StatoInvito.RIFIUTATO);
     };
 

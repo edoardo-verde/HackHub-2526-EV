@@ -12,22 +12,18 @@ public class UtenteService implements IUtenteService{
         this.utenteRepository = utenteRepository;
     }
 
-    public void registraUtente(Utente utente) throws Exception{
-        if(getUtenteByEmail(utente.getEmail()) != null)
-            throw new Exception("Email non disponibile.");
-        if(getUtenteByUsername(utente.getUsername()) != null)
-            throw new Exception("Username non disponibile.");
-
+    public void registraUtente(Utente utente) {
+        if(getUtenteByEmail(utente.getEmail()) != null || getUtenteByUsername(utente.getUsername()) != null)
+            throw new IllegalArgumentException("Email non disponibile.");
         utenteRepository.addElement(utente);
     }
-    public void cambiaPassword(Utente utente, String vecchiaPsw, String NuovaPsw) throws Exception{
-        if(vecchiaPsw.equals(utente.getPassword()))
-            utente.setPassword(NuovaPsw);
-        else
-            throw new Exception("Password errata.");
+    public void cambiaPassword(Utente utente, String vecchiaPsw, String NuovaPsw) {
+        if(!vecchiaPsw.equals(utente.getPassword()))
+            throw new IllegalArgumentException("Password errata.");
+        utente.setPassword(NuovaPsw);
     }
 
-    public Utente getUtenteById(long id) throws Exception {
+    public Utente getUtenteById(long id) {
         return utenteRepository.getById(id);
     }
 

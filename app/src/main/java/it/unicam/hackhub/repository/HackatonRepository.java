@@ -1,10 +1,9 @@
 package it.unicam.hackhub.repository;
 
-import it.unicam.hackhub.model.Hackathon;
+import it.unicam.hackhub.model.Hackathon.Hackathon;
 import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.model.stato.StatoHackathon;
 
-import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 

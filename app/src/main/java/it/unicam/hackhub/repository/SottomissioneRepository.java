@@ -1,10 +1,10 @@
 package it.unicam.hackhub.repository;
 
-import it.unicam.hackhub.model.Hackathon;
+import it.unicam.hackhub.model.Hackathon.Hackathon;
 import it.unicam.hackhub.model.Sottomissione;
 import it.unicam.hackhub.model.Team;
 
-import java.util.Optional;
+import java.util.NoSuchElementException;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -25,10 +25,10 @@ public class SottomissioneRepository extends Repository<Sottomissione>{
         return getAll().stream().filter(s->s.getHackathon().equals(hackathon)).collect(Collectors.toSet());
     }
 
-    public Sottomissione getByHackathonAndTeam(Hackathon hackathon, Team team) throws Exception {
+    public Sottomissione getByHackathonAndTeam(Hackathon hackathon, Team team) {
         return getByHackathon(hackathon).stream()
                 .filter(s->s.getTeam().equals(team)).findFirst()
-                .orElseThrow(() -> new Exception("Hackathon o Team non trovato"));
+                .orElseThrow(() -> new NoSuchElementException("Hackathon o Team non trovato"));
     }
 
 

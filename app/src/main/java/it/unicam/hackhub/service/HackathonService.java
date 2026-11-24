@@ -1,15 +1,15 @@
 package it.unicam.hackhub.service;
 
-import it.unicam.hackhub.builder.HackathonBuilder;
+import it.unicam.hackhub.model.Hackathon.HackathonBuilder;
 import it.unicam.hackhub.dto.NuovoHackathonDto;
-import it.unicam.hackhub.model.Hackathon;
+import it.unicam.hackhub.model.Hackathon.Hackathon;
 import it.unicam.hackhub.model.Team;
 import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.model.stato.StatoHackathon;
 import it.unicam.hackhub.repository.HackatonRepository;
 import it.unicam.hackhub.repository.UtenteRepository;
 
-import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.Set;
 
@@ -23,16 +23,15 @@ public class HackathonService implements IHackathonService{
     }
 
     @Override
-    public Hackathon creaHackathon(NuovoHackathonDto hackathonDto, Utente organizzatore) throws Exception {
+    public Hackathon creaHackathon(NuovoHackathonDto hackathonDto, Utente organizzatore) {
         Hackathon hackathon = costruisci(hackathonDto, organizzatore);
         hackathons.addElement(hackathon);
         return hackathon;
     }
 
     @Override
-    public void aggiungiMentore(long idHackathon, Utente richiedente, String usernameMentore) throws Exception {
-        hackathons.getById(idHackathon).verificaOrganizzatore(richiedente);
-        getHackathon(idHackathon).aggiungiMentore(trovaUtente(usernameMentore));
+    public void aggiungiMentore(long idHackathon, Utente richiedente, String usernameMentore) {
+        getHackathon(idHackathon).aggiungiMentore(trovaUtente(usernameMentore), richiedente);
     }
 
     @Override
@@ -41,9 +40,8 @@ public class HackathonService implements IHackathonService{
     }
 
     @Override
-    public void iscriviTeam(long idHackathon, Team team, Utente richiedente) throws Exception {
-        hackathons.getById(idHackathon).verificaOrganizzatore(richiedente);
-        hackathons.getById(idHackathon).iscriviTeam(team);
+    public void iscriviTeam(long idHackathon, Team team, Utente richiedente) {
+        hackathons.getById(idHackathon).iscriviTeam(team, richiedente);
     }
 
     @Override
@@ -57,7 +55,7 @@ public class HackathonService implements IHackathonService{
     }
 
     @Override
-    public Hackathon getHackathon(Long id) throws Exception {
+    public Hackathon getHackathon(Long id) {
         return hackathons.getById(id);
     }
 
@@ -71,12 +69,12 @@ public class HackathonService implements IHackathonService{
         return hackathons.getHackathonByStaff(utente);
     }
 
-    private Utente trovaUtente(String username) throws Exception {
+    private Utente trovaUtente(String username) {
         return utenti.getUtenteByUsername(username)
-                .orElseThrow(() -> new Exception("Utente inesistente: " + username));
+                .orElseThrow(() -> new NoSuchElementException("Utente inesistente: " + username));
     }
 
-    private Hackathon costruisci(NuovoHackathonDto dto, Utente organizzatore) throws Exception {
+    private Hackathon costruisci(NuovoHackathonDto dto, Utente organizzatore) {
         HackathonBuilder builder = new HackathonBuilder();
         builder.setNome(dto.nome())
                 .setLuogo(dto.luogo())

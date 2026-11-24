@@ -1,8 +1,9 @@
 package it.unicam.hackhub.model;
 
-import java.util.ArrayList;
+import it.unicam.hackhub.model.Hackathon.Hackathon;
+import it.unicam.hackhub.model.stato.StatoHackathon;
+
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
 public class Team extends Entita{
@@ -33,6 +34,8 @@ public class Team extends Entita{
     }
 
     public void aggiungiUtente(Utente utente){
+        if(hackatonInCorso.getStato() != StatoHackathon.ISCRIZIONE || componenti.size() >= hackatonInCorso.getDimensioneMaxTeam())
+            throw new IllegalStateException("Impossibile aggiungere utente.");
         componenti.add(utente);
     }
 
@@ -43,6 +46,8 @@ public class Team extends Entita{
     public Hackathon getHackatonInCorso(){
         return this.hackatonInCorso;
     }
+
+    public void setHackatonInCorso(Hackathon hackathon){this.hackatonInCorso = hackathon;}
 
     public boolean teamImpegnato(){
         return hackatonInCorso != null;

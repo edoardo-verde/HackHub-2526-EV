@@ -31,7 +31,7 @@ public class TeamService implements ITeamService{
             nuovoTeam.aggiungiUtente(utente);
     };
 
-    public Team getTeam(long id) throws Exception {
+    public Team getTeam(long id) {
         return teamRepository.getById(id);
     };
     public Team getTeamOf(Utente utente){

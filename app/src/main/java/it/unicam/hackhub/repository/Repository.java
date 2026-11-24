@@ -21,9 +21,9 @@ public abstract class Repository <T extends Entita>{
         return this.repository;
     }
 
-    public T getById(Long id) throws Exception {
-        return repository.stream().filter(e -> e.getId().equals(id)).findFirst()
-                .orElseThrow(() -> new Exception("Nessun elemento trovat con questo id."));
+    public T getById(Long id) {
+        return repository.stream().filter(e -> id.equals(e.getId())).findFirst()
+                .orElseThrow(() -> new NoSuchElementException("Nessun elemento trovat con questo id."));
     }
 
     public void addElement(T element){

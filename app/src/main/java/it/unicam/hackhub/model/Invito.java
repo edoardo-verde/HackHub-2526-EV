@@ -33,15 +33,15 @@ public class Invito extends Entita{
         this.stato = stato;
     }
 
-    public void rispondiInvito(StatoInvito risposta) throws Exception {
+    public void rispondiInvito(StatoInvito risposta) {
         verificaPendente();
         setStato(risposta);
         if(risposta == StatoInvito.ACCETTATO)
             team.aggiungiUtente(invitato);
     }
 
-    public void verificaPendente() throws Exception {
+    public void verificaPendente() {
         if (stato != StatoInvito.PENDENTE)
-            throw new Exception("Invito già gestito");
+            throw new IllegalStateException("Invito già gestito");
     }
 }

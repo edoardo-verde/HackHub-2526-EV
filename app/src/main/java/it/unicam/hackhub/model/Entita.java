@@ -7,9 +7,9 @@ public abstract class Entita {
         return id;
     }
 
-    public void setId(Long id) throws Exception {
+    public void setId(Long id) {
         if(this.id != null)
-            throw new Exception("Id già assegnato.");
+            throw new IllegalArgumentException("Id già assegnato.");
         this.id = id;
     }
 }

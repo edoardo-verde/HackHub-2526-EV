@@ -1,5 +1,7 @@
 package it.unicam.hackhub.model;
 
+import it.unicam.hackhub.model.Hackathon.Hackathon;
+
 import java.time.LocalDate;
 
 public class Sottomissione extends Entita{
