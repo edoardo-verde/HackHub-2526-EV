@@ -1,5 +1,6 @@
 package it.unicam.hackhub.service;
 
+import it.unicam.hackhub.exceptions.PagamentoFallitoException;
 import it.unicam.hackhub.model.Pagamento;
 import it.unicam.hackhub.model.Team;
 import it.unicam.hackhub.repository.PagamentoRepository;
@@ -21,8 +22,8 @@ public class PagamentoService implements IPagamentoService {
     }
 
     public void checkSePagamentoGiaFatto(Team teamVincitore) {
-        if (pagamentoRepository.getAll().stream().anyMatch(p -> p.getTeamVincitore().getId().equals(teamVincitore.getId())))
-            throw new IllegalStateException("Un pagamento per il team vincitore " + teamVincitore.getId() + " '" + teamVincitore.getNome() + "' è già stato effettuato in quest'hackathon");
+        if (getPagamenti().stream().anyMatch(p -> p.getTeamVincitore().getId().equals(teamVincitore.getId())))
+            throw new PagamentoFallitoException("Un pagamento per il team vincitore " + teamVincitore.getId() + " '" + teamVincitore.getNome() + "' è già stato effettuato in quest'hackathon");
     }
 
     public Set<Pagamento> getPagamenti() {return pagamentoRepository.getAll();}
