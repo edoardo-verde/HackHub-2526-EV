@@ -34,13 +34,19 @@ public class Team extends Entita{
     }
 
     public void aggiungiUtente(Utente utente){
-        if(hackatonInCorso.getStato() != StatoHackathon.ISCRIZIONE || componenti.size() >= hackatonInCorso.getDimensioneMaxTeam())
+        if(hackatonInCorso.getStato() != StatoHackathon.ISCRIZIONE ||
+                componenti.size() >= hackatonInCorso.getDimensioneMaxTeam() ||
+                utente.hasTeam())
             throw new IllegalStateException("Impossibile aggiungere utente.");
         componenti.add(utente);
+        utente.setTeam(this);
     }
 
     public void eliminaUtente(Utente utente){
-        componenti.remove(utente);
+        if(componenti.remove(utente))
+            utente.setTeam(null);
+        else
+            throw new IllegalArgumentException("L'utente non è parte del team.");
     }
 
     public Hackathon getHackatonInCorso(){

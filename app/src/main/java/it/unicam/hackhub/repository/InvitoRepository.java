@@ -1,6 +1,7 @@
 package it.unicam.hackhub.repository;
 
 import it.unicam.hackhub.model.Invito;
+import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.model.stato.StatoInvito;
 
 import java.util.List;
@@ -19,6 +20,11 @@ public class InvitoRepository extends Repository<Invito>{
     public Set<Invito> getInvitiByState(StatoInvito stato){
         return getAll().stream()
                 .filter(i -> i.getStato().equals(stato)).collect(Collectors.toSet());
+    }
+
+    public Set<Invito> getInvitiByUtente(Utente utente){
+        return getAll().stream()
+                .filter(i -> i.getInvitato().equals(utente)).collect(Collectors.toSet());
     }
 }
 

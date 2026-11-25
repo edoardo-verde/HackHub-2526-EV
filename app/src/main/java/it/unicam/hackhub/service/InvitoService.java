@@ -19,15 +19,14 @@ public class InvitoService implements IInvitoService{
         invitoRepository.addElement(invito);
         //TODO notifica a utente invitato
     };
-    public void accettaInvito(Invito invito) {
-        invito.rispondiInvito(StatoInvito.ACCETTATO);
+    public void accettaInvito(Invito invito, Utente richiedente) {
+        invito.accettaInvito(richiedente);
     };
-    public void rifiutaInvito(Invito invito) {
-        invito.rispondiInvito(StatoInvito.RIFIUTATO);
+    public void rifiutaInvito(Invito invito, Utente richiedente) {
+        invito.rifiutaInvito(richiedente);
     };
 
     public Set<Invito> getListaInvito(Utente utente){
-        return invitoRepository.getAll().stream()
-                .filter(invito -> invito.getInvitato().equals(utente)).collect(Collectors.toSet());
+        return invitoRepository.getInvitiByUtente(utente);
     };
 }
