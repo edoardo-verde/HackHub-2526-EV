@@ -18,11 +18,11 @@ public class SottomissioneRepository extends Repository<Sottomissione>{
     }
 
     public Set<Sottomissione> getByTeam(Team team){
-        return getAll().stream().filter(s->s.getTeam().equals(team)).collect(Collectors.toSet());
+        return getStreamToSet(s->s.getTeam().equals(team));
     }
 
     public Set<Sottomissione> getByHackathon(Hackathon hackathon){
-        return getAll().stream().filter(s->s.getHackathon().equals(hackathon)).collect(Collectors.toSet());
+        return getStreamToSet(s->s.getHackathon().equals(hackathon));
     }
 
     public Sottomissione getByHackathonAndTeam(Hackathon hackathon, Team team) {

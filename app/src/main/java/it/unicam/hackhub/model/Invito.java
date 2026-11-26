@@ -39,8 +39,8 @@ public class Invito extends Entita{
     }
 
     public void accettaInvito(Utente richiedente){
-        verificaPendente();
         verificaRichiedente(richiedente);
+        verificaPendente();
         if(invitato.hasTeam())
             throw new IllegalStateException("L'utente fa già parte di un team.");
         team.aggiungiUtente(invitato);
@@ -48,13 +48,21 @@ public class Invito extends Entita{
     }
 
     public void rifiutaInvito(Utente richiedente){
-        verificaPendente();
         verificaRichiedente(richiedente);
+        verificaPendente();
         setStato(StatoInvito.RIFIUTATO);
     }
 
+    public boolean isVisibileDa(Utente utente){
+        return (isDestinatario(utente) || team.getComponenti().contains(utente));
+    }
+
+    public boolean isDestinatario(Utente utente){
+        return utente.equals(this.invitato);
+    }
+
     private void verificaRichiedente(Utente richiedente){
-        if(!richiedente.equals(invitato))
+        if(!isDestinatario(richiedente))
             throw new AccessoNegatoException("Solo il destinatario può rispondere all'invito.");
     }
 

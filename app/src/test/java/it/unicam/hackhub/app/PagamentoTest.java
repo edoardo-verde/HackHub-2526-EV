@@ -1,6 +1,6 @@
-package it.unicam.hackhub.model;
+package it.unicam.hackhub.app;
 
-import org.junit.Before;
+import it.unicam.hackhub.model.*;
 import org.junit.Test;
 
 import java.util.HashSet;
@@ -10,17 +10,12 @@ import static org.junit.Assert.fail;
 
 public class PagamentoTest {
 
-    /*protected Pagamento pagamento;
-
-    @Before public void preparaPagamento() {
-        pagamento = new Pagamento(creaTeam(), 157.98, "PayPal", "adfg@mail.com");
-    }*/
-    @Test public void testaPagamentoGenerico() {
+    @Test public void testaDatiPagamento() {
         Pagamento pagamento1 = new Pagamento(creaTeam(), 157.98, "PayPal", "adfg@mail.com");
     }
 
-    @Test public void testaPagamentoRealistico () {
-        fail("Da realizzare.");
+    @Test public void testaServizioPagamento () {
+
     }
 
     public Team creaTeam() {

@@ -20,12 +20,11 @@ public class HackatonRepository extends Repository<Hackathon>{
     }
 
     public Set<Hackathon> getHackathonbyStato(StatoHackathon stato){
-        return getAll().stream()
-                .filter(hackathon -> hackathon.getStato().equals(stato)).collect(Collectors.toSet());
+        return getStreamToSet(hackathon -> hackathon.getStato().equals(stato));
     }
 
     public Set<Hackathon> getHackathonByStaff(Utente utente){
-        return getAll().stream().filter(h -> h.getMentori().contains(utente) ||
-                h.getGiudice().equals(utente) || h.getOrganizzatore().equals(utente)).collect(Collectors.toSet());
+        return getStreamToSet(h -> h.getMentori().contains(utente) ||
+                h.getGiudice().equals(utente) || h.getOrganizzatore().equals(utente));
     }
 }
