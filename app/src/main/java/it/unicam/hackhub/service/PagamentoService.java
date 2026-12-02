@@ -16,7 +16,6 @@ public class PagamentoService implements IPagamentoService {
     }
 
     public void eseguiPagamento(Pagamento pagamento) {
-        pagamento.verificaDatiPagamento();
         checkSePagamentoGiaFatto(pagamento.getTeamVincitore());
         pagamentoRepository.addElement(pagamento);
     }
