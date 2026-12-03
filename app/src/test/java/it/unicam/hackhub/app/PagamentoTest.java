@@ -28,14 +28,12 @@ public class PagamentoTest {
         pagamento = new Pagamento(teamEsempio, 157.98, "PayPal", "adfg@mail.com");
     }
 
-    @Test public void testaDatiPagamentoGiusto() {
+    @Test public void testaDatiPagamento() {
         new Pagamento(teamEsempio, 157.98, "PayPal", "adfg@mail.com");
         new Pagamento(teamEsempio, 110.49, "Bonifico Bancario", "IT01ABCD12345678EFG");
 
         System.out.println(pagamento.getId()+" "+pagamento.getTeamVincitore()+" "+pagamento.getImportoVincita()+" "+pagamento.getMetodoPagamento()+" "+pagamento.getCoordinata());
-    }
 
-    @Test public void testaDatiPagamentoSbagliato() {
         assertThrows(PagamentoFallitoException.class, () -> {
             new Pagamento(teamEsempio, 210.02, "People", "ids@mail.com");
         }).printStackTrace();
@@ -64,13 +62,11 @@ public class PagamentoTest {
     }
 
     public Team creaTeam() {
-        String nomeTeam = "TeamEsempio";
-        Set<Utente> membriTeam = new HashSet<>();
-        membriTeam.add(new Utente("Riccardo Gialli", "edogialli", "edogialli@edoardi.it", "password"));
-        membriTeam.add(new Utente("Leonardo Bianchi", "leobianchi", "leobianchi@leonardi.it", "ids2526"));
-        membriTeam.add(new Utente("Gerardo Violi", "gervioli", "gervioli@gerardi.it", "wordpass"));
-        membriTeam.add(new Utente("Bernardo Aranci", "beraranci", "beraranci@bernardi.it", "unicam26"));
-
-        return new Team(nomeTeam, membriTeam);
+        return new Team("TeamEsempio", Set.of(
+                new Utente("Riccardo Gialli", "edogialli", "edogialli@edoardi.it", "password"),
+                new Utente("Leonardo Bianchi", "leobianchi", "leobianchi@leonardi.it", "ids2526"),
+                new Utente("Gerardo Violi", "gervioli", "gervioli@gerardi.it", "wordpass"),
+                new Utente("Bernardo Aranci", "beraranci", "beraranci@bernardi.it", "unicam26")
+        ));
     }
 }
