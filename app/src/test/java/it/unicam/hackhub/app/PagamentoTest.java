@@ -32,7 +32,7 @@ public class PagamentoTest {
         new Pagamento(teamEsempio, 157.98, "PayPal", "adfg@mail.com");
         new Pagamento(teamEsempio, 110.49, "Bonifico Bancario", "IT01ABCD12345678EFG");
 
-        System.out.println(pagamento.getId()+" "+pagamento.getTeamVincitore()+" "+pagamento.getImportoVincita()+" "+pagamento.getMetodoPagamento()+" "+pagamento.getCoordinata());
+        //TODO System.out.println(pagamento.getId()+" "+pagamento.getTeamVincitore()+" "+pagamento.getImportoVincita()+" "+pagamento.getMetodoPagamento()+" "+pagamento.getCoordinata());
 
         assertThrows(PagamentoFallitoException.class, () -> {
             new Pagamento(teamEsempio, 210.02, "People", "ids@mail.com");
@@ -58,7 +58,7 @@ public class PagamentoTest {
     }
 
     @Test public void testaServizioPagamento() {
-        pagamentoService.eseguiPagamento(pagamento);
+        pagamentoService.eseguiPagamento(this.pagamento);
     }
 
     public Team creaTeam() {

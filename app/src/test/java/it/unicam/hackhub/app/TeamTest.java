@@ -26,7 +26,7 @@ public class TeamTest {
     }
 
     //Team
-    @Test public void testaCreazTeam() {
+    @Test public void testaCreazioneTeam() {
         new Team("TeamTest2");
         new Team("TeamTest3", listaUtenti());
     }

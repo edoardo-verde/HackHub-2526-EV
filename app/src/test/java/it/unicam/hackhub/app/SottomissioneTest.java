@@ -27,6 +27,22 @@ public class SottomissioneTest {
     }
 
     @Test public void testaInvioSottomissione() {
-        //sottomissioneService.invia((long) 1, new Utente("Edoardo Riccardi", "edoricca", "mail@posta.it", "password"), new NuovaSottomissioneDto());
+        sottomissioneService.invia(
+                (long) 1,
+                new Utente("Edoardo Riccardi", "edoricca", "mail@posta.it", "password"),
+                new NuovaSottomissioneDto((long) 1, "1234"));
+    }
+
+    @Test public void testaAggiornamentoSottomissione() {
+        sottomissioneService.aggiorna(
+                (long) 1,
+                new Utente("Edoardo Riccardi", "edoricca", "mail@posta.it", "password"),
+                new NuovaSottomissioneDto((long) 1, "1234"));
+    }
+
+    @Test public void testaGetSottomissioneHackathon() {
+        sottomissioneService.getSottomissioniByHackathon(
+                (long) 1,
+                new Utente("Giuseppe Bianchi", "giubianchi", "mail.ids@hackhub.org", "paword"));
     }
 }
