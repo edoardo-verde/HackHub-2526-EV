@@ -2,9 +2,12 @@ package it.unicam.hackhub.model.Hackathon;
 
 import it.unicam.hackhub.exceptions.AccessoNegatoException;
 import it.unicam.hackhub.model.Entita;
+import it.unicam.hackhub.model.Sottomissione;
 import it.unicam.hackhub.model.Team;
 import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.model.stato.StatoHackathon;
+import it.unicam.hackhub.model.stato.StatoHackathonIscrizione;
+import it.unicam.hackhub.model.stato.StatoHackathonValutazione;
 
 import java.util.HashSet;
 import java.time.LocalDate;
@@ -18,12 +21,14 @@ public class Hackathon extends Entita {
     private Utente giudice, organizzatore;
     private Set<Utente> mentori;
     private Set<Team> elencoTeam;
+    private Set<Sottomissione> sottomissioni;
     private StatoHackathon stato;
+    private Team teamVincitore;
 
 
     protected Hackathon(String nome, String luogo, LocalDate inizioIscrizioni, LocalDate scadenzaIscrizioni, LocalDate dataInizio, LocalDate dataFine, double premioInDenaro, int dimensioneMaxTeam, Utente giudice, Utente organizzatore, Set<Utente> mentori)
     {
-        this.stato = StatoHackathon.ISCRIZIONE;
+        this.stato = new StatoHackathonIscrizione();
         this.nome = nome;
         this.luogo = luogo;
         this.inizioIscrizioni = LocalDate.now();
@@ -36,6 +41,7 @@ public class Hackathon extends Entita {
         this.organizzatore = organizzatore;
         this.mentori = mentori;
         this.elencoTeam = new HashSet<>();
+        this.sottomissioni = new HashSet<>();
     }
 
     public String getNome() {
@@ -72,13 +78,13 @@ public class Hackathon extends Entita {
         return premioInDenaro;
     }
 
-   // public void setPremioInDenaro(double premioInDenaro) {this.premioInDenaro = premioInDenaro;}
+    // public void setPremioInDenaro(double premioInDenaro) {this.premioInDenaro = premioInDenaro;}
 
     public int getDimensioneMaxTeam() {
         return dimensioneMaxTeam;
     }
 
-   // public void setDimensioneMaxTeam(int dimensioneMaxTeam) {this.dimensioneMaxTeam = dimensioneMaxTeam;}
+    // public void setDimensioneMaxTeam(int dimensioneMaxTeam) {this.dimensioneMaxTeam = dimensioneMaxTeam;}
 
     public Utente getGiudice() {
         return giudice;
@@ -90,7 +96,7 @@ public class Hackathon extends Entita {
         return organizzatore;
     }
 
-   // public void setOrganizzatore(Utente organizzatore) {this.organizzatore = organizzatore;}
+    // public void setOrganizzatore(Utente organizzatore) {this.organizzatore = organizzatore;}
 
     public Set<Utente> getMentori() {
         return mentori;
@@ -117,7 +123,7 @@ public class Hackathon extends Entita {
     public void iscriviTeam(Team team, Utente richiedente)
     {
         verificaOrganizzatore(richiedente);
-        if(stato != StatoHackathon.ISCRIZIONE || team.teamImpegnato() || team.getComponenti().size() > dimensioneMaxTeam)
+        if(!(stato instanceof StatoHackathonIscrizione) || team.teamImpegnato() || team.getComponenti().size() > dimensioneMaxTeam)
             throw new IllegalStateException("Impossibile iscrivere questo team.");
         this.elencoTeam.add(team);
         team.setHackatonInCorso(this);
@@ -129,15 +135,34 @@ public class Hackathon extends Entita {
         return stato;
     }
 
+    public void setStato(StatoHackathon stato){this.stato = stato;}
+
     public LocalDate getInizioIscrizioni() {
         return inizioIscrizioni;
     }
 
-    public void aggiornaStato() {
-        if(LocalDate.now().isAfter(dataInizio) && LocalDate.now().isBefore(dataFine))
-            this.stato = StatoHackathon.CORSO;
-        if(LocalDate.now().isAfter(dataFine))
-            this.stato = StatoHackathon.VALUTAZIONE;
+    public Set<Sottomissione> getSottomissioni(){return sottomissioni;}
+
+    public void addSottomissione(Sottomissione sottomissione, Utente richiedente){
+        if(!isStaff(richiedente))
+            throw new AccessoNegatoException("Solo lo staff può aggiungere una sottomissione.");
+        sottomissioni.add(sottomissione);
+    }
+
+    public void setTeamVincitore(Team teamVincitore, Utente richiedente){
+        if(!richiedente.equals(giudice))
+            throw new AccessoNegatoException("Solo il giudice può proclamare un vincitore.");
+        if(!elencoTeam.contains(teamVincitore))
+            throw new IllegalArgumentException("Il team non è tra i partecipanti.");
+        if(!sottomissioniValutate())
+            throw new IllegalStateException("Non tutte le sottomissioni sono state valutate.");
+        if(!(stato instanceof StatoHackathonValutazione))
+            throw new IllegalStateException("");
+        this.teamVincitore = teamVincitore;
+    }
+
+    public boolean sottomissioniValutate(){
+        return sottomissioni.stream().allMatch(Sottomissione :: valutata);
     }
 
     public void verificaOrganizzatore(Utente organizzatore) {

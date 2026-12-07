@@ -5,7 +5,6 @@ import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.model.stato.StatoHackathon;
 
 import java.util.Set;
-import java.util.stream.Collectors;
 
 public class HackatonRepository extends Repository<Hackathon>{
 

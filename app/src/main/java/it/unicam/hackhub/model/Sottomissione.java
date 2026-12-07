@@ -1,5 +1,6 @@
 package it.unicam.hackhub.model;
 
+import it.unicam.hackhub.exceptions.AccessoNegatoException;
 import it.unicam.hackhub.model.Hackathon.Hackathon;
 
 import java.time.LocalDate;
@@ -9,14 +10,14 @@ public class Sottomissione extends Entita{
     private Team team;
     private Hackathon hackathon;
     private LocalDate dataSottomissione;
-    private int punteggio;
+    private Valutazione valutazione;
 
     public Sottomissione(String nome, Team team) {
         this.nome = nome;
         this.team = team;
         this.hackathon = team.getHackatonInCorso();
         this.dataSottomissione = LocalDate.now();
-        this.punteggio = 0;
+        this.valutazione = null;
     }
 
     public String getNome() {
@@ -39,11 +40,17 @@ public class Sottomissione extends Entita{
         return dataSottomissione;
     }
 
-    public int getPunteggio() {
-        return punteggio;
+    public Valutazione getValutazione() {
+        return valutazione;
     }
 
-    public void setPunteggio(int punteggio){
-        this.punteggio = punteggio;
+    public void setValutazione(Valutazione valutazione, Utente richiedente){
+        if(!hackathon.getGiudice().equals(richiedente))
+            throw new AccessoNegatoException("Solo il giudice può valutare una sottomissione.");
+        this.valutazione = valutazione;
+    }
+
+    public boolean valutata(){
+        return valutazione != null;
     }
 }

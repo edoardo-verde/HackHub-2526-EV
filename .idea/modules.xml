@@ -3,6 +3,10 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/HackHub-2526.iml" filepath="$PROJECT_DIR$/.idea/modules/HackHub-2526.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/HackHub-2526-EV.HackHub-2526.iml" filepath="$PROJECT_DIR$/.idea/modules/HackHub-2526-EV.HackHub-2526.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/HackHub-2526-EV.HackHub-2526.app.iml" filepath="$PROJECT_DIR$/.idea/modules/app/HackHub-2526-EV.HackHub-2526.app.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/HackHub-2526-EV.HackHub-2526.app.main~1.iml" filepath="$PROJECT_DIR$/.idea/modules/app/HackHub-2526-EV.HackHub-2526.app.main~1.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/HackHub-2526-EV.HackHub-2526.app.test~1.iml" filepath="$PROJECT_DIR$/.idea/modules/app/HackHub-2526-EV.HackHub-2526.app.test~1.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/HackHub-2526.app.iml" filepath="$PROJECT_DIR$/.idea/modules/app/HackHub-2526.app.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/HackHub-2526.app.main.iml" filepath="$PROJECT_DIR$/.idea/modules/app/HackHub-2526.app.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/HackHub-2526.app.test.iml" filepath="$PROJECT_DIR$/.idea/modules/app/HackHub-2526.app.test.iml" />

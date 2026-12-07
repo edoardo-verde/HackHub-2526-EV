@@ -8,7 +8,7 @@ public interface ITeamService {
     boolean abbandonaTeam(Utente utente);
     void cambioTeam(Utente utente, Team nuovoTeam);
 
-    Team getTeam(long id) throws Exception;
+    Team getTeam(long id);
     Team getTeamOf(Utente utente);
 
 
