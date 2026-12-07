@@ -13,8 +13,6 @@ public class Invito extends Entita{
     private LocalDateTime dataInvio;
 
     public Invito(Utente mittente, Utente invitato, Team team){
-        if(!mittente.getTeam().equals(team))
-            throw new AccessoNegatoException("");
         this.mittente = mittente;
         this.invitato = invitato;
         this.team = team;

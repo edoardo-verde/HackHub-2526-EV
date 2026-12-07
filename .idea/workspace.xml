@@ -4,8 +4,24 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2d1d3657-3ea7-4e8f-aa8c-70faa469c01b" name="Changes" comment="Correzioni sulla gestione delle eccezioni">
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_18_11_2026,_16_51_[Changes]/shelved.patch" beforeDir="false" />
+    <list default="true" id="2d1d3657-3ea7-4e8f-aa8c-70faa469c01b" name="Changes" comment="Modifica della logica degli stati di Hackathon">
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/model/Hackathon/Hackathon.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/model/hackathon/Hackathon.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/model/Hackathon/HackathonBuilder.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/model/hackathon/HackathonBuilder.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/model/Invito.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/model/Invito.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/model/Segnalazione.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/model/Segnalazione.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/model/Sottomissione.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/model/Sottomissione.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/model/Team.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/model/Team.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/model/stato/StatoHackathon.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/model/stato/StatoHackathon.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/model/stato/StatoHackathonConcluso.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/model/stato/StatoHackathonConcluso.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/model/stato/StatoHackathonCorso.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/model/stato/StatoHackathonCorso.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/model/stato/StatoHackathonIscrizione.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/model/stato/StatoHackathonIscrizione.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/model/stato/StatoHackathonValutazione.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/model/stato/StatoHackathonValutazione.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/repository/HackatonRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/repository/HackatonRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/repository/SottomissioneRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/repository/SottomissioneRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/service/HackathonService.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/service/HackathonService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/service/IHackathonService.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/service/IHackathonService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/service/SottomissioneService.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/it/unicam/hackhub/service/SottomissioneService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/test/java/it/unicam/hackhub/app/HackathonTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/test/java/it/unicam/hackhub/app/HackathonTest.java" afterDir="false" />
     </list>
     <list id="89c1f770-d685-4184-8103-370cb4b6dcca" name="Changes by andreacolonnini" comment="" />
     <option name="SHOW_DIALOG" value="false" />
@@ -36,8 +52,8 @@
         <option value="Enum" />
         <option value="Record" />
         <option value="Interface" />
-        <option value="Class" />
         <option value="Exception" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -133,7 +149,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795540005940</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="Modifica della logica degli stati di Hackathon">
+      <option name="closed" value="true" />
+      <created>1796657677005</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1796657677005</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -155,7 +179,8 @@
     <MESSAGE value="Sostituzione progetto gradle 2" />
     <MESSAGE value="Piccole correzioni" />
     <MESSAGE value="Correzioni sulla gestione delle eccezioni" />
-    <option name="LAST_COMMIT_MESSAGE" value="Correzioni sulla gestione delle eccezioni" />
+    <MESSAGE value="Modifica della logica degli stati di Hackathon" />
+    <option name="LAST_COMMIT_MESSAGE" value="Modifica della logica degli stati di Hackathon" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

@@ -1,12 +1,11 @@
 package it.unicam.hackhub.repository;
 
-import it.unicam.hackhub.model.Hackathon.Hackathon;
+import it.unicam.hackhub.model.hackathon.Hackathon;
 import it.unicam.hackhub.model.Sottomissione;
 import it.unicam.hackhub.model.Team;
 
 import java.util.NoSuchElementException;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 public class SottomissioneRepository extends Repository<Sottomissione>{
     public SottomissioneRepository() {super();}

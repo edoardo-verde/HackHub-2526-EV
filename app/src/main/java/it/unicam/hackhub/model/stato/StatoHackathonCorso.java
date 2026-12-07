@@ -1,8 +1,6 @@
 package it.unicam.hackhub.model.stato;
 
-import it.unicam.hackhub.model.Hackathon.Hackathon;
-import it.unicam.hackhub.model.Sottomissione;
-import it.unicam.hackhub.model.Utente;
+import it.unicam.hackhub.model.hackathon.Hackathon;
 
 import java.time.LocalDate;
 
@@ -11,8 +9,9 @@ public class StatoHackathonCorso extends StatoHackathon{
         super("In corso");
     }
 
-    public void caricaSottomissione(Hackathon hackathon, Sottomissione sottomissione, Utente richiedente){
-        hackathon.addSottomissione(sottomissione, richiedente);
+    public void verificaSottomissioni(Hackathon hackathon){
+        if(LocalDate.now().isAfter(hackathon.getDataFine()))
+            throw new IllegalStateException("La scadenza delle sottomissioni è passata.");
     }
 
     @Override

@@ -1,7 +1,7 @@
 package it.unicam.hackhub.service;
 
 import it.unicam.hackhub.dto.NuovoHackathonDto;
-import it.unicam.hackhub.model.Hackathon.Hackathon;
+import it.unicam.hackhub.model.hackathon.Hackathon;
 import it.unicam.hackhub.model.Team;
 import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.model.stato.StatoHackathon;

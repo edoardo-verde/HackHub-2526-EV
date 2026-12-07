@@ -1,10 +1,6 @@
 package it.unicam.hackhub.model.stato;
 
-import it.unicam.hackhub.model.Hackathon.Hackathon;
-import it.unicam.hackhub.model.Sottomissione;
-import it.unicam.hackhub.model.Team;
-import it.unicam.hackhub.model.Utente;
-import it.unicam.hackhub.model.Valutazione;
+import it.unicam.hackhub.model.hackathon.Hackathon;
 
 public abstract class StatoHackathon {
     private final String nome;
@@ -13,19 +9,19 @@ public abstract class StatoHackathon {
         this.nome = nome;
     }
 
-    public void iscriviTeam(Hackathon hackathon, Team team, Utente richiedente){
+    public void verificaIscrizione(Hackathon hackathon){
         nonConsentito("iscrivere un team");
     }
 
-    public void caricaSottomissione(Hackathon hackathon, Sottomissione sottomissione, Utente richiedente){
-        nonConsentito("caricare una sottomissione");
+    public void verificaSottomissioni(Hackathon hackathon){
+        nonConsentito("inviare o aggiornare una sottomissione");
     }
 
-    public void valutaSottomissione(Sottomissione sottomissione, Valutazione valutazione, Utente richiedente){
+    public void verificaValutazione(Hackathon hackathon){
         nonConsentito("valutare una sottomissione");
     }
 
-    public void proclamaVincitore(Hackathon hackathon, Team teamVincitore, Utente richiedente){
+    public void verificaProclamazione(Hackathon hackathon, boolean tutteValutate){
         nonConsentito("proclamare il vincitore");
     }
 

@@ -1,4 +1,4 @@
-package it.unicam.hackhub.model.Hackathon;
+package it.unicam.hackhub.model.hackathon;
 
 import it.unicam.hackhub.model.Utente;
 
@@ -76,7 +76,7 @@ public class HackathonBuilder {
     public Hackathon build() {
         valida();
         return new Hackathon(
-                nome, luogo, inizioIscrizioni, scadenzaIscrizioni, dataInizio, dataFine, premioInDenaro,
+                nome, luogo, scadenzaIscrizioni, dataInizio, dataFine, premioInDenaro,
                 dimensioneMaxTeam, giudice, organizzatore, mentori);
     }
 

@@ -1,4 +1,4 @@
-package it.unicam.hackhub.model.Hackathon;
+package it.unicam.hackhub.model.hackathon;
 
 import it.unicam.hackhub.exceptions.AccessoNegatoException;
 import it.unicam.hackhub.model.Entita;
@@ -7,7 +7,6 @@ import it.unicam.hackhub.model.Team;
 import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.model.stato.StatoHackathon;
 import it.unicam.hackhub.model.stato.StatoHackathonIscrizione;
-import it.unicam.hackhub.model.stato.StatoHackathonValutazione;
 
 import java.util.HashSet;
 import java.time.LocalDate;
@@ -26,7 +25,9 @@ public class Hackathon extends Entita {
     private Team teamVincitore;
 
 
-    protected Hackathon(String nome, String luogo, LocalDate inizioIscrizioni, LocalDate scadenzaIscrizioni, LocalDate dataInizio, LocalDate dataFine, double premioInDenaro, int dimensioneMaxTeam, Utente giudice, Utente organizzatore, Set<Utente> mentori)
+    protected Hackathon(String nome, String luogo, LocalDate scadenzaIscrizioni, LocalDate dataInizio,
+                        LocalDate dataFine, double premioInDenaro, int dimensioneMaxTeam, Utente giudice,
+                        Utente organizzatore, Set<Utente> mentori)
     {
         this.stato = new StatoHackathonIscrizione();
         this.nome = nome;
@@ -116,14 +117,16 @@ public class Hackathon extends Entita {
     }
 
     public void rimuoviMentore(Utente mentore, Utente richiedente){
-        verificaOrganizzatore(mentore);
+        verificaOrganizzatore(richiedente);
         this.mentori.remove(mentore);
     }
 
     public void iscriviTeam(Team team, Utente richiedente)
     {
-        verificaOrganizzatore(richiedente);
-        if(!(stato instanceof StatoHackathonIscrizione) || team.teamImpegnato() || team.getComponenti().size() > dimensioneMaxTeam)
+        stato.verificaIscrizione(this);
+        if(!team.getComponenti().contains(richiedente))
+            throw new AccessoNegatoException("Solo un componente del team può iscriverlo a un hackathon.");
+        if(team.teamImpegnato() || team.getComponenti().size() > dimensioneMaxTeam)
             throw new IllegalStateException("Impossibile iscrivere questo team.");
         this.elencoTeam.add(team);
         team.setHackatonInCorso(this);
@@ -143,25 +146,28 @@ public class Hackathon extends Entita {
 
     public Set<Sottomissione> getSottomissioni(){return sottomissioni;}
 
+    public Team getTeamVincitore(){return teamVincitore;}
+
     public void addSottomissione(Sottomissione sottomissione, Utente richiedente){
+        stato.verificaSottomissioni(this);
         if(!isStaff(richiedente))
             throw new AccessoNegatoException("Solo lo staff può aggiungere una sottomissione.");
         sottomissioni.add(sottomissione);
     }
 
     public void setTeamVincitore(Team teamVincitore, Utente richiedente){
-        if(!richiedente.equals(giudice))
-            throw new AccessoNegatoException("Solo il giudice può proclamare un vincitore.");
+        verificaOrganizzatore(richiedente);
+        stato.verificaProclamazione(this, sottomissioniValutate());
         if(!elencoTeam.contains(teamVincitore))
             throw new IllegalArgumentException("Il team non è tra i partecipanti.");
-        if(!sottomissioniValutate())
-            throw new IllegalStateException("Non tutte le sottomissioni sono state valutate.");
-        if(!(stato instanceof StatoHackathonValutazione))
-            throw new IllegalStateException("");
         this.teamVincitore = teamVincitore;
+        stato.prossimo(this);
+        liberaTuttiTeam();
     }
 
     public boolean sottomissioniValutate(){
+        if(sottomissioni.isEmpty())
+            throw new IllegalStateException("Non sono presenti sottomissioni.");
         return sottomissioni.stream().allMatch(Sottomissione :: valutata);
     }
 
@@ -172,5 +178,9 @@ public class Hackathon extends Entita {
 
     public boolean isStaff(Utente staff){
         return (organizzatore.equals(staff) || giudice.equals(staff) || mentori.contains(staff));
+    }
+
+    private void liberaTuttiTeam(){
+        elencoTeam.forEach(t -> t.setHackatonInCorso(null));
     }
 }

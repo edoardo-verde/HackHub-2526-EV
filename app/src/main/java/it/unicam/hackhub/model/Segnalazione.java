@@ -1,6 +1,6 @@
 package it.unicam.hackhub.model;
 
-import it.unicam.hackhub.model.Hackathon.Hackathon;
+import it.unicam.hackhub.model.hackathon.Hackathon;
 import it.unicam.hackhub.model.stato.StatoSegnalazione;
 
 import java.time.LocalDate;

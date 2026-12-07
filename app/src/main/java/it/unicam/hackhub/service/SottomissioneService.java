@@ -36,7 +36,8 @@ public class SottomissioneService implements ISottomissioneService{
     }
 
     public Sottomissione getSottomissione(Long idSottomissione, Utente staff){
-        sottomissioneRepository.getById(idSottomissione).getHackathon().isStaff(staff);
+        if(!sottomissioneRepository.getById(idSottomissione).getHackathon().isStaff(staff))
+            throw new AccessoNegatoException("Solo lo staff può consultare tutte le sottomissioni");
         return sottomissioneRepository.getById(idSottomissione);
     }
 

@@ -1,6 +1,6 @@
 package it.unicam.hackhub.model.stato;
 
-import it.unicam.hackhub.model.Hackathon.Hackathon;
+import it.unicam.hackhub.model.hackathon.Hackathon;
 
 public class StatoHackathonConcluso extends StatoHackathon{
     public StatoHackathonConcluso(){

@@ -1,8 +1,6 @@
 package it.unicam.hackhub.model.stato;
 
-import it.unicam.hackhub.model.Hackathon.Hackathon;
-import it.unicam.hackhub.model.Team;
-import it.unicam.hackhub.model.Utente;
+import it.unicam.hackhub.model.hackathon.Hackathon;
 
 import java.time.LocalDate;
 
@@ -12,8 +10,9 @@ public class StatoHackathonIscrizione extends StatoHackathon{
         super("In iscrizione");
     }
 
-    public void iscriviTeam(Hackathon hackathon, Team team, Utente richiedente){
-        hackathon.iscriviTeam(team, richiedente);
+    public void verificaIscrizione(Hackathon hackathon){
+        if(LocalDate.now().isAfter(hackathon.getScadenzaIscrizioni()))
+            throw new IllegalStateException("Le iscrizioni sono chiuse.");
     }
 
     @Override

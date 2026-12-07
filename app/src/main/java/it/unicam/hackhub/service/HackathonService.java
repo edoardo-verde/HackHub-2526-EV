@@ -1,8 +1,8 @@
 package it.unicam.hackhub.service;
 
-import it.unicam.hackhub.model.Hackathon.HackathonBuilder;
+import it.unicam.hackhub.model.hackathon.HackathonBuilder;
 import it.unicam.hackhub.dto.NuovoHackathonDto;
-import it.unicam.hackhub.model.Hackathon.Hackathon;
+import it.unicam.hackhub.model.hackathon.Hackathon;
 import it.unicam.hackhub.model.Team;
 import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.model.stato.StatoHackathon;
@@ -41,7 +41,7 @@ public class HackathonService implements IHackathonService{
 
     @Override
     public void iscriviTeam(long idHackathon, Team team, Utente richiedente) {
-        hackathons.getById(idHackathon).iscriviTeam(team, richiedente);
+        getHackathon(idHackathon).iscriviTeam(team, richiedente);
     }
 
     @Override

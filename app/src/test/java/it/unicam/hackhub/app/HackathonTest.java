@@ -1,7 +1,7 @@
 package it.unicam.hackhub.app;
 
-import it.unicam.hackhub.model.Hackathon.Hackathon;
-import it.unicam.hackhub.model.Hackathon.HackathonBuilder;
+import it.unicam.hackhub.model.hackathon.Hackathon;
+import it.unicam.hackhub.model.hackathon.HackathonBuilder;
 import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.repository.HackatonRepository;
 import it.unicam.hackhub.service.HackathonService;
