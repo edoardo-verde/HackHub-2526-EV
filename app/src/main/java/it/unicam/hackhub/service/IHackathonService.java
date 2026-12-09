@@ -13,9 +13,4 @@ public interface IHackathonService {
     void aggiungiMentore(long idHackathon, Utente richiedente, String usernameMentore);
     void proclamaVincitore(long idHackathon, Utente richiedente, long idTeam);
     void iscriviTeam(long idHackathon, Team team, Utente richiedente);
-    Set<Hackathon> elencaTutti();
-    Set<Hackathon> elencaPerStato(StatoHackathon statoHackathon);
-    Hackathon getHackathon(Long id);
-    Hackathon getHackathonDelTeam(Team team);
-    Set<Hackathon> getHackathonDoveStaff(Utente utente);
 }

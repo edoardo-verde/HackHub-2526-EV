@@ -49,67 +49,45 @@ public class Hackathon extends Entita {
         return nome;
     }
 
-    //public void setNome(String nome) {this.nome = nome;}
-
     public String getLuogo() {
         return luogo;
     }
-
-    //public void setLuogo(String luogo) {this.luogo = luogo;}
 
     public LocalDate getScadenzaIscrizioni() {
         return scadenzaIscrizioni;
     }
 
-    //public void setScadenzaIscrizioni(LocalDate scadenzaIscrizioni) {this.scadenzaIscrizioni = scadenzaIscrizioni;}
-
     public LocalDate getDataInizio() {
         return dataInizio;
     }
-
-    //public void setDataInizio(LocalDate dataInizio) {this.dataInizio = dataInizio;}
 
     public LocalDate getDataFine() {
         return dataFine;
     }
 
-    //public void setDataFine(LocalDate dataFine) {this.dataFine = dataFine;}
-
     public double getPremioInDenaro() {
         return premioInDenaro;
     }
-
-    // public void setPremioInDenaro(double premioInDenaro) {this.premioInDenaro = premioInDenaro;}
 
     public int getDimensioneMaxTeam() {
         return dimensioneMaxTeam;
     }
 
-    // public void setDimensioneMaxTeam(int dimensioneMaxTeam) {this.dimensioneMaxTeam = dimensioneMaxTeam;}
-
     public Utente getGiudice() {
         return giudice;
     }
-
-    //public void setGiudice(Utente giudice) {this.giudice = giudice;}
 
     public Utente getOrganizzatore() {
         return organizzatore;
     }
 
-    // public void setOrganizzatore(Utente organizzatore) {this.organizzatore = organizzatore;}
-
     public Set<Utente> getMentori() {
         return mentori;
     }
 
-    //public void setMentori(Set<Utente> mentori) {this.mentori = mentori;}
-
     public Set<Team> getElencoTeam() {
         return elencoTeam;
     }
-
-    //public void setElencoTeam(Set<Team> elencoTeam) {this.elencoTeam = elencoTeam;}
 
     public void aggiungiMentore(Utente mentore, Utente richiedente) {
         verificaOrganizzatore(richiedente);
@@ -138,7 +116,7 @@ public class Hackathon extends Entita {
         return stato;
     }
 
-    public void setStato(StatoHackathon stato){this.stato = stato;}
+    private void setStato(StatoHackathon stato){this.stato = stato;}
 
     public LocalDate getInizioIscrizioni() {
         return inizioIscrizioni;
@@ -161,7 +139,7 @@ public class Hackathon extends Entita {
         if(!elencoTeam.contains(teamVincitore))
             throw new IllegalArgumentException("Il team non è tra i partecipanti.");
         this.teamVincitore = teamVincitore;
-        stato.prossimo(this);
+        aggiornaStato();
         liberaTuttiTeam();
     }
 
@@ -182,5 +160,13 @@ public class Hackathon extends Entita {
 
     private void liberaTuttiTeam(){
         elencoTeam.forEach(t -> t.setHackatonInCorso(null));
+    }
+
+    private void aggiornaStato() {
+        StatoHackathon nuovo = stato.prossimo(this);
+        while (nuovo != stato) {
+            stato = nuovo;
+            nuovo = stato.prossimo(this);
+        }
     }
 }

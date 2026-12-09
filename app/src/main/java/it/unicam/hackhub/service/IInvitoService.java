@@ -10,8 +10,4 @@ public interface IInvitoService {
     void invita(Invito invito);
     void accettaInvito(Invito invito, Utente richiedente);
     void rifiutaInvito(Invito invito, Utente richiedente);
-
-    Set<Invito> getListaInvito(Utente utente);
-    Set<Invito> getInvitiByStato(StatoInvito stato);
-    Set<Invito> getInvitiRicevuti(Utente utente, StatoInvito stato);
 }

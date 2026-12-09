@@ -10,13 +10,15 @@ public class Sottomissione extends Entita{
     private Team team;
     private Hackathon hackathon;
     private LocalDate dataSottomissione;
+    private String link;
     private Valutazione valutazione;
 
-    public Sottomissione(String nome, Team team) {
+    public Sottomissione(String nome, Team team, String link) {
         this.nome = nome;
         this.team = team;
         this.hackathon = team.getHackatonInCorso();
         this.dataSottomissione = LocalDate.now();
+        this.link = link;
         this.valutazione = null;
     }
 
@@ -38,6 +40,14 @@ public class Sottomissione extends Entita{
 
     public LocalDate getDataSottomissione() {
         return dataSottomissione;
+    }
+
+    public String getLink(){
+        return link;
+    }
+
+    public void setLink(String link){
+        this.link = link;
     }
 
     public Valutazione getValutazione() {

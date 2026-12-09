@@ -25,9 +25,4 @@ public class InvitoService implements IInvitoService{
     public void rifiutaInvito(Invito invito, Utente richiedente) {
         invito.rifiutaInvito(richiedente);
     };
-
-    public Set<Invito> getListaInvito(Utente utente){return invitoRepository.getInvitiByUtente(utente);};
-    public Set<Invito> getInvitiByStato(StatoInvito stato) {return invitoRepository.getInvitiByState(stato);}
-    public Set<Invito> getInvitiRicevuti(Utente utente, StatoInvito stato){
-        return invitoRepository.getInvitiRicevuti(utente, stato);}
 }

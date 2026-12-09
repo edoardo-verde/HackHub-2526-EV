@@ -1,15 +1,10 @@
 package it.unicam.hackhub.service;
 
+import it.unicam.hackhub.dto.NuovoTeamDto;
 import it.unicam.hackhub.model.Team;
 import it.unicam.hackhub.model.Utente;
 
 public interface ITeamService {
-    void creaTeam(Team team);
+    void creaTeam(NuovoTeamDto nuovoTeamDto);
     boolean abbandonaTeam(Utente utente);
-    void cambioTeam(Utente utente, Team nuovoTeam);
-
-    Team getTeam(long id);
-    Team getTeamOf(Utente utente);
-
-
 }

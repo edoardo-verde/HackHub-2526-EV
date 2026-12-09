@@ -20,4 +20,9 @@ public class UtenteRepository extends Repository<Utente>{
         return getAll().stream()
                 .filter(u -> u.getUsername().equals(username)).findFirst();
     }
+
+    public Optional<Utente> getUtenteByEmail(String email){
+        return getAll().stream()
+                .filter(utente -> utente.getEmail().equals(email)).findFirst();
+    }
 }

@@ -10,9 +10,9 @@ public class Team extends Entita{
     private Set<Utente> componenti;
     private Hackathon hackatonInCorso;
 
-    public Team(String nome){
+    public Team(String nome, Utente fondatore){
         this.nome = nome;
-        this.componenti = new HashSet<>();
+        aggiungiUtente(fondatore);
     }
 
     public Team(String nome, Set<Utente> componenti){

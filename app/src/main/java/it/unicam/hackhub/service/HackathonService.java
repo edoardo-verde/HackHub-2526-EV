@@ -7,6 +7,7 @@ import it.unicam.hackhub.model.Team;
 import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.model.stato.StatoHackathon;
 import it.unicam.hackhub.repository.HackatonRepository;
+import it.unicam.hackhub.repository.TeamRepository;
 import it.unicam.hackhub.repository.UtenteRepository;
 
 import java.util.NoSuchElementException;
@@ -16,10 +17,12 @@ import java.util.Set;
 public class HackathonService implements IHackathonService{
     private HackatonRepository hackathons;
     private UtenteRepository utenti;
+    private TeamRepository teams;
 
-    public HackathonService(HackatonRepository hackathons, UtenteRepository utenti){
+    public HackathonService(HackatonRepository hackathons, UtenteRepository utenti, TeamRepository teams){
         this.hackathons = Objects.requireNonNull(hackathons);
         this.utenti = Objects.requireNonNull(utenti);
+        this.teams = Objects.requireNonNull(teams);
     }
 
     @Override
@@ -36,7 +39,7 @@ public class HackathonService implements IHackathonService{
 
     @Override
     public void proclamaVincitore(long idHackathon, Utente richiedente, long idTeam) {
-
+        getHackathon(idHackathon).setTeamVincitore(teams.getById(idTeam), richiedente);
     }
 
     @Override
@@ -44,34 +47,21 @@ public class HackathonService implements IHackathonService{
         getHackathon(idHackathon).iscriviTeam(team, richiedente);
     }
 
-    @Override
-    public Set<Hackathon> elencaTutti() {
-        return hackathons.getAll();
-    }
-
-    @Override
-    public Set<Hackathon> elencaPerStato(StatoHackathon statoHackathon) {
-        return hackathons.getHackathonbyStato(statoHackathon);
-    }
-
-    @Override
-    public Hackathon getHackathon(Long id) {
-        return hackathons.getById(id);
-    }
-
-    @Override
-    public Hackathon getHackathonDelTeam(Team team) {
-        return team.getHackatonInCorso();
-    }
-
-    @Override
-    public Set<Hackathon> getHackathonDoveStaff(Utente utente) {
+    private Set<Hackathon> getHackathonDoveStaff(Utente utente) {
         return hackathons.getHackathonByStaff(utente);
+    }
+
+    private Set<Hackathon> elencaPerStato(StatoHackathon statoHackathon) {
+        return hackathons.getHackathonbyStato(statoHackathon);
     }
 
     private Utente trovaUtente(String username) {
         return utenti.getUtenteByUsername(username)
                 .orElseThrow(() -> new NoSuchElementException("Utente inesistente: " + username));
+    }
+
+    private Hackathon getHackathon(Long id) {
+        return hackathons.getById(id);
     }
 
     private Hackathon costruisci(NuovoHackathonDto dto, Utente organizzatore) {
