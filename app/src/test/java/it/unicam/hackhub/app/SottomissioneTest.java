@@ -5,7 +5,6 @@ import it.unicam.hackhub.model.Sottomissione;
 import it.unicam.hackhub.model.Team;
 import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.repository.HackatonRepository;
-import it.unicam.hackhub.repository.SottomissioneRepository;
 import it.unicam.hackhub.service.SottomissioneService;
 import org.junit.Before;
 import org.junit.Test;

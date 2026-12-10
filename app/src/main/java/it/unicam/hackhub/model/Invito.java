@@ -12,10 +12,10 @@ public class Invito extends Entita{
     private StatoInvito stato;
     private LocalDateTime dataInvio;
 
-    public Invito(Utente mittente, Utente invitato, Team team){
+    public Invito(Utente mittente, Utente invitato){
         this.mittente = mittente;
         this.invitato = invitato;
-        this.team = team;
+        this.team = mittente.getTeam();
         this.stato = StatoInvito.PENDENTE;
         this.dataInvio = LocalDateTime.now();
     }
@@ -49,10 +49,6 @@ public class Invito extends Entita{
         verificaRichiedente(richiedente);
         verificaPendente();
         setStato(StatoInvito.RIFIUTATO);
-    }
-
-    public boolean isVisibileDa(Utente utente){
-        return (isDestinatario(utente) || team.getComponenti().contains(utente));
     }
 
     public boolean isDestinatario(Utente utente){

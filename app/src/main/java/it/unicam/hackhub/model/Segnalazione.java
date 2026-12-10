@@ -1,5 +1,6 @@
 package it.unicam.hackhub.model;
 
+import it.unicam.hackhub.exceptions.AccessoNegatoException;
 import it.unicam.hackhub.model.hackathon.Hackathon;
 import it.unicam.hackhub.model.stato.StatoSegnalazione;
 
@@ -51,19 +52,24 @@ public class Segnalazione extends Entita{
         this.descrizione = descrizione;
     }
 
-    public void setStatoSegnalazione(StatoSegnalazione statoSegnalazione) {
-        if(this.statoSegnalazione != StatoSegnalazione.APERTA)
-            throw new IllegalStateException("Segnalazione già lavorata");
+    private void setStatoSegnalazione(StatoSegnalazione statoSegnalazione, Utente giudice) {
+        if(!hackathon.getGiudice().equals(giudice))
+            throw new AccessoNegatoException("Solo il giudice può valutare una segnalazione.");
+        verificaLavorazione();
         this.statoSegnalazione = statoSegnalazione;
     }
 
-    public void respingi() {
-        setStatoSegnalazione(StatoSegnalazione.RIFIUTATA);
+    public void accetta(Utente giudice){
+        setStatoSegnalazione(StatoSegnalazione.ACCETTATA, giudice);
+        hackathon.eliminaTeam(team);
     }
 
-    public void squalificaTeam() {
-        if(!hackathon.eliminaTeam(team))
-            throw new NoSuchElementException("Team non presente.");
-        setStatoSegnalazione(StatoSegnalazione.ACCETTATA);
+    public void respingi(Utente giudice) {
+        setStatoSegnalazione(StatoSegnalazione.RIFIUTATA, giudice);
+    }
+
+    private void verificaLavorazione(){
+        if(statoSegnalazione != StatoSegnalazione.APERTA)
+            throw new IllegalStateException("Segnalazione già lavorata.");
     }
 }

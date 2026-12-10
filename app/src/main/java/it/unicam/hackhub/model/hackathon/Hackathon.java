@@ -10,6 +10,8 @@ import it.unicam.hackhub.model.stato.StatoHackathonIscrizione;
 
 import java.util.HashSet;
 import java.time.LocalDate;
+import java.util.NoSuchElementException;
+import java.util.Optional;
 import java.util.Set;
 
 public class Hackathon extends Entita {
@@ -110,7 +112,12 @@ public class Hackathon extends Entita {
         team.setHackatonInCorso(this);
     }
 
-    public boolean eliminaTeam(Team team){ return elencoTeam.remove(team); }
+    public void eliminaTeam(Team team){
+        if(!elencoTeam.contains(team))
+            throw new IllegalArgumentException("Team non presente.");
+        team.setHackatonInCorso(null);
+        elencoTeam.remove(team);
+    }
 
     public StatoHackathon getStato() {
         return stato;
@@ -124,13 +131,31 @@ public class Hackathon extends Entita {
 
     public Set<Sottomissione> getSottomissioni(){return sottomissioni;}
 
+    public Optional<Sottomissione> getSottomissioneDi(Team team){
+        return sottomissioni.stream().filter(s -> s.getTeam().equals(team)).findFirst();
+    }
+
+    public Optional<Sottomissione> getSottomissione(Long id) {
+        return sottomissioni.stream().filter(s -> id.equals(s.getId())).findFirst();
+    }
+
     public Team getTeamVincitore(){return teamVincitore;}
 
-    public void addSottomissione(Sottomissione sottomissione, Utente richiedente){
+    public Sottomissione inviaSottomissione(Utente membro, Sottomissione sottomissione) {
         stato.verificaSottomissioni(this);
-        if(!isStaff(richiedente))
-            throw new AccessoNegatoException("Solo lo staff può aggiungere una sottomissione.");
+        if (membro.getTeam() == null || !elencoTeam.contains(membro.getTeam()))
+            throw new AccessoNegatoException("Solo un team iscritto può inviare una sottomissione.");
+        if (getSottomissioneDi(membro.getTeam()).isPresent())
+            throw new IllegalStateException("Il team ha già inviato una sottomissione: aggiornala.");
         sottomissioni.add(sottomissione);
+        return sottomissione;
+    }
+
+    public void aggiornaSottomissione(Utente membro, String nome, String link) {
+        stato.verificaSottomissioni(this);
+        Sottomissione s = getSottomissioneDi(membro.getTeam())
+                .orElseThrow(() -> new NoSuchElementException("Il tuo team non ha ancora inviato nulla."));
+        s.aggiorna(nome, link, membro);
     }
 
     public void setTeamVincitore(Team teamVincitore, Utente richiedente){

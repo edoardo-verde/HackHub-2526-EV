@@ -12,6 +12,7 @@ public class Team extends Entita{
 
     public Team(String nome, Utente fondatore){
         this.nome = nome;
+        componenti = new HashSet<>();
         aggiungiUtente(fondatore);
     }
 
@@ -33,17 +34,21 @@ public class Team extends Entita{
     }
 
     public void aggiungiUtente(Utente utente){
+        if(teamImpegnato())
+            throw new IllegalStateException("Impossibile modificare il team se è impegnato in un hackathon");
         if(utente.hasTeam())
-            throw new IllegalStateException("Impossibile aggiungere utente.");
+            throw new IllegalStateException("L'utente appartiene già a un altro team.");
+
         componenti.add(utente);
         utente.setTeam(this);
     }
 
     public void eliminaUtente(Utente utente){
-        if(componenti.remove(utente))
-            utente.setTeam(null);
-        else
-            throw new IllegalArgumentException("L'utente non è parte del team.");
+        if(teamImpegnato())
+            throw new IllegalStateException("Impossibile modificare il team se è impegnato in un hackathon");
+        if(!componenti.remove(utente))
+            throw new IllegalArgumentException("Utente non presente nel team.");
+        utente.setTeam(null);
     }
 
     public Hackathon getHackatonInCorso(){

@@ -10,9 +10,5 @@ import java.util.Set;
 public interface ISottomissioneService {
     Sottomissione invia(Utente membro, NuovaSottomissioneDto dto);
     void aggiorna(Long idSottomissione, Utente membro, NuovaSottomissioneDto dto);
-    void valuta(Long idSottomissione, Utente giudice, ValutazioneDto valutazioneDto);
-    Sottomissione getSottomissioneDelMioTeam(Long idHackathon, Utente membro);
-
-    Set<Sottomissione> getSottomissioniByHackathon(Long idHackathon, Utente staff);
-    Sottomissione getSottomissione(Long idSottomissione, Utente staff);
+    void valuta(Long idHackathon, Long idSottomissione, Utente giudice, ValutazioneDto valutazioneDto);
 }

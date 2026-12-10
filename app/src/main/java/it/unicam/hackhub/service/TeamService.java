@@ -17,11 +17,11 @@ public class TeamService implements ITeamService{
     }
 
     public void creaTeam(NuovoTeamDto nuovoTeamDto){
-        Team nuovoTeam = new Team(nuovoTeamDto.nome(), utenteRepository.getById(nuovoTeamDto.idUtente()));
-        if(teamRepository.getAll().stream().anyMatch(team -> team.getNome().equals(nuovoTeam.getNome())))
+        if(teamRepository.getByName(nuovoTeamDto.nome()).isPresent())
             throw new IllegalArgumentException("Team già esistente");
-        teamRepository.addElement(nuovoTeam);
+        teamRepository.addElement(new Team(nuovoTeamDto.nome(), utenteRepository.getById(nuovoTeamDto.idUtente())));
     }
+
     public boolean abbandonaTeam(Utente utente){
         if(utente.hasTeam() && !utente.getTeam().teamImpegnato()){
             teamRepository.getAll()

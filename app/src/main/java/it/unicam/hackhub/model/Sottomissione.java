@@ -8,7 +8,6 @@ import java.time.LocalDate;
 public class Sottomissione extends Entita{
     private String nome;
     private Team team;
-    private Hackathon hackathon;
     private LocalDate dataSottomissione;
     private String link;
     private Valutazione valutazione;
@@ -16,7 +15,6 @@ public class Sottomissione extends Entita{
     public Sottomissione(String nome, Team team, String link) {
         this.nome = nome;
         this.team = team;
-        this.hackathon = team.getHackatonInCorso();
         this.dataSottomissione = LocalDate.now();
         this.link = link;
         this.valutazione = null;
@@ -26,16 +24,12 @@ public class Sottomissione extends Entita{
         return nome;
     }
 
-    public void setNome(String nome) {
+    private void setNome(String nome) {
         this.nome = nome;
     }
 
     public Team getTeam() {
         return team;
-    }
-
-    public Hackathon getHackathon() {
-        return hackathon;
     }
 
     public LocalDate getDataSottomissione() {
@@ -46,8 +40,15 @@ public class Sottomissione extends Entita{
         return link;
     }
 
-    public void setLink(String link){
+    private void setLink(String link){
         this.link = link;
+    }
+
+    public void aggiorna(String nome, String link, Utente richiedente){
+        if(!team.getComponenti().contains(richiedente))
+            throw new AccessoNegatoException("Solo un componente del team può aggiornare una sottomissione.");
+        setNome(nome);
+        setLink(link);
     }
 
     public Valutazione getValutazione() {
@@ -55,7 +56,7 @@ public class Sottomissione extends Entita{
     }
 
     public void setValutazione(Valutazione valutazione, Utente richiedente){
-        if(!hackathon.getGiudice().equals(richiedente))
+        if(!team.getHackatonInCorso().getGiudice().equals(richiedente))
             throw new AccessoNegatoException("Solo il giudice può valutare una sottomissione.");
         this.valutazione = valutazione;
     }
