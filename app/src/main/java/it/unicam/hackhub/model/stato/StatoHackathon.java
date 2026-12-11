@@ -25,6 +25,8 @@ public abstract class StatoHackathon {
         nonConsentito("proclamare il vincitore");
     }
 
+    public void verificaSupporto(Hackathon hackathon){nonConsentito("richiedere supporto");}
+
     public String getNome(){
         return nome;
     }

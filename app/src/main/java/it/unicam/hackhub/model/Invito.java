@@ -13,6 +13,8 @@ public class Invito extends Entita{
     private LocalDateTime dataInvio;
 
     public Invito(Utente mittente, Utente invitato){
+        if(!mittente.hasTeam())
+            throw new IllegalStateException("Nessun team in cui invitare il destinatario.");
         this.mittente = mittente;
         this.invitato = invitato;
         this.team = mittente.getTeam();

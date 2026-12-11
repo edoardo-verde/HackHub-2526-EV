@@ -14,7 +14,7 @@ import java.util.NoSuchElementException;
 import java.util.Set;
 
 public class SottomissioneService implements ISottomissioneService{
-    HackatonRepository hackatonRepository;
+    private final HackatonRepository hackatonRepository;
 
     public SottomissioneService(HackatonRepository hackatonRepository) {
         this.hackatonRepository = hackatonRepository;
@@ -25,16 +25,14 @@ public class SottomissioneService implements ISottomissioneService{
         membro.getTeam().getHackatonInCorso().inviaSottomissione(membro,sottomissione);
         return sottomissione;
     }
-    public void aggiorna(Long idSottomissione, Utente membro, NuovaSottomissioneDto dto){
-        Sottomissione sottomissione = membro.getTeam().getHackatonInCorso().getSottomissioneDi(membro.getTeam())
-                .orElseThrow(() -> new NoSuchElementException("Sottomissione non trovata."));
-        sottomissione.aggiorna(dto.nome(), dto.link(), membro);
+
+    public void aggiorna(Long idHackathon, Utente membro, NuovaSottomissioneDto dto){
+        hackatonRepository.getById(idHackathon).aggiornaSottomissione(membro, dto.nome(), dto.link());
     }
 
     public void valuta(Long idHackathon, Long idSottomissione, Utente giudice, ValutazioneDto valutazioneDto){
-        hackatonRepository.getById(idHackathon).getSottomissione(idSottomissione)
-                .orElseThrow(()-> new NoSuchElementException("Sottomissione non trovata."))
-                .setValutazione(new Valutazione(valutazioneDto.giudizio(), valutazioneDto.voto()), giudice);
+        hackatonRepository.getById(idHackathon).valutaSottomissione(giudice, idSottomissione,
+                new Valutazione(valutazioneDto.giudizio(), valutazioneDto.voto()));
     }
 
 

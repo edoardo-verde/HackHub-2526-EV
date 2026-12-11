@@ -9,6 +9,6 @@ import java.util.Set;
 
 public interface ISottomissioneService {
     Sottomissione invia(Utente membro, NuovaSottomissioneDto dto);
-    void aggiorna(Long idSottomissione, Utente membro, NuovaSottomissioneDto dto);
+    void aggiorna(Long idHackathon, Utente membro, NuovaSottomissioneDto dto);
     void valuta(Long idHackathon, Long idSottomissione, Utente giudice, ValutazioneDto valutazioneDto);
 }

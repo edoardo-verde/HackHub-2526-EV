@@ -1,9 +1,5 @@
 package it.unicam.hackhub.model;
 
-import java.util.List;
-import java.util.ArrayList;
-import java.util.Scanner;
-
 public class Utente extends Entita{
     private String nomeCognome, username, email, password;
     private Team team;
@@ -35,7 +31,12 @@ public class Utente extends Entita{
     public String getPassword() {return password;}
     public void setPassword(String password) {this.password = password;}
 
-    public Team getTeam() {return team;}
+    public Team getTeam() {
+        if(team == null)
+            throw new IllegalStateException("L'utente non fa parte di alcun team.");
+        return team;
+    }
+
     public void setTeam(Team team) {this.team = team;}
     public boolean hasTeam(){
         return team!=null;

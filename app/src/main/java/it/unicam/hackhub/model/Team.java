@@ -52,6 +52,8 @@ public class Team extends Entita{
     }
 
     public Hackathon getHackatonInCorso(){
+        if(hackatonInCorso == null)
+            throw new IllegalStateException("Il team non sta partecipando ad alcun hackathon.");
         return this.hackatonInCorso;
     }
 

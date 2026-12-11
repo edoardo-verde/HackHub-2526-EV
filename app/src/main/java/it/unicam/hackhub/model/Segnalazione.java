@@ -16,6 +16,7 @@ public class Segnalazione extends Entita{
     private String descrizione;
 
     public Segnalazione(Team team, Utente mentore, String descrizione){
+        verificaValidita(team, mentore);
         this.team = team;
         this.mentore = mentore;
         this.hackathon = team.getHackatonInCorso();
@@ -52,9 +53,8 @@ public class Segnalazione extends Entita{
         this.descrizione = descrizione;
     }
 
-    private void setStatoSegnalazione(StatoSegnalazione statoSegnalazione, Utente giudice) {
-        if(!hackathon.getGiudice().equals(giudice))
-            throw new AccessoNegatoException("Solo il giudice può valutare una segnalazione.");
+    private void setStatoSegnalazione(StatoSegnalazione statoSegnalazione, Utente organizzatore) {
+        hackathon.verificaOrganizzatore(organizzatore);
         verificaLavorazione();
         this.statoSegnalazione = statoSegnalazione;
     }
@@ -71,5 +71,10 @@ public class Segnalazione extends Entita{
     private void verificaLavorazione(){
         if(statoSegnalazione != StatoSegnalazione.APERTA)
             throw new IllegalStateException("Segnalazione già lavorata.");
+    }
+
+    private void verificaValidita(Team team, Utente mentore){
+        if(!team.getHackatonInCorso().getMentori().contains(mentore))
+            throw new AccessoNegatoException("Solo i mentori possono inviare una segnalazione.");
     }
 }

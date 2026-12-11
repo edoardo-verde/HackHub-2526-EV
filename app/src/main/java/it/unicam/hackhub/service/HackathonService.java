@@ -43,21 +43,25 @@ public class HackathonService implements IHackathonService{
     }
 
     @Override
-    public void iscriviTeam(long idHackathon, Team team, Utente richiedente) {
-        getHackathon(idHackathon).iscriviTeam(team, richiedente);
+    public void iscriviTeam(long idHackathon, Utente richiedente) {
+        getHackathon(idHackathon).iscriviTeam(richiedente.getTeam());
     }
 
-    private Set<Hackathon> getHackathonDoveStaff(Utente utente) {
+    public Set<Hackathon> getHackathonDoveStaff(Utente utente) {
         return hackathons.getHackathonByStaff(utente);
     }
 
-    private Set<Hackathon> elencaPerStato(StatoHackathon statoHackathon) {
+    public Set<Hackathon> elencaPerStato(StatoHackathon statoHackathon) {
         return hackathons.getHackathonbyStato(statoHackathon);
+    }
+
+    public Set<Hackathon> elencaTutti(){
+        return hackathons.getAll();
     }
 
     private Utente trovaUtente(String username) {
         return utenti.getUtenteByUsername(username)
-                .orElseThrow(() -> new NoSuchElementException("Utente inesistente: " + username));
+                .orElseThrow(() -> new NoSuchElementException("Utente non trovato."));
     }
 
     private Hackathon getHackathon(Long id) {

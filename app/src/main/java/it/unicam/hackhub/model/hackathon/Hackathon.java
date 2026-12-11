@@ -1,18 +1,12 @@
 package it.unicam.hackhub.model.hackathon;
 
 import it.unicam.hackhub.exceptions.AccessoNegatoException;
-import it.unicam.hackhub.model.Entita;
-import it.unicam.hackhub.model.Sottomissione;
-import it.unicam.hackhub.model.Team;
-import it.unicam.hackhub.model.Utente;
+import it.unicam.hackhub.model.*;
 import it.unicam.hackhub.model.stato.StatoHackathon;
 import it.unicam.hackhub.model.stato.StatoHackathonIscrizione;
 
-import java.util.HashSet;
+import java.util.*;
 import java.time.LocalDate;
-import java.util.NoSuchElementException;
-import java.util.Optional;
-import java.util.Set;
 
 public class Hackathon extends Entita {
     private String nome, luogo;
@@ -42,7 +36,7 @@ public class Hackathon extends Entita {
         this.dimensioneMaxTeam = dimensioneMaxTeam;
         this.giudice = giudice;
         this.organizzatore = organizzatore;
-        this.mentori = mentori;
+        this.mentori = new HashSet<>(mentori);
         this.elencoTeam = new HashSet<>();
         this.sottomissioni = new HashSet<>();
     }
@@ -84,11 +78,11 @@ public class Hackathon extends Entita {
     }
 
     public Set<Utente> getMentori() {
-        return mentori;
+        return Collections.unmodifiableSet(mentori);
     }
 
     public Set<Team> getElencoTeam() {
-        return elencoTeam;
+        return Collections.unmodifiableSet(elencoTeam);
     }
 
     public void aggiungiMentore(Utente mentore, Utente richiedente) {
@@ -101,11 +95,9 @@ public class Hackathon extends Entita {
         this.mentori.remove(mentore);
     }
 
-    public void iscriviTeam(Team team, Utente richiedente)
+    public void iscriviTeam(Team team)
     {
         stato.verificaIscrizione(this);
-        if(!team.getComponenti().contains(richiedente))
-            throw new AccessoNegatoException("Solo un componente del team può iscriverlo a un hackathon.");
         if(team.teamImpegnato() || team.getComponenti().size() > dimensioneMaxTeam)
             throw new IllegalStateException("Impossibile iscrivere questo team.");
         this.elencoTeam.add(team);
@@ -129,7 +121,7 @@ public class Hackathon extends Entita {
         return inizioIscrizioni;
     }
 
-    public Set<Sottomissione> getSottomissioni(){return sottomissioni;}
+    public Set<Sottomissione> getSottomissioni(){return Collections.unmodifiableSet(sottomissioni);}
 
     public Optional<Sottomissione> getSottomissioneDi(Team team){
         return sottomissioni.stream().filter(s -> s.getTeam().equals(team)).findFirst();
@@ -156,6 +148,14 @@ public class Hackathon extends Entita {
         Sottomissione s = getSottomissioneDi(membro.getTeam())
                 .orElseThrow(() -> new NoSuchElementException("Il tuo team non ha ancora inviato nulla."));
         s.aggiorna(nome, link, membro);
+    }
+
+    public void valutaSottomissione(Utente richiedente, Long idSottomissione, Valutazione valutazione){
+        if(!richiedente.equals(giudice))
+            throw new AccessoNegatoException("Solo il giudice può valutare una sottomissione.");
+        stato.verificaValutazione(this);
+        getSottomissione(idSottomissione).orElseThrow(() -> new NoSuchElementException("Sottomissione non trovata."))
+                .setValutazione(valutazione);
     }
 
     public void setTeamVincitore(Team teamVincitore, Utente richiedente){
@@ -187,7 +187,7 @@ public class Hackathon extends Entita {
         elencoTeam.forEach(t -> t.setHackatonInCorso(null));
     }
 
-    private void aggiornaStato() {
+    public void aggiornaStato() {
         StatoHackathon nuovo = stato.prossimo(this);
         while (nuovo != stato) {
             stato = nuovo;

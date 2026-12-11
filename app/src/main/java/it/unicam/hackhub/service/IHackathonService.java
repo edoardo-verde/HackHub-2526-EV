@@ -12,5 +12,9 @@ public interface IHackathonService {
     Hackathon creaHackathon(NuovoHackathonDto hackathonDto, Utente organizzatore);
     void aggiungiMentore(long idHackathon, Utente richiedente, String usernameMentore);
     void proclamaVincitore(long idHackathon, Utente richiedente, long idTeam);
-    void iscriviTeam(long idHackathon, Team team, Utente richiedente);
+    void iscriviTeam(long idHackathon, Utente richiedente);
+
+    public Set<Hackathon> getHackathonDoveStaff(Utente utente);
+    public Set<Hackathon> elencaPerStato(StatoHackathon statoHackathon);
+    public Set<Hackathon> elencaTutti();
 }

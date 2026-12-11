@@ -5,6 +5,7 @@ import it.unicam.hackhub.model.Team;
 import it.unicam.hackhub.model.Utente;
 
 public interface ITeamService {
-    void creaTeam(NuovoTeamDto nuovoTeamDto);
-    boolean abbandonaTeam(Utente utente);
+    void creaTeam(NuovoTeamDto nuovoTeamDto, Utente membro);
+    void aggiungiMembro(String username, Utente richiedente);
+    void abbandonaTeam(Utente utente);
 }

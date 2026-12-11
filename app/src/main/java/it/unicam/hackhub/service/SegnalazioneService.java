@@ -6,7 +6,7 @@ import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.repository.SegnalazioneRepository;
 import it.unicam.hackhub.repository.TeamRepository;
 
-public class SegnalazioneService implements ISeganalazioneService{
+public class SegnalazioneService implements ISegnalazioneService {
     private final SegnalazioneRepository segnalazioneRepository;
     private final TeamRepository teamRepository;
 

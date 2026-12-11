@@ -6,6 +6,7 @@ import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.repository.InvitoRepository;
 import it.unicam.hackhub.repository.UtenteRepository;
 
+import java.util.NoSuchElementException;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -19,13 +20,17 @@ public class InvitoService implements IInvitoService{
     }
 
     public void invita(String usernameInvitato, Utente mittente){
-        invitoRepository.addElement(new Invito(mittente, utenteRepository.getUtenteByUsername(usernameInvitato).get()));
+        invitoRepository.addElement(new Invito(mittente, utenteRepository.getUtenteByUsername(usernameInvitato)
+                .orElseThrow(() -> new NoSuchElementException("Utente non trovato."))));
         //TODO notifica a utente invitato
     };
-    public void accettaInvito(Invito invito, Utente richiedente) {
-        invito.accettaInvito(richiedente);
+    public void accettaInvito(Long idInvito, Utente richiedente) {
+        invitoRepository.getById(idInvito).accettaInvito(richiedente);
     };
-    public void rifiutaInvito(Invito invito, Utente richiedente) {
-        invito.rifiutaInvito(richiedente);
+    public void rifiutaInvito(Long idInvito, Utente richiedente) {
+        invitoRepository.getById(idInvito).rifiutaInvito(richiedente);
     };
+    public Set<Invito> getMyInviti(Utente richiedente){
+        return invitoRepository.getInvitiByUtente(richiedente);
+    }
 }

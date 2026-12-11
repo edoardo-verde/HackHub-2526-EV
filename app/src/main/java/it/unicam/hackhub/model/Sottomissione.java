@@ -55,9 +55,7 @@ public class Sottomissione extends Entita{
         return valutazione;
     }
 
-    public void setValutazione(Valutazione valutazione, Utente richiedente){
-        if(!team.getHackatonInCorso().getGiudice().equals(richiedente))
-            throw new AccessoNegatoException("Solo il giudice può valutare una sottomissione.");
+    public void setValutazione(Valutazione valutazione){
         this.valutazione = valutazione;
     }
 
