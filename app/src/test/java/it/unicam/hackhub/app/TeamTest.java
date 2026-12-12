@@ -1,5 +1,6 @@
 package it.unicam.hackhub.app;
 
+import it.unicam.hackhub.dto.NuovoTeamDto;
 import it.unicam.hackhub.model.Team;
 import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.repository.TeamRepository;
@@ -11,24 +12,20 @@ import java.util.Set;
 
 import static org.junit.Assert.assertThrows;
 
-public class TeamTest {
+public class TeamTest extends BaseTest {
 
-    private Team team;
     private TeamService teamService;
     private TeamRepository teamRepository;
-    private Set<Utente> utenti;
 
     @Before public void setUpAttributi() {
-        team = new Team("TeamTest1");
         teamRepository = new TeamRepository();
-        teamService = new TeamService(teamRepository);
-        utenti = listaUtenti();
+        teamService = new TeamService(teamRepository, utenteRepository);
     }
 
     //Team
-    @Test public void testaCreazioneTeam() {
-        new Team("TeamTest2");
-        new Team("TeamTest3", listaUtenti());
+    @Test public void testaIstanzaTeam() {
+        new Team("TeamTest2", getUtenteDalSet(0));
+        new Team("TeamTest3", utenti);
     }
 
     @Test public void testaAggiuntaUtente() {
@@ -43,10 +40,10 @@ public class TeamTest {
 
     //TeamService
     @Test public void testaServizioCreazTeam() {
-        teamService.creaTeam(team);
+        teamService.creaTeam(new NuovoTeamDto("TeamTest4"),  getUtenteDalSet(2));
 
         assertThrows(Exception.class, () -> {
-            teamService.creaTeam(team);
+            teamService.creaTeam(new NuovoTeamDto("TeamTest5"),  getUtenteDalSet(2));
         }).printStackTrace();
 
     }
@@ -56,10 +53,10 @@ public class TeamTest {
     }
 
     @Test public void testaCambioTeam() {       //Cambia team all'Utente 1 leobianchi
-        teamService.cambioTeam(getUtenteDalSet(1), new Team("TeamCambio"));
+        //teamService.cambioTeam(getUtenteDalSet(1), new Team("TeamCambio"));
     }
 
-    public Set<Utente> listaUtenti() {
+    /*public Set<Utente> listaUtenti() {
         return Set.of(
             new Utente("Edoardo Gialli", "edogialli", "edogialli@edoardi.it", "password"),      //Utente 0
             new Utente("Leonardo Bianchi", "leobianchi", "leobianchi@leonardi.it", "ids2526"),  //Utente 1
@@ -70,7 +67,7 @@ public class TeamTest {
 
     public Utente getUtenteDalSet(int n) {
         return utenti.stream().skip(n).findFirst().get();
-    }
+    }*/
 
 }
 

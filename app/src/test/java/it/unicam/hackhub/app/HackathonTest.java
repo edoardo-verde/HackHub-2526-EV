@@ -1,16 +1,18 @@
 package it.unicam.hackhub.app;
 
+import it.unicam.hackhub.model.Team;
 import it.unicam.hackhub.model.hackathon.Hackathon;
 import it.unicam.hackhub.model.hackathon.HackathonBuilder;
 import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.repository.HackatonRepository;
 import it.unicam.hackhub.service.HackathonService;
 import org.junit.Before;
+import org.junit.Test;
 
 import java.time.LocalDate;
 import java.util.Set;
 
-public class HackathonTest {
+public class HackathonTest extends BaseTest {
 
     private Hackathon hackathon;
     private HackathonService hackathonService;
@@ -32,7 +34,33 @@ public class HackathonTest {
         for(int i=0; i<3; i++)
                 hackathonBuilder.addMentore(getMentoreDaLista(i));
 
-        /*hackathon = new Hackathon(
+    }
+
+    @Test public void testaIscrizioneTeam() {
+        hackathon.iscriviTeam(team/*, new Utente("Bernardo Aranci", "beraranci", "beraranci@bernardi.it", "unicam26")*/);
+        hackathon.iscriviTeam(new Team("TeamEsempio2", getUtenteDalSet(2))/*, new Utente("Bernardo Aranci", "beraranci", "beraranci@bernardi.it", "unicam26")*/);
+
+    }
+    /** informazioni sul metodo */
+    public Utente getMentoreDaLista(int i) {
+        return Set.of(
+                new Utente("Pietro Mentoni", "PieMento", "pie.mentoni@staff.hackhub.it", "password"),
+                new Utente("Vittorio Mentana", "VitMenta", "vit.mentana@staff.hackhub.it", "ids2526"),
+                new Utente("Alice Mengoni", "AliMengo", "ali.mengoni@staff.hackhub.it", "wordpass")
+        ).stream().skip(i).findFirst().get();
+    }
+
+    /*public Team creaTeam() {
+        return new Team("TeamEsempio", Set.of(
+                new Utente("Riccardo Gialli", "ricgialli", "ricgialli@edoardi.it", "password"),
+                new Utente("Leonardo Bianchi", "leobianchi", "leobianchi@leonardi.it", "ids2526"),
+                new Utente("Gerardo Violi", "gervioli", "gervioli@gerardi.it", "wordpass"),
+                new Utente("Bernardo Aranci", "beraranci", "beraranci@bernardi.it", "unicam26")
+        ));
+    }*/
+}
+
+/*hackathon = new Hackathon(
                 "PrimoHackathon",
                 "Camerino (MC)",
                 LocalDate.of(2026, 11, 1),
@@ -49,13 +77,3 @@ public class HackathonTest {
                         new Utente("Alice Mengoni", "AliMengo", "ali.mengoni@staff.hackhub.it", "wordpass")
                 )
         );*/
-    }
-
-    public Utente getMentoreDaLista(int i) {
-        return Set.of(
-                new Utente("Pietro Mentoni", "PieMento", "pie.mentoni@staff.hackhub.it", "password"),
-                new Utente("Vittorio Mentana", "VitMenta", "vit.mentana@staff.hackhub.it", "ids2526"),
-                new Utente("Alice Mengoni", "AliMengo", "ali.mengoni@staff.hackhub.it", "wordpass")
-        ).stream().skip(i).findFirst().get();
-    }
-}
