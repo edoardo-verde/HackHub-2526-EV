@@ -1,9 +1,11 @@
 package it.unicam.hackhub.service;
 
+import it.unicam.hackhub.model.hackathon.Hackathon;
 import it.unicam.hackhub.model.stato.StatoHackathonConcluso;
 import it.unicam.hackhub.repository.HackatonRepository;
 
 import java.time.Clock;
+import java.time.LocalDate;
 import java.util.Objects;
 
 public class AggiornamentoStatiService {
@@ -16,8 +18,9 @@ public class AggiornamentoStatiService {
     }
 
     public void aggiornaTutti(){
+        LocalDate oggi = LocalDate.now(clock);
         hackatonRepository.getAll().stream()
                 .filter(h -> !(h.getStato() instanceof StatoHackathonConcluso))
-                .forEach(h -> h.aggiornaStato());
+                .forEach(h -> h.aggiornaStato(oggi));
     }
 }

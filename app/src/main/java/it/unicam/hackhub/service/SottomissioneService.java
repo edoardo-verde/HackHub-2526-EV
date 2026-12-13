@@ -35,5 +35,10 @@ public class SottomissioneService implements ISottomissioneService{
                 new Valutazione(valutazioneDto.giudizio(), valutazioneDto.voto()));
     }
 
+    public Set<Sottomissione> getSottomissioni(Long idHackathon, Utente staff){
+        hackatonRepository.getById(idHackathon).verificaStaff(staff);
+        return hackatonRepository.getById(idHackathon).getSottomissioni();
+    }
+
 
 }

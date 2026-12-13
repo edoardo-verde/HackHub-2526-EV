@@ -1,24 +1,24 @@
 package it.unicam.hackhub.model;
 
+import it.unicam.hackhub.exceptions.AccessoNegatoException;
 import it.unicam.hackhub.model.hackathon.Hackathon;
+import it.unicam.hackhub.model.pagamento.DatiPagamento;
 
 import java.util.HashSet;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 
 public class Team extends Entita{
     private String nome;
     private Set<Utente> componenti;
     private Hackathon hackatonInCorso;
+    private DatiPagamento datiPagamento;
 
     public Team(String nome, Utente fondatore){
         this.nome = nome;
         componenti = new HashSet<>();
         aggiungiUtente(fondatore);
-    }
-
-    public Team(String nome, Set<Utente> componenti){
-        this.nome = nome;
-        this.componenti = componenti;
     }
 
     public String getNome() {
@@ -61,6 +61,16 @@ public class Team extends Entita{
 
     public boolean teamImpegnato(){
         return hackatonInCorso != null;
+    }
+
+    public void impostaDatiPagamento(Utente richiedente, DatiPagamento dati){
+        if(!componenti.contains(richiedente))
+            throw new AccessoNegatoException("Solo un componente del team può impostare i dati di pagamento");
+        this.datiPagamento = Objects.requireNonNull(dati);
+    }
+
+    public Optional<DatiPagamento> getDatiPagamento(){
+        return Optional.ofNullable(datiPagamento);
     }
 
 }

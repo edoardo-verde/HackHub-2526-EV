@@ -3,6 +3,7 @@ package it.unicam.hackhub.model.hackathon;
 import it.unicam.hackhub.exceptions.AccessoNegatoException;
 import it.unicam.hackhub.model.*;
 import it.unicam.hackhub.model.stato.StatoHackathon;
+import it.unicam.hackhub.model.stato.StatoHackathonConcluso;
 import it.unicam.hackhub.model.stato.StatoHackathonIscrizione;
 
 import java.util.*;
@@ -95,9 +96,9 @@ public class Hackathon extends Entita {
         this.mentori.remove(mentore);
     }
 
-    public void iscriviTeam(Team team)
+    public void iscriviTeam(Team team, LocalDate oggi)
     {
-        stato.verificaIscrizione(this);
+        stato.verificaIscrizione(this, oggi);
         if(team.teamImpegnato() || team.getComponenti().size() > dimensioneMaxTeam)
             throw new IllegalStateException("Impossibile iscrivere questo team.");
         this.elencoTeam.add(team);
@@ -135,7 +136,7 @@ public class Hackathon extends Entita {
 
     public Sottomissione inviaSottomissione(Utente membro, Sottomissione sottomissione) {
         stato.verificaSottomissioni(this);
-        if (membro.getTeam() == null || !elencoTeam.contains(membro.getTeam()))
+        if (!membro.hasTeam() || !elencoTeam.contains(membro.getTeam()))
             throw new AccessoNegatoException("Solo un team iscritto può inviare una sottomissione.");
         if (getSottomissioneDi(membro.getTeam()).isPresent())
             throw new IllegalStateException("Il team ha già inviato una sottomissione: aggiornala.");
@@ -164,7 +165,7 @@ public class Hackathon extends Entita {
         if(!elencoTeam.contains(teamVincitore))
             throw new IllegalArgumentException("Il team non è tra i partecipanti.");
         this.teamVincitore = teamVincitore;
-        aggiornaStato();
+        setStato(new StatoHackathonConcluso());
         liberaTuttiTeam();
     }
 
@@ -187,11 +188,16 @@ public class Hackathon extends Entita {
         elencoTeam.forEach(t -> t.setHackatonInCorso(null));
     }
 
-    public void aggiornaStato() {
-        StatoHackathon nuovo = stato.prossimo(this);
+    public void aggiornaStato(LocalDate oggi) {
+        StatoHackathon nuovo = stato.prossimo(this, oggi);
         while (nuovo != stato) {
             stato = nuovo;
-            nuovo = stato.prossimo(this);
+            nuovo = stato.prossimo(this, oggi);
         }
+    }
+
+    public void verificaStaff(Utente u){
+        if(!isStaff(u))
+            throw new AccessoNegatoException("Non fai parte dello staff di questo hackathon.");
     }
 }

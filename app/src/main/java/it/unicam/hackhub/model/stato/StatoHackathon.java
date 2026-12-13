@@ -2,6 +2,8 @@ package it.unicam.hackhub.model.stato;
 
 import it.unicam.hackhub.model.hackathon.Hackathon;
 
+import java.time.LocalDate;
+
 public abstract class StatoHackathon {
     private final String nome;
 
@@ -9,7 +11,7 @@ public abstract class StatoHackathon {
         this.nome = nome;
     }
 
-    public void verificaIscrizione(Hackathon hackathon){
+    public void verificaIscrizione(Hackathon hackathon, LocalDate oggi){
         nonConsentito("iscrivere un team");
     }
 
@@ -31,7 +33,7 @@ public abstract class StatoHackathon {
         return nome;
     }
 
-    public abstract StatoHackathon prossimo(Hackathon hackathon);
+    public abstract StatoHackathon prossimo(Hackathon hackathon, LocalDate oggi);
 
     private void nonConsentito(String azione){
         throw new IllegalStateException("Impossibile " + azione + " nello stato: " + nome);

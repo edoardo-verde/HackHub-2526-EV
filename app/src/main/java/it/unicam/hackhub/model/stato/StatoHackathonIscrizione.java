@@ -10,13 +10,13 @@ public class StatoHackathonIscrizione extends StatoHackathon{
         super("In iscrizione");
     }
 
-    public void verificaIscrizione(Hackathon hackathon){
-        if(LocalDate.now().isAfter(hackathon.getScadenzaIscrizioni()))
+    public void verificaIscrizione(Hackathon hackathon, LocalDate oggi){
+        if(oggi.isAfter(hackathon.getScadenzaIscrizioni()))
             throw new IllegalStateException("Le iscrizioni sono chiuse.");
     }
 
     @Override
-    public StatoHackathon prossimo(Hackathon hackathon) {
-        return LocalDate.now().isBefore(hackathon.getDataInizio()) ? this : new StatoHackathonCorso();
+    public StatoHackathon prossimo(Hackathon hackathon, LocalDate oggi) {
+        return oggi.isBefore(hackathon.getDataInizio()) ? this : new StatoHackathonCorso();
     }
 }

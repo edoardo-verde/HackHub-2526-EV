@@ -1,7 +1,7 @@
 package it.unicam.hackhub.app;
 
 import it.unicam.hackhub.exceptions.PagamentoFallitoException;
-import it.unicam.hackhub.model.*;
+import it.unicam.hackhub.model.pagamento.Pagamento;
 import it.unicam.hackhub.repository.PagamentoRepository;
 import it.unicam.hackhub.service.PagamentoService;
 

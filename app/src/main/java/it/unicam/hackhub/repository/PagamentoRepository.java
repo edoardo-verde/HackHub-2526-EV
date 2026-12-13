@@ -1,6 +1,6 @@
 package it.unicam.hackhub.repository;
 
-import it.unicam.hackhub.model.Pagamento;
+import it.unicam.hackhub.model.pagamento.Pagamento;
 import it.unicam.hackhub.model.Team;
 
 import java.util.Set;

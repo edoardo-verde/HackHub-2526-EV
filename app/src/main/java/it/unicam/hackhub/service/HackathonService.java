@@ -10,19 +10,23 @@ import it.unicam.hackhub.repository.HackatonRepository;
 import it.unicam.hackhub.repository.TeamRepository;
 import it.unicam.hackhub.repository.UtenteRepository;
 
+import java.time.Clock;
+import java.time.LocalDate;
 import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.Set;
 
 public class HackathonService implements IHackathonService{
-    private HackatonRepository hackathons;
-    private UtenteRepository utenti;
-    private TeamRepository teams;
+    private final HackatonRepository hackathons;
+    private final UtenteRepository utenti;
+    private final TeamRepository teams;
+    private final Clock clock;
 
-    public HackathonService(HackatonRepository hackathons, UtenteRepository utenti, TeamRepository teams){
+    public HackathonService(HackatonRepository hackathons, UtenteRepository utenti, TeamRepository teams, Clock clock){
         this.hackathons = Objects.requireNonNull(hackathons);
         this.utenti = Objects.requireNonNull(utenti);
         this.teams = Objects.requireNonNull(teams);
+        this.clock = Objects.requireNonNull(clock);
     }
 
     @Override
@@ -44,7 +48,7 @@ public class HackathonService implements IHackathonService{
 
     @Override
     public void iscriviTeam(long idHackathon, Utente richiedente) {
-        getHackathon(idHackathon).iscriviTeam(richiedente.getTeam());
+        getHackathon(idHackathon).iscriviTeam(richiedente.getTeam(), LocalDate.now(clock));
     }
 
     public Set<Hackathon> getHackathonDoveStaff(Utente utente) {

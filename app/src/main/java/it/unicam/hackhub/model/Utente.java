@@ -11,14 +11,6 @@ public class Utente extends Entita{
         this.password = password;
     }
 
-    public Utente(String nomeCognome, String username, String email, String password, Team team) {
-        this.nomeCognome = nomeCognome;
-        this.username = username;
-        this.email = email;
-        this.password = password;
-        this.team = team;
-    }
-
     public String getNomeCognome() {return nomeCognome;}
     public void setNomeCognome(String nomeCognome) {this.nomeCognome = nomeCognome;}
 

@@ -59,13 +59,13 @@ public class Segnalazione extends Entita{
         this.statoSegnalazione = statoSegnalazione;
     }
 
-    public void accetta(Utente giudice){
-        setStatoSegnalazione(StatoSegnalazione.ACCETTATA, giudice);
+    public void accetta(Utente organizzatore){
+        setStatoSegnalazione(StatoSegnalazione.ACCETTATA, organizzatore);
         hackathon.eliminaTeam(team);
     }
 
-    public void respingi(Utente giudice) {
-        setStatoSegnalazione(StatoSegnalazione.RIFIUTATA, giudice);
+    public void respingi(Utente organizzatore) {
+        setStatoSegnalazione(StatoSegnalazione.RIFIUTATA, organizzatore);
     }
 
     private void verificaLavorazione(){

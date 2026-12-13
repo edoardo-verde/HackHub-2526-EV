@@ -20,8 +20,8 @@ public class StatoHackathonCorso extends StatoHackathon{
     }
 
     @Override
-    public StatoHackathon prossimo(Hackathon hackathon) {
-        return LocalDate.now().isAfter(hackathon.getDataFine()) ? new StatoHackathonValutazione() : this;
+    public StatoHackathon prossimo(Hackathon hackathon, LocalDate oggi) {
+        return oggi.isAfter(hackathon.getDataFine()) ? new StatoHackathonValutazione() : this;
     }
 
 }

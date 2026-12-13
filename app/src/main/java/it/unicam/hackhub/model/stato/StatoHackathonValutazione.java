@@ -2,6 +2,8 @@ package it.unicam.hackhub.model.stato;
 
 import it.unicam.hackhub.model.hackathon.Hackathon;
 
+import java.time.LocalDate;
+
 public class StatoHackathonValutazione extends StatoHackathon{
     public StatoHackathonValutazione(){
         super("In valutazione");
@@ -15,7 +17,7 @@ public class StatoHackathonValutazione extends StatoHackathon{
     }
 
     @Override
-    public StatoHackathon prossimo(Hackathon hackathon) {
+    public StatoHackathon prossimo(Hackathon hackathon, LocalDate oggi) {
         return hackathon.getTeamVincitore() == null ? this : new StatoHackathonConcluso();
     }
 }
