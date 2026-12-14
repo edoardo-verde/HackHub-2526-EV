@@ -9,15 +9,9 @@ public class StatoHackathonCorso extends StatoHackathon{
         super("In corso");
     }
 
-    public void verificaSottomissioni(Hackathon hackathon){
-        if(LocalDate.now().isAfter(hackathon.getDataFine()))
-            throw new IllegalStateException("La scadenza delle sottomissioni è passata.");
-    }
+    public void verificaSottomissioni(Hackathon hackathon){}
 
-    public void verificaSupporto(Hackathon hackathon){
-        if(LocalDate.now().isAfter(hackathon.getDataFine()))
-            throw new IllegalStateException("Non è più possibile richiedere supporto.");
-    }
+    public void verificaSupporto(Hackathon hackathon){}
 
     @Override
     public StatoHackathon prossimo(Hackathon hackathon, LocalDate oggi) {

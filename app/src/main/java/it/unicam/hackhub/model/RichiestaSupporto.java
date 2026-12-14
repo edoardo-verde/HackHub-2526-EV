@@ -23,7 +23,7 @@ public class RichiestaSupporto extends Entita{
         Hackathon hackathon = team.getHackatonInCorso();
         if (!hackathon.getElencoTeam().contains(team))
             throw new AccessoNegatoException("Solo un team iscritto può chiedere supporto.");
-        hackathon.getStato().verificaSupporto(hackathon);
+        hackathon.verificaSupporto();
         this.hackathon = hackathon;
         this.team = team;
         this.autore = autore;

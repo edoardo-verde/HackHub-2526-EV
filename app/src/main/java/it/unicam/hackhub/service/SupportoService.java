@@ -10,7 +10,7 @@ import it.unicam.hackhub.model.RichiestaSupporto;
 import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.model.hackathon.Hackathon;
 import it.unicam.hackhub.repository.CallRepository;
-import it.unicam.hackhub.repository.HackatonRepository;
+import it.unicam.hackhub.repository.HackathonRepository;
 import it.unicam.hackhub.repository.RichiestaSupportoRepository;
 
 import java.time.Duration;
@@ -20,10 +20,10 @@ import java.util.Set;
 public class SupportoService {
     private final RichiestaSupportoRepository richieste;
     private final CallRepository calls;
-    private final HackatonRepository hackathons;
+    private final HackathonRepository hackathons;
     private final CalendarService calendar;
 
-    public SupportoService(RichiestaSupportoRepository richieste, CallRepository calls, HackatonRepository hackathons,
+    public SupportoService(RichiestaSupportoRepository richieste, CallRepository calls, HackathonRepository hackathons,
                            CalendarService calendar){
         this.richieste = Objects.requireNonNull(richieste);
         this.calls = Objects.requireNonNull(calls);
@@ -39,8 +39,7 @@ public class SupportoService {
 
     public Set<RichiestaSupporto> getRichieste(Long idHackathon, Utente mentore) {
         Hackathon h = hackathons.getById(idHackathon);
-        if (!h.getMentori().contains(mentore))
-            throw new AccessoNegatoException("Solo i mentori dell'hackathon vedono le richieste.");
+        h.verificaMentore(mentore);
         return richieste.getByHackathon(h);
     }
 

@@ -4,13 +4,14 @@ import it.unicam.hackhub.dto.NuovoUtenteDto;
 import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.repository.UtenteRepository;
 
+import java.util.Objects;
 import java.util.Set;
 
-public class UtenteService implements IUtenteService{
+public class UtenteService {
     private final UtenteRepository utenteRepository;
 
     public UtenteService(UtenteRepository utenteRepository) {
-        this.utenteRepository = utenteRepository;
+        this.utenteRepository = Objects.requireNonNull(utenteRepository);
     }
 
     public void registraUtente(NuovoUtenteDto nuovoUtente) {
@@ -18,12 +19,10 @@ public class UtenteService implements IUtenteService{
                 nuovoUtente.password());
         if(utenteRepository.getUtenteByEmail(utente.getEmail()).isPresent() ||
                 utenteRepository.getUtenteByUsername(utente.getUsername()).isPresent())
-            throw new IllegalArgumentException("Email o username non disponibile.");
+            throw new IllegalStateException("Email o username non disponibile.");
         utenteRepository.addElement(utente);
     }
     public void cambiaPassword(Utente utente, String vecchiaPsw, String NuovaPsw) {
-        if(!vecchiaPsw.equals(utente.getPassword()))
-            throw new IllegalArgumentException("Password errata.");
-        utente.setPassword(NuovaPsw);
+        utente.cambiaPassword(vecchiaPsw, NuovaPsw);
     }
 }

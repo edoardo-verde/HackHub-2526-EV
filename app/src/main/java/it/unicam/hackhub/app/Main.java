@@ -3,10 +3,8 @@ package it.unicam.hackhub.app;
 import it.unicam.hackhub.dto.*;
 import it.unicam.hackhub.model.*;
 import it.unicam.hackhub.model.hackathon.*;
-import it.unicam.hackhub.model.stato.*;
 import it.unicam.hackhub.repository.*;
 import it.unicam.hackhub.service.*;
-import it.unicam.hackhub.exceptions.*;
 
 import java.util.Set;
 
@@ -24,7 +22,7 @@ public class Main {
 
     private Hackathon hackathon;
     private HackathonService hackathonService;
-    private HackatonRepository hackatonRepository;
+    private HackathonRepository hackathonRepository;
     private HackathonBuilder hackathonBuilder;
 
     public static void main(String[] args) {

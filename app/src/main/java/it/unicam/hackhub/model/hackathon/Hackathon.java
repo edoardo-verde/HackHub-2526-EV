@@ -6,14 +6,15 @@ import it.unicam.hackhub.model.stato.StatoHackathon;
 import it.unicam.hackhub.model.stato.StatoHackathonConcluso;
 import it.unicam.hackhub.model.stato.StatoHackathonIscrizione;
 
+import java.math.BigDecimal;
 import java.util.*;
 import java.time.LocalDate;
 
 public class Hackathon extends Entita {
     private String nome, luogo;
     private LocalDate inizioIscrizioni, scadenzaIscrizioni, dataInizio, dataFine;
-    private double premioInDenaro;
-    protected int dimensioneMaxTeam;
+    private BigDecimal premioInDenaro;
+    private int dimensioneMaxTeam;
     private Utente giudice, organizzatore;
     private Set<Utente> mentori;
     private Set<Team> elencoTeam;
@@ -22,14 +23,14 @@ public class Hackathon extends Entita {
     private Team teamVincitore;
 
 
-    protected Hackathon(String nome, String luogo, LocalDate scadenzaIscrizioni, LocalDate dataInizio,
-                        LocalDate dataFine, double premioInDenaro, int dimensioneMaxTeam, Utente giudice,
+    protected Hackathon(String nome, String luogo, LocalDate inizioIscrizioni, LocalDate scadenzaIscrizioni, LocalDate dataInizio,
+                        LocalDate dataFine, BigDecimal premioInDenaro, int dimensioneMaxTeam, Utente giudice,
                         Utente organizzatore, Set<Utente> mentori)
     {
         this.stato = new StatoHackathonIscrizione();
         this.nome = nome;
         this.luogo = luogo;
-        this.inizioIscrizioni = LocalDate.now();
+        this.inizioIscrizioni = inizioIscrizioni;
         this.scadenzaIscrizioni = scadenzaIscrizioni;
         this.dataInizio = dataInizio;
         this.dataFine = dataFine;
@@ -62,7 +63,7 @@ public class Hackathon extends Entita {
         return dataFine;
     }
 
-    public double getPremioInDenaro() {
+    public BigDecimal getPremioInDenaro() {
         return premioInDenaro;
     }
 
@@ -159,7 +160,7 @@ public class Hackathon extends Entita {
                 .setValutazione(valutazione);
     }
 
-    public void setTeamVincitore(Team teamVincitore, Utente richiedente){
+    public void proclamaTeamVincitore(Team teamVincitore, Utente richiedente){
         verificaOrganizzatore(richiedente);
         stato.verificaProclamazione(this, sottomissioniValutate());
         if(!elencoTeam.contains(teamVincitore))
@@ -199,5 +200,14 @@ public class Hackathon extends Entita {
     public void verificaStaff(Utente u){
         if(!isStaff(u))
             throw new AccessoNegatoException("Non fai parte dello staff di questo hackathon.");
+    }
+
+    public void verificaSupporto(){
+        stato.verificaSupporto(this);
+    }
+
+    public void verificaMentore(Utente mentore){
+        if(!mentori.contains(mentore))
+            throw new AccessoNegatoException("Non risulti essere mentore di questo hackathon");
     }
 }

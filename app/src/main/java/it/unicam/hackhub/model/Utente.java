@@ -12,16 +12,21 @@ public class Utente extends Entita{
     }
 
     public String getNomeCognome() {return nomeCognome;}
-    public void setNomeCognome(String nomeCognome) {this.nomeCognome = nomeCognome;}
 
     public String getUsername() {return username;}
-    public void setUsername(String username) {this.username = username;}
 
     public String getEmail() {return email;}
-    public void setEmail(String email) {this.email = email;}
 
     public String getPassword() {return password;}
-    public void setPassword(String password) {this.password = password;}
+    public void cambiaPassword(String vecchia, String nuova) {
+        if (!password.equals(vecchia))
+            throw new IllegalArgumentException("Password attuale errata.");
+        if (nuova == null || nuova.isBlank())
+            throw new IllegalArgumentException("La nuova password non può essere vuota.");
+        if (nuova.equals(vecchia))
+            throw new IllegalArgumentException("La nuova password deve essere diversa da quella attuale.");
+        this.password = nuova;
+    }
 
     public Team getTeam() {
         if(team == null)

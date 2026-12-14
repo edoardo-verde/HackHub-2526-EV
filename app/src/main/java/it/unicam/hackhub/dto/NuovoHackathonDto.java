@@ -1,5 +1,6 @@
 package it.unicam.hackhub.dto;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -10,7 +11,7 @@ public record NuovoHackathonDto(
         LocalDate scadenzaIscrizioni,
         LocalDate dataInizio,
         LocalDate dataFine,
-        double premioInDenaro,
+        BigDecimal premioInDenaro,
         int dimensioneMaxTeam,
         String usernameGiudice,
         List<String> usernameMentori

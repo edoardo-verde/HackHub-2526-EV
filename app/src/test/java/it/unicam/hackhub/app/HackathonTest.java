@@ -4,7 +4,7 @@ import it.unicam.hackhub.model.Team;
 import it.unicam.hackhub.model.hackathon.Hackathon;
 import it.unicam.hackhub.model.hackathon.HackathonBuilder;
 import it.unicam.hackhub.model.Utente;
-import it.unicam.hackhub.repository.HackatonRepository;
+import it.unicam.hackhub.repository.HackathonRepository;
 import it.unicam.hackhub.service.HackathonService;
 import org.junit.Before;
 import org.junit.Test;
@@ -16,7 +16,7 @@ public class HackathonTest extends BaseTest {
 
     private Hackathon hackathon;
     private HackathonService hackathonService;
-    private HackatonRepository hackatonRepository;
+    private HackathonRepository hackathonRepository;
     private HackathonBuilder hackathonBuilder;
 
     @Before public void setUpAttributi() {

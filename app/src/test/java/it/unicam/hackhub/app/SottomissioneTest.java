@@ -4,7 +4,7 @@ import it.unicam.hackhub.dto.NuovaSottomissioneDto;
 import it.unicam.hackhub.model.Sottomissione;
 import it.unicam.hackhub.model.Team;
 import it.unicam.hackhub.model.Utente;
-import it.unicam.hackhub.repository.HackatonRepository;
+import it.unicam.hackhub.repository.HackathonRepository;
 import it.unicam.hackhub.service.SottomissioneService;
 import org.junit.Before;
 import org.junit.Test;
@@ -18,7 +18,7 @@ public class SottomissioneTest extends BaseTest {
     @Before public void setUpAttributi() {
         sottomissione = new Sottomissione("SottomissioneTest1", new Team("TeamTest", getUtenteDalSet(1)), "1234");
         //sottomissioneRepository = new SottomissioneRepository();
-        sottomissioneService = new SottomissioneService(new HackatonRepository());
+        sottomissioneService = new SottomissioneService(new HackathonRepository());
     }
 
     @Test public void testaSottomissione() {

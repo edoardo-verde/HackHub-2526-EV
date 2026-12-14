@@ -2,6 +2,7 @@ package it.unicam.hackhub.model.hackathon;
 
 import it.unicam.hackhub.model.Utente;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
@@ -9,7 +10,7 @@ import java.util.Set;
 public class HackathonBuilder {
     private String nome, luogo;
     private LocalDate inizioIscrizioni, scadenzaIscrizioni, dataInizio, dataFine;
-    private double premioInDenaro;
+    private BigDecimal premioInDenaro;
     private int dimensioneMaxTeam;
     private Utente giudice, organizzatore;
     private Set<Utente> mentori;
@@ -48,7 +49,7 @@ public class HackathonBuilder {
         return this;
     }
 
-    public HackathonBuilder setPremioInDenaro(double premioInDenaro){
+    public HackathonBuilder setPremioInDenaro(BigDecimal premioInDenaro){
         this.premioInDenaro = premioInDenaro;
         return this;
     }
@@ -76,19 +77,22 @@ public class HackathonBuilder {
     public Hackathon build() {
         valida();
         return new Hackathon(
-                nome, luogo, scadenzaIscrizioni, dataInizio, dataFine, premioInDenaro,
+                nome, luogo, inizioIscrizioni, scadenzaIscrizioni, dataInizio, dataFine, premioInDenaro,
                 dimensioneMaxTeam, giudice, organizzatore, mentori);
     }
 
     private void valida() {
         richiedi(nome == null || nome.isBlank(), "Nome obbligatorio.");
         richiedi(luogo == null || luogo.isBlank(), "Luogo obbligatorio.");
-        richiedi(inizioIscrizioni == null || scadenzaIscrizioni == null || dataInizio == null || dataFine == null,
-                "Date obbligatorie.");
+        richiedi(inizioIscrizioni == null || scadenzaIscrizioni == null || dataInizio == null ||
+                dataFine == null, "Date obbligatorie.");
         richiedi(inizioIscrizioni.isAfter(scadenzaIscrizioni) || scadenzaIscrizioni.isAfter(dataInizio),
                 "La data di inizio delle iscrizioni deve essere precedente alla data di scadenza.");
         richiedi(dataInizio.isAfter(dataFine), "La data di inizio deve essere precedente alla data di fine.");
-        richiedi(premioInDenaro <= 0, "Il valore del premio deve essere maggiore di 0.");
+        richiedi(premioInDenaro == null || premioInDenaro.signum() <= 0,
+                "Il valore del premio deve essere maggiore di 0.");
+        richiedi(premioInDenaro.scale() > 2,
+                "Il premio può avere al massimo due cifre decimali.");
         richiedi(dimensioneMaxTeam <= 0, "La dimensione del team deve essere maggiore di 0.");
         richiedi(giudice == null, "Giudice obbligatorio.");
         richiedi(organizzatore == null, "Organizzatore obbligatorio.");

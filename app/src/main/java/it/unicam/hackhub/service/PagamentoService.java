@@ -1,29 +1,53 @@
 package it.unicam.hackhub.service;
 
 import it.unicam.hackhub.exceptions.PagamentoFallitoException;
+import it.unicam.hackhub.integration.pagamento.SistemaPagamento;
+import it.unicam.hackhub.model.hackathon.Hackathon;
+import it.unicam.hackhub.model.pagamento.DatiPagamento;
 import it.unicam.hackhub.model.pagamento.Pagamento;
 import it.unicam.hackhub.model.Team;
 import it.unicam.hackhub.repository.PagamentoRepository;
 
+import java.time.Clock;
+import java.time.LocalDateTime;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 
-public class PagamentoService implements IPagamentoService {
-
+public class PagamentoService {
     private final PagamentoRepository pagamentoRepository;
+    private final SistemaPagamento sistemaPagamento;
+    private final Clock clock;
 
-    public PagamentoService(PagamentoRepository pagamentoRepository) {
-        this.pagamentoRepository = pagamentoRepository;
+    public PagamentoService(PagamentoRepository pagamentoRepository, SistemaPagamento sistemaPagamento, Clock clock) {
+        this.pagamentoRepository = Objects.requireNonNull(pagamentoRepository);
+        this.sistemaPagamento = Objects.requireNonNull(sistemaPagamento);
+        this.clock = Objects.requireNonNull(clock);
     }
 
-    public void eseguiPagamento(Pagamento pagamento) {
-        checkSePagamentoGiaFatto(pagamento.getTeamVincitore());
+    public Pagamento erogaPremio(Hackathon hackathon) {
+        verificaPagamentoErogato(hackathon);
+
+        Pagamento pagamento = new Pagamento(hackathon, LocalDateTime.now(clock));
+        Optional<DatiPagamento> dati = pagamento.getTeamVincitore().getDatiPagamento();
+
+        if (dati.isEmpty()) {
+            pagamento.segnaFallito("Il team non ha impostato i dati di pagamento.");
+        } else {
+            try {
+                String id = sistemaPagamento.eroga(dati.get(), pagamento.getImportoVincita(),
+                        "Premio hackathon " + hackathon.getNome());
+                pagamento.segnaErogato(id);
+            } catch (PagamentoFallitoException e) {
+                pagamento.segnaFallito(e.getMessage());
+            }
+        }
         pagamentoRepository.addElement(pagamento);
+        return pagamento;
     }
 
-    public void checkSePagamentoGiaFatto(Team teamVincitore) {
-        if (getPagamenti().stream().anyMatch(p -> p.getTeamVincitore().getId().equals(teamVincitore.getId())))
-            throw new PagamentoFallitoException("Un pagamento per il team vincitore " + teamVincitore.getId() + " '" + teamVincitore.getNome() + "' è già stato effettuato in quest'hackathon");
+    private void verificaPagamentoErogato(Hackathon hackathon){
+        if(pagamentoRepository.getByHackathon(hackathon).stream().anyMatch(Pagamento::isErogato))
+            throw new IllegalStateException("Il premio di questo hackathon è già stato erogato.");
     }
-
-    public Set<Pagamento> getPagamenti() {return pagamentoRepository.getAll();}
 }

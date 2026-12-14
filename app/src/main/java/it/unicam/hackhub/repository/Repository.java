@@ -13,12 +13,6 @@ public abstract class Repository <T extends Entita>{
         this.repository = new HashSet<>();
     }
 
-    public Repository(Set<T> repository){
-        this.repository = repository;
-    }
-
-    public abstract void save();
-
     public Set<T> getAll(){
         return this.repository;
     }

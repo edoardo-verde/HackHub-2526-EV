@@ -10,9 +10,4 @@ public class RichiestaSupportoRepository extends Repository<RichiestaSupporto> {
     public Set<RichiestaSupporto> getByHackathon(Hackathon hackathon){
         return getStreamToSet(r -> r.getHackathon().equals(hackathon));
     }
-
-    @Override
-    public void save() {
-
-    }
 }

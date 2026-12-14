@@ -5,13 +5,6 @@ import it.unicam.hackhub.model.Utente;
 import java.util.*;
 
 public class UtenteRepository extends Repository<Utente>{
-    public UtenteRepository(){super();}
-
-    public UtenteRepository(Set<Utente> utenti){super(utenti);}
-
-    public void save(){
-        //TODO metodo per salvare lista in DB
-    }
 
     public Optional<Utente> getUtenteByUsername(String username){
         return getAll().stream()

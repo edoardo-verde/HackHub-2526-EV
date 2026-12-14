@@ -3,6 +3,7 @@ package it.unicam.hackhub.integration.pagamento;
 import it.unicam.hackhub.exceptions.PagamentoFallitoException;
 import it.unicam.hackhub.model.pagamento.DatiPagamento;
 
+import java.math.BigDecimal;
 import java.util.Objects;
 
 public class PagamentoAdapter implements SistemaPagamento{
@@ -13,12 +14,12 @@ public class PagamentoAdapter implements SistemaPagamento{
     }
 
     @Override
-    public String eroga(DatiPagamento beneficiario, double importo, String causale) {
+    public String eroga(DatiPagamento beneficiario, BigDecimal importo, String causale) {
         String canale = switch (beneficiario.metodo()) {
             case PAYPAL -> "PAYPAL";
             case BONIFICO -> "SEPA";
         };
-        long centesimi = Math.round(importo * 100);
+        long centesimi = importo.movePointRight(2).longValueExact();
         try {
             return api.transfer(canale, beneficiario.coordinata(), centesimi, causale);
         } catch (RuntimeException e) {

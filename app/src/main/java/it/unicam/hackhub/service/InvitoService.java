@@ -7,16 +7,17 @@ import it.unicam.hackhub.repository.InvitoRepository;
 import it.unicam.hackhub.repository.UtenteRepository;
 
 import java.util.NoSuchElementException;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-public class InvitoService implements IInvitoService{
+public class InvitoService{
     private final InvitoRepository invitoRepository;
     private final UtenteRepository utenteRepository;
 
     public InvitoService(InvitoRepository invitoRepository, UtenteRepository utenteRepository) {
-        this.invitoRepository = invitoRepository;
-        this.utenteRepository = utenteRepository;
+        this.invitoRepository = Objects.requireNonNull(invitoRepository);
+        this.utenteRepository = Objects.requireNonNull(utenteRepository);
     }
 
     public void invita(String usernameInvitato, Utente mittente){
@@ -30,7 +31,7 @@ public class InvitoService implements IInvitoService{
     public void rifiutaInvito(Long idInvito, Utente richiedente) {
         invitoRepository.getById(idInvito).rifiutaInvito(richiedente);
     };
-    public Set<Invito> getMyInviti(Utente richiedente){
-        return invitoRepository.getInvitiByUtente(richiedente);
+    public Set<Invito> getInvitiRicevuti(Utente richiedente, StatoInvito stato){
+        return invitoRepository.getInvitiRicevuti(richiedente, StatoInvito.PENDENTE);
     }
 }

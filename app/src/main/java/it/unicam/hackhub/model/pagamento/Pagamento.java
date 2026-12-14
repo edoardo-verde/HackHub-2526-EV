@@ -4,19 +4,20 @@ import it.unicam.hackhub.model.Entita;
 import it.unicam.hackhub.model.Team;
 import it.unicam.hackhub.model.hackathon.Hackathon;
 
-import java.time.LocalDate;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 public class Pagamento extends Entita {
 
-    private Hackathon hackathon;
-    private Team teamVincitore;
-    private double importoVincita;
-    private LocalDate data;
+    private final Hackathon hackathon;
+    private final Team teamVincitore;
+    private final BigDecimal importoVincita;
+    private final LocalDateTime data;
     private StatoPagamento stato;
     private String idTransazione;
     private String motivoFallimento;
 
-    public Pagamento(Hackathon hackathon, LocalDate data) {
+    public Pagamento(Hackathon hackathon, LocalDateTime data) {
         Team vincitore = hackathon.getTeamVincitore();
         if (vincitore == null)
             throw new IllegalStateException("Nessun vincitore proclamato per questo hackathon.");
@@ -47,9 +48,9 @@ public class Pagamento extends Entita {
     }
 
     public Team getTeamVincitore() {return teamVincitore;}
-    public double getImportoVincita() {return importoVincita;}
+    public BigDecimal getImportoVincita() {return importoVincita;}
     public Hackathon getHackathon() {return hackathon;}
-    public LocalDate getData() {return data;}
+    public LocalDateTime getData() {return data;}
     public StatoPagamento getStato() {return stato;}
     public String getIdTransazione() {return idTransazione;}
     public String getMotivoFallimento() {return motivoFallimento;}

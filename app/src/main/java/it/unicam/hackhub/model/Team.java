@@ -25,10 +25,6 @@ public class Team extends Entita{
         return this.nome;
     }
 
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
     public Set<Utente> getComponenti(){
         return this.componenti;
     }

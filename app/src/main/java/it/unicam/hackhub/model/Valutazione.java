@@ -1,8 +1,8 @@
 package it.unicam.hackhub.model;
 
 public class Valutazione {
-    private String giudizio;
-    private int voto;
+    private final String giudizio;
+    private final int voto;
 
     public Valutazione(String giudizio, int voto) {
         this.giudizio = giudizio;
@@ -15,13 +15,7 @@ public class Valutazione {
         return giudizio;
     }
 
-    public void setGiudizio(String giudizio) {
-        this.giudizio = giudizio;
-    }
-
     public int getVoto() {
         return voto;
     }
-
-    public void setVoto(int voto) {this.voto = voto;}
 }

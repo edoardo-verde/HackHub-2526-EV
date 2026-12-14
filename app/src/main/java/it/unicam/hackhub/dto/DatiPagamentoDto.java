@@ -1,4 +1,6 @@
 package it.unicam.hackhub.dto;
 
-public record DatiPagamentoDto() {
-}
+public record DatiPagamentoDto(
+        String metodoPagamento,
+        String coordinata
+) {}
