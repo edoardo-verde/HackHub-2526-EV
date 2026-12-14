@@ -2,7 +2,6 @@ package it.unicam.hackhub.service;
 
 import it.unicam.hackhub.dto.NuovaCallDto;
 import it.unicam.hackhub.dto.NuovaRichiestaSupportoDto;
-import it.unicam.hackhub.exceptions.AccessoNegatoException;
 import it.unicam.hackhub.integration.calendar.CalendarService;
 import it.unicam.hackhub.integration.calendar.PrenotazioneCalendar;
 import it.unicam.hackhub.model.Call;
@@ -12,11 +11,15 @@ import it.unicam.hackhub.model.hackathon.Hackathon;
 import it.unicam.hackhub.repository.CallRepository;
 import it.unicam.hackhub.repository.HackathonRepository;
 import it.unicam.hackhub.repository.RichiestaSupportoRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Duration;
 import java.util.Objects;
 import java.util.Set;
 
+@Service
+@Transactional
 public class SupportoService {
     private final RichiestaSupportoRepository richieste;
     private final CallRepository calls;
@@ -33,23 +36,24 @@ public class SupportoService {
 
     public RichiestaSupporto richiediSupporto(Utente membro, NuovaRichiestaSupportoDto dto) {
         RichiestaSupporto r = new RichiestaSupporto(membro, dto.descrizione());
-        richieste.addElement(r);
+        richieste.save(r);
         return r;
     }
 
+    @Transactional(readOnly = true)
     public Set<RichiestaSupporto> getRichieste(Long idHackathon, Utente mentore) {
-        Hackathon h = hackathons.getById(idHackathon);
+        Hackathon h = hackathons.trova(idHackathon);
         h.verificaMentore(mentore);
-        return richieste.getByHackathon(h);
+        return richieste.findByHackathon(h);
     }
 
     public Call proponiCall(Long idRichiesta, Utente mentore, NuovaCallDto dto) {
-        RichiestaSupporto r = richieste.getById(idRichiesta);
+        RichiestaSupporto r = richieste.trova(idRichiesta);
         r.verificaGestibileDa(mentore);
         PrenotazioneCalendar p = calendar.prenota(
                 mentore, r.getTeam(), dto.inizio(), Duration.ofMinutes(dto.durataMinuti()));
         Call call = r.registraCall(mentore, p);
-        calls.addElement(call);
+        calls.save(call);
         return call;
     }
 

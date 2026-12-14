@@ -1,14 +1,30 @@
 package it.unicam.hackhub.model;
 
 import it.unicam.hackhub.integration.calendar.PrenotazioneCalendar;
+import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 
+@Entity
+@Table(name = "call_supporto")
 public class Call extends Entita{
-    private final RichiestaSupporto richiesta;
-    private final Utente mentore;
-    private final String idPrenotazione;
-    private final LocalDateTime inizio, fine;
+
+    @OneToOne(optional = false)
+    @JoinColumn(name = "richiesta_id")
+    private RichiestaSupporto richiesta;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "mentore_id")
+    private Utente mentore;
+
+    @Column(nullable = false)
+    private String idPrenotazione;
+
+
+    @Column(nullable = false) private LocalDateTime inizio;
+    @Column(nullable = false) private LocalDateTime fine;
+
+    protected Call(){}
 
     protected Call(RichiestaSupporto richiesta, Utente mentore, PrenotazioneCalendar p) {  // la crea solo RichiestaSupporto
         this.richiesta = richiesta;

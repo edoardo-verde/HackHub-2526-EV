@@ -1,15 +1,15 @@
 package it.unicam.hackhub.repository;
 
 import it.unicam.hackhub.model.Team;
-import it.unicam.hackhub.model.Utente;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
-import java.util.Set;
 
-public class TeamRepository extends Repository<Team>{
+public interface TeamRepository extends JpaRepository<Team, Long> {
+    Optional<Team> findByNome(String nome);
 
-    public Optional<Team> getByName(String nome){
-        return getAll().stream().filter(t -> t.getNome().equals(nome)).findFirst();
+    default Team trova(Long id){
+        return findById(id).orElseThrow(() -> new NoSuchElementException("Team con id: " + id + " non trovato."));
     }
 }

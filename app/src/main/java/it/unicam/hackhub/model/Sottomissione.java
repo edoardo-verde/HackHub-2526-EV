@@ -2,15 +2,26 @@ package it.unicam.hackhub.model;
 
 import it.unicam.hackhub.exceptions.AccessoNegatoException;
 import it.unicam.hackhub.model.hackathon.Hackathon;
+import jakarta.persistence.*;
 
 import java.time.LocalDate;
 
+@Entity
 public class Sottomissione extends Entita{
-    private String nome;
+
+    @Column(nullable = false) private String nome;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "team_id")
     private Team team;
-    private LocalDate dataSottomissione;
-    private String link;
+
+    @Column(nullable = false) private LocalDate dataSottomissione;
+    @Column(nullable = false) private String link;
+
+    @Embedded
     private Valutazione valutazione;
+
+    protected Sottomissione(){}
 
     public Sottomissione(String nome, Team team, String link) {
         this.nome = nome;

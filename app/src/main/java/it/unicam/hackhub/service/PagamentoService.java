@@ -5,15 +5,17 @@ import it.unicam.hackhub.integration.pagamento.SistemaPagamento;
 import it.unicam.hackhub.model.hackathon.Hackathon;
 import it.unicam.hackhub.model.pagamento.DatiPagamento;
 import it.unicam.hackhub.model.pagamento.Pagamento;
-import it.unicam.hackhub.model.Team;
 import it.unicam.hackhub.repository.PagamentoRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
 import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.Set;
 
+@Service
+@Transactional
 public class PagamentoService {
     private final PagamentoRepository pagamentoRepository;
     private final SistemaPagamento sistemaPagamento;
@@ -42,12 +44,12 @@ public class PagamentoService {
                 pagamento.segnaFallito(e.getMessage());
             }
         }
-        pagamentoRepository.addElement(pagamento);
+        pagamentoRepository.save(pagamento);
         return pagamento;
     }
 
     private void verificaPagamentoErogato(Hackathon hackathon){
-        if(pagamentoRepository.getByHackathon(hackathon).stream().anyMatch(Pagamento::isErogato))
+        if(pagamentoRepository.findByHackathon(hackathon).stream().anyMatch(Pagamento::isErogato))
             throw new IllegalStateException("Il premio di questo hackathon è già stato erogato.");
     }
 }

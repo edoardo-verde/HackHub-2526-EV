@@ -4,17 +4,39 @@ import it.unicam.hackhub.exceptions.AccessoNegatoException;
 import it.unicam.hackhub.integration.calendar.PrenotazioneCalendar;
 import it.unicam.hackhub.model.hackathon.Hackathon;
 import it.unicam.hackhub.model.stato.StatoRichiestaSupporto;
+import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 
+@Entity
 public class RichiestaSupporto extends Entita{
-    private final Hackathon hackathon;
-    private final Team team;
-    private final Utente autore;
-    private final String descrizione;
-    private final LocalDateTime dataRichiesta;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "hackathon_id")
+    private Hackathon hackathon;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "team_id")
+    private Team team;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "autore_id")
+    private Utente autore;
+
+    @Column(nullable = false, length = 1000)
+    private String descrizione;
+
+    @Column(nullable = false)
+    private LocalDateTime dataRichiesta;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private StatoRichiestaSupporto stato;
+
+    @OneToOne(mappedBy = "richiesta")
     private Call call;
+
+    protected RichiestaSupporto(){}
 
     public RichiestaSupporto(Utente autore, String descrizione){
         if (descrizione == null || descrizione.isBlank())

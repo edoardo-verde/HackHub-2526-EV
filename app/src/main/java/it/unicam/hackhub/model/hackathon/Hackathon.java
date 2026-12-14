@@ -5,23 +5,59 @@ import it.unicam.hackhub.model.*;
 import it.unicam.hackhub.model.stato.StatoHackathon;
 import it.unicam.hackhub.model.stato.StatoHackathonConcluso;
 import it.unicam.hackhub.model.stato.StatoHackathonIscrizione;
+import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 import java.util.*;
 import java.time.LocalDate;
 
+@Entity
 public class Hackathon extends Entita {
-    private String nome, luogo;
-    private LocalDate inizioIscrizioni, scadenzaIscrizioni, dataInizio, dataFine;
+    @Column(nullable = false) private String nome;
+    @Column(nullable = false) private String luogo;
+
+    @Column(nullable = false) private LocalDate inizioIscrizioni;
+    @Column(nullable = false) private LocalDate scadenzaIscrizioni;
+    @Column(nullable = false) private LocalDate dataInizio;
+    @Column(nullable = false) private LocalDate dataFine;
+
+    @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal premioInDenaro;
+
     private int dimensioneMaxTeam;
-    private Utente giudice, organizzatore;
-    private Set<Utente> mentori;
-    private Set<Team> elencoTeam;
-    private Set<Sottomissione> sottomissioni;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "giudice_id")
+    private Utente giudice;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "organizzatore_id")
+    private Utente organizzatore;
+
+    @ManyToMany
+    @JoinTable(name = "hackathon_mentori",
+            joinColumns = @JoinColumn(name = "hackathon_id"),
+            inverseJoinColumns = @JoinColumn(name = "mentore_id"))
+    private Set<Utente> mentori = new HashSet<>();
+
+    @ManyToMany
+    @JoinTable(name = "hackathon_team",
+            joinColumns = @JoinColumn(name = "hackathon_id"),
+            inverseJoinColumns = @JoinColumn(name = "team_id"))
+    private Set<Team> elencoTeam = new HashSet<>();
+
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "hackathon_id")
+    private Set<Sottomissione> sottomissioni = new HashSet<>();
+
+    @Column(nullable = false)
     private StatoHackathon stato;
+
+    @ManyToOne
+    @JoinColumn(name = "team_vincitore_id")
     private Team teamVincitore;
 
+    protected Hackathon(){}
 
     protected Hackathon(String nome, String luogo, LocalDate inizioIscrizioni, LocalDate scadenzaIscrizioni, LocalDate dataInizio,
                         LocalDate dataFine, BigDecimal premioInDenaro, int dimensioneMaxTeam, Utente giudice,
@@ -38,9 +74,7 @@ public class Hackathon extends Entita {
         this.dimensioneMaxTeam = dimensioneMaxTeam;
         this.giudice = giudice;
         this.organizzatore = organizzatore;
-        this.mentori = new HashSet<>(mentori);
-        this.elencoTeam = new HashSet<>();
-        this.sottomissioni = new HashSet<>();
+        this.mentori.addAll(mentori);
     }
 
     public String getNome() {

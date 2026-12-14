@@ -1,18 +1,20 @@
 package it.unicam.hackhub.model;
 
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.MappedSuperclass;
+
 import java.util.Objects;
 
+@MappedSuperclass
 public abstract class Entita {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     public Long getId() {
         return id;
-    }
-
-    public void setId(Long id) {
-        if(this.id != null)
-            throw new IllegalArgumentException("Id già assegnato.");
-        this.id = id;
     }
 
     @Override
@@ -23,7 +25,5 @@ public abstract class Entita {
     }
 
     @Override
-    public int hashCode() {
-        return Objects.hashCode(id);
-    }
+    public int hashCode() { return getClass().hashCode(); }
 }

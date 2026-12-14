@@ -3,21 +3,33 @@ package it.unicam.hackhub.model;
 import it.unicam.hackhub.exceptions.AccessoNegatoException;
 import it.unicam.hackhub.model.hackathon.Hackathon;
 import it.unicam.hackhub.model.pagamento.DatiPagamento;
+import jakarta.persistence.*;
 
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 
+@Entity
 public class Team extends Entita{
+
+    @Column(nullable = false, unique = true)
     private String nome;
-    private Set<Utente> componenti;
+
+    @OneToMany(mappedBy = "team")
+    private Set<Utente> componenti = new HashSet<>();
+
+    @ManyToOne
+    @JoinColumn(name = "hackathon_in_corso_id")
     private Hackathon hackatonInCorso;
+
+    @Embedded
     private DatiPagamento datiPagamento;
+
+    protected Team(){}
 
     public Team(String nome, Utente fondatore){
         this.nome = nome;
-        componenti = new HashSet<>();
         aggiungiUtente(fondatore);
     }
 

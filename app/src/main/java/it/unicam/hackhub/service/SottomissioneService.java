@@ -7,10 +7,14 @@ import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.model.Valutazione;
 import it.unicam.hackhub.model.hackathon.Hackathon;
 import it.unicam.hackhub.repository.HackathonRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Objects;
 import java.util.Set;
 
+@Service
+@Transactional
 public class SottomissioneService {
     private final HackathonRepository hackathonRepository;
 
@@ -19,21 +23,22 @@ public class SottomissioneService {
     }
 
     public Sottomissione invia(Long idHackathon, Utente membro, NuovaSottomissioneDto dto){
-        return hackathonRepository.getById(idHackathon)
+        return hackathonRepository.trova(idHackathon)
                 .inviaSottomissione(membro, new Sottomissione(dto.nome(), membro.getTeam(), dto.link()));
     }
 
     public void aggiorna(Long idHackathon, Utente membro, NuovaSottomissioneDto dto){
-        hackathonRepository.getById(idHackathon).aggiornaSottomissione(membro, dto.nome(), dto.link());
+        hackathonRepository.trova(idHackathon).aggiornaSottomissione(membro, dto.nome(), dto.link());
     }
 
     public void valuta(Long idHackathon, Long idSottomissione, Utente giudice, ValutazioneDto valutazioneDto){
-        hackathonRepository.getById(idHackathon).valutaSottomissione(giudice, idSottomissione,
+        hackathonRepository.trova(idHackathon).valutaSottomissione(giudice, idSottomissione,
                 new Valutazione(valutazioneDto.giudizio(), valutazioneDto.voto()));
     }
 
+    @Transactional(readOnly = true)
     public Set<Sottomissione> getSottomissioni(Long idHackathon, Utente staff){
-        Hackathon h = hackathonRepository.getById(idHackathon);
+        Hackathon h = hackathonRepository.trova(idHackathon);
         h.verificaStaff(staff);
         return h.getSottomissioni();
     }

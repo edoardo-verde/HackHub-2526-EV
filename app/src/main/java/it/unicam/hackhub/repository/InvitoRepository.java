@@ -1,19 +1,17 @@
 package it.unicam.hackhub.repository;
 
 import it.unicam.hackhub.model.Invito;
-import it.unicam.hackhub.model.Team;
 import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.model.stato.StatoInvito;
+import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
-import java.util.Set;
-import java.util.function.Predicate;
-import java.util.stream.Collectors;
+import java.util.NoSuchElementException;
 
-public class InvitoRepository extends Repository<Invito>{
+public interface InvitoRepository extends JpaRepository<Invito, Long> {
+    List<Invito> findByInvitatoAndStato(Utente utente, StatoInvito stato);
 
-    public Set<Invito> getInvitiRicevuti(Utente utente, StatoInvito stato){
-        return getStreamToSet(i -> i.getStato().equals(stato) && i.isDestinatario(utente));
+    default Invito trova(Long id){
+        return findById(id).orElseThrow(() -> new NoSuchElementException("Invito con id: " + id + " non trovato."));
     }
 }
-

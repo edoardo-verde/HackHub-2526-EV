@@ -2,15 +2,33 @@ package it.unicam.hackhub.model;
 
 import it.unicam.hackhub.exceptions.AccessoNegatoException;
 import it.unicam.hackhub.model.stato.StatoInvito;
+import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 
+@Entity
 public class Invito extends Entita{
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "mittente_id")
     private Utente mittente;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "invitato_id")
     private Utente invitato;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "team_id")
     private Team team;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private StatoInvito stato;
+
+    @Column(nullable = false)
     private LocalDateTime dataInvio;
+
+    protected Invito(){}
 
     public Invito(Utente mittente, Utente invitato){
         if(!mittente.hasTeam())

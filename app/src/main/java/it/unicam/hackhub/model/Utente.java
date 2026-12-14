@@ -1,8 +1,30 @@
 package it.unicam.hackhub.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+
+@Entity
 public class Utente extends Entita{
-    private String nomeCognome, username, email, password;
+
+    @Column(nullable = false)
+    private String nomeCognome;
+
+    @Column(nullable = false, unique = true)
+    private String username;
+
+    @Column(nullable = false, unique = true)
+    private String email;
+
+    @Column(nullable = false)
+    private String password;
+
+    @ManyToOne
+    @JoinColumn(name = "team_id")
     private Team team;
+
+    protected Utente(){}
 
     public Utente(String nomeCognome, String username, String email, String password) {
         this.nomeCognome = nomeCognome;

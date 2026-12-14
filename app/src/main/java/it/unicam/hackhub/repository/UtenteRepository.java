@@ -1,18 +1,15 @@
 package it.unicam.hackhub.repository;
 
 import it.unicam.hackhub.model.Utente;
+import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.*;
 
-public class UtenteRepository extends Repository<Utente>{
+public interface UtenteRepository extends JpaRepository<Utente, Long> {
+    Optional<Utente> findByUsername(String username);
+    Optional<Utente> findByEmail(String email);
 
-    public Optional<Utente> getUtenteByUsername(String username){
-        return getAll().stream()
-                .filter(u -> u.getUsername().equals(username)).findFirst();
-    }
-
-    public Optional<Utente> getUtenteByEmail(String email){
-        return getAll().stream()
-                .filter(utente -> utente.getEmail().equals(email)).findFirst();
+    default Utente trova(Long id){
+        return findById(id).orElseThrow(() -> new NoSuchElementException("Utente con id: " + id + " non trovato."));
     }
 }

@@ -1,8 +1,16 @@
 package it.unicam.hackhub.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class Valutazione {
-    private final String giudizio;
-    private final int voto;
+
+    @Column(length = 1000)
+    private String giudizio;
+    private int voto;
+
+    protected Valutazione(){}
 
     public Valutazione(String giudizio, int voto) {
         this.giudizio = giudizio;

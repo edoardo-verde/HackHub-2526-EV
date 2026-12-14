@@ -7,10 +7,14 @@ import it.unicam.hackhub.model.hackathon.Hackathon;
 import it.unicam.hackhub.repository.HackathonRepository;
 import it.unicam.hackhub.repository.SegnalazioneRepository;
 import it.unicam.hackhub.repository.TeamRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Objects;
 import java.util.Set;
 
+@Service
+@Transactional
 public class SegnalazioneService {
     private final SegnalazioneRepository segnalazioneRepository;
     private final TeamRepository teamRepository;
@@ -24,22 +28,23 @@ public class SegnalazioneService {
     }
 
     public void segnala(NuovaSegnalazioneDto dto, Utente richiedente){
-        segnalazioneRepository.addElement(new Segnalazione(teamRepository.getById(dto.idTeam()), richiedente,
+        segnalazioneRepository.save(new Segnalazione(teamRepository.trova(dto.idTeam()), richiedente,
                 dto.descrizione()));
     }
 
     public void accettaSegnalazione(Long idSegnalazione, Utente richiedente){
-        segnalazioneRepository.getById(idSegnalazione).accetta(richiedente);
+        segnalazioneRepository.trova(idSegnalazione).accetta(richiedente);
     }
 
     public void respingiSegnalazione(Long idSegnalazione, Utente richiedente){
-        segnalazioneRepository.getById(idSegnalazione).respingi(richiedente);
+        segnalazioneRepository.trova(idSegnalazione).respingi(richiedente);
     }
 
+    @Transactional(readOnly = true)
     public Set<Segnalazione> getSegnalazioni(Long idHackathon, Utente organizzatore) {
-        Hackathon h = hackathonRepository.getById(idHackathon);
+        Hackathon h = hackathonRepository.trova(idHackathon);
         h.verificaOrganizzatore(organizzatore);
-        return segnalazioneRepository.getByHackathon(h);
+        return segnalazioneRepository.findByHackathon(h);
     }
 
 }

@@ -3,3 +3,6 @@
 
 # Ignore Gradle build output directory
 build
+
+#Ignora il database locale
+data/

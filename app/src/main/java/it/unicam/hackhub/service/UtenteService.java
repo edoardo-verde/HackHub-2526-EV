@@ -3,10 +3,13 @@ package it.unicam.hackhub.service;
 import it.unicam.hackhub.dto.NuovoUtenteDto;
 import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.repository.UtenteRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Objects;
-import java.util.Set;
 
+@Service
+@Transactional
 public class UtenteService {
     private final UtenteRepository utenteRepository;
 
@@ -17,11 +20,12 @@ public class UtenteService {
     public void registraUtente(NuovoUtenteDto nuovoUtente) {
         Utente utente = new Utente(nuovoUtente.nomeCognome(), nuovoUtente.username(), nuovoUtente.mail(),
                 nuovoUtente.password());
-        if(utenteRepository.getUtenteByEmail(utente.getEmail()).isPresent() ||
-                utenteRepository.getUtenteByUsername(utente.getUsername()).isPresent())
+        if(utenteRepository.findByEmail(utente.getEmail()).isPresent() ||
+                utenteRepository.findByUsername(utente.getUsername()).isPresent())
             throw new IllegalStateException("Email o username non disponibile.");
-        utenteRepository.addElement(utente);
+        utenteRepository.save(utente);
     }
+
     public void cambiaPassword(Utente utente, String vecchiaPsw, String NuovaPsw) {
         utente.cambiaPassword(vecchiaPsw, NuovaPsw);
     }

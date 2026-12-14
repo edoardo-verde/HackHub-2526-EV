@@ -7,9 +7,13 @@ import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.model.pagamento.DatiPagamento;
 import it.unicam.hackhub.model.pagamento.MetodoPagamento;
 import it.unicam.hackhub.repository.TeamRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Objects;
 
+@Service
+@Transactional
 public class TeamService {
     private final TeamRepository teamRepository;
 
@@ -18,9 +22,9 @@ public class TeamService {
     }
 
     public void creaTeam(NuovoTeamDto nuovoTeamDto, Utente richiedente){
-        if(teamRepository.getByName(nuovoTeamDto.nome()).isPresent())
+        if(teamRepository.findByNome(nuovoTeamDto.nome()).isPresent())
             throw new IllegalStateException("Team già esistente");
-        teamRepository.addElement(new Team(nuovoTeamDto.nome(), richiedente));
+        teamRepository.save(new Team(nuovoTeamDto.nome(), richiedente));
     }
 
     public void abbandonaTeam(Utente utente) {

@@ -1,6 +1,15 @@
 package it.unicam.hackhub.model.pagamento;
 
-public record DatiPagamento(MetodoPagamento metodo, String coordinata){
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+
+@Embeddable
+public record DatiPagamento(
+        @Enumerated(EnumType.STRING) @Column(name = "metodo_pagamento") MetodoPagamento metodo,
+        @Column(name = "coordinata_pagamento") String coordinata
+){
     public DatiPagamento{
         if(metodo == null)
             throw new IllegalArgumentException("Metodo di pagamento obbligatorio.");

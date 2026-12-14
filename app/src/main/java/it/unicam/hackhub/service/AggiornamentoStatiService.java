@@ -2,11 +2,15 @@ package it.unicam.hackhub.service;
 
 import it.unicam.hackhub.model.stato.StatoHackathonConcluso;
 import it.unicam.hackhub.repository.HackathonRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
 import java.time.LocalDate;
 import java.util.Objects;
 
+@Service
+@Transactional
 public class AggiornamentoStatiService {
     private final HackathonRepository hackathonRepository;
     private final Clock clock;
@@ -18,7 +22,7 @@ public class AggiornamentoStatiService {
 
     public void aggiornaTutti(){
         LocalDate oggi = LocalDate.now(clock);
-        hackathonRepository.getAll().stream()
+        hackathonRepository.findAll().stream()
                 .filter(h -> !(h.getStato() instanceof StatoHackathonConcluso))
                 .forEach(h -> h.aggiornaStato(oggi));
     }

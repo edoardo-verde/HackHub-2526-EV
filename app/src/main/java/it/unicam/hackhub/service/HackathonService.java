@@ -9,13 +9,17 @@ import it.unicam.hackhub.model.stato.StatoHackathon;
 import it.unicam.hackhub.repository.HackathonRepository;
 import it.unicam.hackhub.repository.TeamRepository;
 import it.unicam.hackhub.repository.UtenteRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Objects;
-import java.util.Set;
 
+@Service
+@Transactional
 public class HackathonService{
     private final HackathonRepository hackathons;
     private final UtenteRepository utenti;
@@ -34,7 +38,7 @@ public class HackathonService{
 
     public Hackathon creaHackathon(NuovoHackathonDto hackathonDto, Utente organizzatore) {
         Hackathon hackathon = costruisci(hackathonDto, organizzatore);
-        hackathons.addElement(hackathon);
+        hackathons.save(hackathon);
         return hackathon;
     }
 
@@ -44,7 +48,8 @@ public class HackathonService{
 
     public Pagamento proclamaVincitore(long idHackathon, Utente richiedente, long idTeam) {
         Hackathon h = getHackathon(idHackathon);
-        h.proclamaTeamVincitore(teams.getById(idTeam), richiedente);
+        h.proclamaTeamVincitore(
+                teams.findById(idTeam).orElseThrow(() -> new NoSuchElementException("Team non trovato.")), richiedente);
         return pagamentoService.erogaPremio(h);
     }
 
@@ -52,25 +57,23 @@ public class HackathonService{
         getHackathon(idHackathon).iscriviTeam(richiedente.getTeam(), LocalDate.now(clock));
     }
 
-    public Set<Hackathon> getHackathonDoveStaff(Utente utente) {
-        return hackathons.getHackathonByStaff(utente);
+    @Transactional(readOnly = true)
+    public List<Hackathon> elencaPerStato(StatoHackathon statoHackathon) {
+        return hackathons.findByStato(statoHackathon);
     }
 
-    public Set<Hackathon> elencaPerStato(StatoHackathon statoHackathon) {
-        return hackathons.getHackathonbyStato(statoHackathon);
-    }
-
-    public Set<Hackathon> elencaTutti(){
-        return hackathons.getAll();
+    @Transactional(readOnly = true)
+    public List<Hackathon> elencaTutti(){
+        return hackathons.findAll();
     }
 
     private Utente trovaUtente(String username) {
-        return utenti.getUtenteByUsername(username)
+        return utenti.findByUsername(username)
                 .orElseThrow(() -> new NoSuchElementException("Utente non trovato."));
     }
 
     private Hackathon getHackathon(Long id) {
-        return hackathons.getById(id);
+        return hackathons.trova(id);
     }
 
     private Hackathon costruisci(NuovoHackathonDto dto, Utente organizzatore) {
