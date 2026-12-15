@@ -1,5 +1,6 @@
 package it.unicam.hackhub.model.stato;
 
+import it.unicam.hackhub.exceptions.OperazioneNonConsentitaException;
 import it.unicam.hackhub.model.hackathon.Hackathon;
 
 import java.time.LocalDate;

@@ -1,5 +1,6 @@
 package it.unicam.hackhub.model.pagamento;
 
+import it.unicam.hackhub.exceptions.OperazioneNonConsentitaException;
 import it.unicam.hackhub.model.Entita;
 import it.unicam.hackhub.model.Team;
 import it.unicam.hackhub.model.hackathon.Hackathon;
