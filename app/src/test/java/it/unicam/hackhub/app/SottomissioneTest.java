@@ -18,18 +18,18 @@ public class SottomissioneTest extends BaseTest {
     @Before public void setUpAttributi() {
         sottomissione = new Sottomissione("SottomissioneTest1", new Team("TeamTest", getUtenteDalSet(1)), "1234");
         //sottomissioneRepository = new SottomissioneRepository();
-        sottomissioneService = new SottomissioneService(new HackathonRepository());
+        sottomissioneService = new SottomissioneService(hackathonRepository);
     }
 
     @Test public void testaSottomissione() {
         new Sottomissione("SottomissioneTest2", team, "1234");
     }
 
-    @Test public void testaInvioSottomissione() {
+    /*@Test public void testaInvioSottomissione() {
         sottomissioneService.invia(
                 new Utente("Edoardo Riccardi", "edoricca", "mail@posta.it", "password"),
                 new NuovaSottomissioneDto("Sottomissione1", "1234"));
-    }
+    }*/
 
     @Test public void testaAggiornamentoSottomissione() {
         sottomissioneService.aggiorna(

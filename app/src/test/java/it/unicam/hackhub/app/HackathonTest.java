@@ -9,12 +9,13 @@ import it.unicam.hackhub.service.HackathonService;
 import org.junit.Before;
 import org.junit.Test;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Set;
 
 public class HackathonTest extends BaseTest {
 
-    private Hackathon hackathon;
+    //private Hackathon hackathon;
     private HackathonService hackathonService;
     private HackathonRepository hackathonRepository;
     private HackathonBuilder hackathonBuilder;
@@ -27,18 +28,18 @@ public class HackathonTest extends BaseTest {
                 .setScadenzaIscrizioni(LocalDate.of(2026, 11, 19))
                 .setDataInizio(LocalDate.of(2026, 11, 20))
                 .setDataFine(LocalDate.of(2026, 12, 1))
-                .setPremioInDenaro(180)
+                .setPremioInDenaro(BigDecimal.valueOf(180))
                 .setDimensioneMaxTeam(4)
                 .setGiudice(new Utente("Francesco Giuliani", "FraGiuliDEV", "fra.giuliani@giudici.hackhub.it", "1tfbh!Nc6"))
                 .setOrganizzatore(new Utente("Giuseppe Vinci", "GiusVinORG", "gius.vinci@eventi.hackhub.it", "2klo!N2a"));
         for(int i=0; i<3; i++)
                 hackathonBuilder.addMentore(getMentoreDaLista(i));
-
+        //TODO serve??
     }
 
     @Test public void testaIscrizioneTeam() {
-        hackathon.iscriviTeam(team/*, new Utente("Bernardo Aranci", "beraranci", "beraranci@bernardi.it", "unicam26")*/);
-        hackathon.iscriviTeam(new Team("TeamEsempio2", getUtenteDalSet(2))/*, new Utente("Bernardo Aranci", "beraranci", "beraranci@bernardi.it", "unicam26")*/);
+        hackathon.iscriviTeam(team, LocalDate.of(2026, 11, 2));
+        hackathon.iscriviTeam(new Team("TeamEsempio2", getUtenteDalSet(2)), LocalDate.of(2026, 10, 28));
 
     }
     /** informazioni sul metodo */
