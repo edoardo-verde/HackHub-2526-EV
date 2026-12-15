@@ -27,9 +27,11 @@ public class SegnalazioneService {
         this.hackathonRepository = Objects.requireNonNull(hackathonRepository);
     }
 
-    public void segnala(NuovaSegnalazioneDto dto, Utente richiedente){
-        segnalazioneRepository.save(new Segnalazione(teamRepository.trova(dto.idTeam()), richiedente,
-                dto.descrizione()));
+    public Segnalazione segnala(NuovaSegnalazioneDto dto, Utente richiedente){
+        Segnalazione segnalazione = new Segnalazione(teamRepository.trova(dto.idTeam()), richiedente,
+                dto.descrizione());
+        segnalazioneRepository.save(segnalazione);
+        return segnalazione;
     }
 
     public void accettaSegnalazione(Long idSegnalazione, Utente richiedente){

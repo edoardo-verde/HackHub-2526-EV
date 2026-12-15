@@ -21,10 +21,12 @@ public class TeamService {
         this.teamRepository = Objects.requireNonNull(teamRepository);
     }
 
-    public void creaTeam(NuovoTeamDto nuovoTeamDto, Utente richiedente){
-        if(teamRepository.findByNome(nuovoTeamDto.nome()).isPresent())
+    public Team creaTeam(NuovoTeamDto nuovoTeamDto, Utente richiedente){
+        Team team = new Team(nuovoTeamDto.nome(), richiedente);
+        if(teamRepository.findByNome(team.getNome()).isPresent())
             throw new IllegalStateException("Team già esistente");
-        teamRepository.save(new Team(nuovoTeamDto.nome(), richiedente));
+        teamRepository.save(team);
+        return team;
     }
 
     public void abbandonaTeam(Utente utente) {

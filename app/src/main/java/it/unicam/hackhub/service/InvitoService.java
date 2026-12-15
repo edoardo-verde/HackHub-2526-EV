@@ -23,9 +23,11 @@ public class InvitoService{
         this.utenteRepository = Objects.requireNonNull(utenteRepository);
     }
 
-    public void invita(String usernameInvitato, Utente mittente){
-        invitoRepository.save(new Invito(mittente, utenteRepository.findByUsername(usernameInvitato)
-                .orElseThrow(() -> new NoSuchElementException("Utente non trovato."))));
+    public Invito invita(String usernameInvitato, Utente mittente){
+        Invito invito = new Invito(mittente, utenteRepository.findByUsername(usernameInvitato)
+                .orElseThrow(() -> new NoSuchElementException("Utente non trovato.")));
+        invitoRepository.save(invito);
+        return invito;
     };
 
     public void accettaInvito(Long idInvito, Utente richiedente) {

@@ -18,13 +18,14 @@ public class UtenteService {
         this.utenteRepository = Objects.requireNonNull(utenteRepository);
     }
 
-    public void registraUtente(NuovoUtenteDto nuovoUtente) {
+    public Utente registraUtente(NuovoUtenteDto nuovoUtente) {
         Utente utente = new Utente(nuovoUtente.nomeCognome(), nuovoUtente.username(), nuovoUtente.mail(),
                 nuovoUtente.password());
         if(utenteRepository.findByEmail(utente.getEmail()).isPresent() ||
                 utenteRepository.findByUsername(utente.getUsername()).isPresent())
             throw new IllegalStateException("Email o username non disponibile.");
         utenteRepository.save(utente);
+        return utente;
     }
 
     public void cambiaPassword(Utente utente, String vecchiaPsw, String NuovaPsw) {
