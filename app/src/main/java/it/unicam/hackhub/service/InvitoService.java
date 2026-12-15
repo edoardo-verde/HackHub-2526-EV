@@ -39,7 +39,7 @@ public class InvitoService{
     };
 
     @Transactional(readOnly = true)
-    public List<Invito> getInvitiRicevuti(Utente richiedente, StatoInvito stato){
+    public List<Invito> getInvitiRicevuti(Utente richiedente){
         return invitoRepository.findByInvitatoAndStato(richiedente, StatoInvito.PENDENTE);
     }
 }
