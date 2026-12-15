@@ -17,6 +17,11 @@ public class StatoHackathonValutazione extends StatoHackathon{
     }
 
     @Override
+    public String getCodice() {
+        return "IN_VALUTAZIONE";
+    }
+
+    @Override
     public StatoHackathon prossimo(Hackathon hackathon, LocalDate oggi) {
         return hackathon.getTeamVincitore() == null ? this : new StatoHackathonConcluso();
     }

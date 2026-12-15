@@ -44,6 +44,8 @@ public class Invito extends Entita{
         return invitato;
     }
 
+    public Utente getMittente() {return mittente;}
+
     public Team getTeam() {
         return team;
     }
@@ -51,6 +53,8 @@ public class Invito extends Entita{
     public StatoInvito getStato() {
         return stato;
     }
+
+    public LocalDateTime getDataInvio(){return dataInvio;}
 
     private void setStato(StatoInvito stato) {
         this.stato = stato;

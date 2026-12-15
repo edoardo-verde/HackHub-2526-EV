@@ -16,6 +16,11 @@ public class StatoHackathonIscrizione extends StatoHackathon{
     }
 
     @Override
+    public String getCodice() {
+        return "IN_ISCRIZIONE";
+    }
+
+    @Override
     public StatoHackathon prossimo(Hackathon hackathon, LocalDate oggi) {
         return oggi.isBefore(hackathon.getDataInizio()) ? this : new StatoHackathonCorso();
     }

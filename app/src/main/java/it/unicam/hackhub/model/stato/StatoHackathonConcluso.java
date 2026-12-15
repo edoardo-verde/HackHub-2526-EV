@@ -10,6 +10,11 @@ public class StatoHackathonConcluso extends StatoHackathon{
     }
 
     @Override
+    public String getCodice() {
+        return "CONCLUSO";
+    }
+
+    @Override
     public StatoHackathon prossimo(Hackathon hackathon, LocalDate oggi) {
         return this;
     }

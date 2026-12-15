@@ -1,6 +1,6 @@
 package it.unicam.hackhub.app;
 
-import it.unicam.hackhub.dto.NuovaSottomissioneDto;
+import it.unicam.hackhub.dto.request.NuovaSottomissioneDto;
 import it.unicam.hackhub.model.Sottomissione;
 import it.unicam.hackhub.model.Team;
 import it.unicam.hackhub.model.Utente;

@@ -1,4 +1,4 @@
-package it.unicam.hackhub.dto;
+package it.unicam.hackhub.dto.request;
 
 import java.time.LocalDateTime;
 

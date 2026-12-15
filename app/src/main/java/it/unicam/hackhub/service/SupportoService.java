@@ -1,7 +1,7 @@
 package it.unicam.hackhub.service;
 
-import it.unicam.hackhub.dto.NuovaCallDto;
-import it.unicam.hackhub.dto.NuovaRichiestaSupportoDto;
+import it.unicam.hackhub.dto.request.NuovaCallDto;
+import it.unicam.hackhub.dto.request.NuovaRichiestaSupportoDto;
 import it.unicam.hackhub.integration.calendar.CalendarService;
 import it.unicam.hackhub.integration.calendar.PrenotazioneCalendar;
 import it.unicam.hackhub.model.Call;

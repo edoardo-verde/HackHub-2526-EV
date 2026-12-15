@@ -1,6 +1,7 @@
 package it.unicam.hackhub.controller;
 
 import it.unicam.hackhub.exceptions.AccessoNegatoException;
+import it.unicam.hackhub.exceptions.NonAutenticatoException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -35,8 +36,8 @@ public class GestoreEccezioni {
         return risposta(HttpStatus.BAD_REQUEST, e.getMessage());
     }
 
-    @ExceptionHandler(MissingRequestHeaderException.class)
-    public ResponseEntity<Errore> nonAutenticato(MissingRequestHeaderException e){
+    @ExceptionHandler(NonAutenticatoException.class)
+    public ResponseEntity<Errore> nonAutenticato(NonAutenticatoException e){
         return risposta(HttpStatus.UNAUTHORIZED, e.getMessage());
     }
 

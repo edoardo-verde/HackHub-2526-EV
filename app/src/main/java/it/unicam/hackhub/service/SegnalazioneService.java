@@ -1,6 +1,6 @@
 package it.unicam.hackhub.service;
 
-import it.unicam.hackhub.dto.NuovaSegnalazioneDto;
+import it.unicam.hackhub.dto.request.NuovaSegnalazioneDto;
 import it.unicam.hackhub.model.Segnalazione;
 import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.model.hackathon.Hackathon;

@@ -1,4 +1,4 @@
-package it.unicam.hackhub.dto;
+package it.unicam.hackhub.dto.request;
 
 public record NuovaSegnalazioneDto(
         Long idTeam,

@@ -1,7 +1,7 @@
 package it.unicam.hackhub.service;
 
-import it.unicam.hackhub.dto.DatiPagamentoDto;
-import it.unicam.hackhub.dto.NuovoTeamDto;
+import it.unicam.hackhub.dto.request.DatiPagamentoDto;
+import it.unicam.hackhub.dto.request.NuovoTeamDto;
 import it.unicam.hackhub.model.Team;
 import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.model.pagamento.DatiPagamento;
@@ -22,11 +22,9 @@ public class TeamService {
     }
 
     public Team creaTeam(NuovoTeamDto nuovoTeamDto, Utente richiedente){
-        Team team = new Team(nuovoTeamDto.nome(), richiedente);
-        if(teamRepository.findByNome(team.getNome()).isPresent())
+        if (teamRepository.findByNome(nuovoTeamDto.nome()).isPresent())
             throw new IllegalStateException("Team già esistente");
-        teamRepository.save(team);
-        return team;
+        return teamRepository.save(new Team(nuovoTeamDto.nome(), richiedente));
     }
 
     public void abbandonaTeam(Utente utente) {

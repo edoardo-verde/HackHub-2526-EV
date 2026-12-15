@@ -1,7 +1,7 @@
 package it.unicam.hackhub.service;
 
 import it.unicam.hackhub.model.hackathon.HackathonBuilder;
-import it.unicam.hackhub.dto.NuovoHackathonDto;
+import it.unicam.hackhub.dto.request.NuovoHackathonDto;
 import it.unicam.hackhub.model.hackathon.Hackathon;
 import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.model.pagamento.Pagamento;
@@ -71,8 +71,13 @@ public class HackathonService{
                 .orElseThrow(() -> new NoSuchElementException("Utente non trovato."));
     }
 
-    private Hackathon getHackathon(Long id) {
+    @Transactional(readOnly = true)
+    public Hackathon getHackathon(Long id) {
         return hackathons.trova(id);
+    }
+
+    public List<Hackathon> getHackathonDoveStaff(Utente utente){
+        return hackathons.findByStaff(utente);
     }
 
     private Hackathon costruisci(NuovoHackathonDto dto, Utente organizzatore) {

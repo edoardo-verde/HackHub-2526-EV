@@ -1,7 +1,7 @@
 package it.unicam.hackhub.service;
 
-import it.unicam.hackhub.dto.NuovaSottomissioneDto;
-import it.unicam.hackhub.dto.ValutazioneDto;
+import it.unicam.hackhub.dto.request.NuovaSottomissioneDto;
+import it.unicam.hackhub.dto.request.NuovaValutazioneDto;
 import it.unicam.hackhub.model.Sottomissione;
 import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.model.Valutazione;
@@ -31,7 +31,7 @@ public class SottomissioneService {
         hackathonRepository.trova(idHackathon).aggiornaSottomissione(membro, dto.nome(), dto.link());
     }
 
-    public void valuta(Long idHackathon, Long idSottomissione, Utente giudice, ValutazioneDto valutazioneDto){
+    public void valuta(Long idHackathon, Long idSottomissione, Utente giudice, NuovaValutazioneDto valutazioneDto){
         hackathonRepository.trova(idHackathon).valutaSottomissione(giudice, idSottomissione,
                 new Valutazione(valutazioneDto.giudizio(), valutazioneDto.voto()));
     }

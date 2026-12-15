@@ -1,6 +1,6 @@
 package it.unicam.hackhub.service;
 
-import it.unicam.hackhub.dto.NuovoUtenteDto;
+import it.unicam.hackhub.dto.request.NuovoUtenteDto;
 import it.unicam.hackhub.exceptions.AccessoNegatoException;
 import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.repository.UtenteRepository;

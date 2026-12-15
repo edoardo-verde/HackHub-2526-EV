@@ -33,6 +33,18 @@ public abstract class StatoHackathon {
         return nome;
     }
 
+    public abstract String getCodice();
+
+    public static StatoHackathon daCodice(String codice) {
+        return switch (codice.toUpperCase()) {
+            case "ISCRIZIONE" -> new StatoHackathonIscrizione();
+            case "IN_CORSO" -> new StatoHackathonCorso();
+            case "IN_VALUTAZIONE" -> new StatoHackathonValutazione();
+            case "CONCLUSO" -> new StatoHackathonConcluso();
+            default -> throw new IllegalArgumentException("Stato sconosciuto: " + codice);
+        };
+    }
+
     public abstract StatoHackathon prossimo(Hackathon hackathon, LocalDate oggi);
 
     private void nonConsentito(String azione){

@@ -1,6 +1,6 @@
 package it.unicam.hackhub.app;
 
-import it.unicam.hackhub.dto.NuovoUtenteDto;
+import it.unicam.hackhub.dto.request.NuovoUtenteDto;
 import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.repository.UtenteRepository;
 import it.unicam.hackhub.service.UtenteService;

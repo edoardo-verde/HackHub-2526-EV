@@ -14,6 +14,11 @@ public class StatoHackathonCorso extends StatoHackathon{
     public void verificaSupporto(Hackathon hackathon){}
 
     @Override
+    public String getCodice() {
+        return "IN_CORSO";
+    }
+
+    @Override
     public StatoHackathon prossimo(Hackathon hackathon, LocalDate oggi) {
         return oggi.isAfter(hackathon.getDataFine()) ? new StatoHackathonValutazione() : this;
     }

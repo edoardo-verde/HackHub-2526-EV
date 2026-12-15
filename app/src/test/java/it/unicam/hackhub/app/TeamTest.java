@@ -1,14 +1,11 @@
 package it.unicam.hackhub.app;
 
-import it.unicam.hackhub.dto.NuovoTeamDto;
+import it.unicam.hackhub.dto.request.NuovoTeamDto;
 import it.unicam.hackhub.model.Team;
-import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.repository.TeamRepository;
 import it.unicam.hackhub.service.TeamService;
 import org.junit.Before;
 import org.junit.Test;
-
-import java.util.Set;
 
 import static org.junit.Assert.assertThrows;
 
