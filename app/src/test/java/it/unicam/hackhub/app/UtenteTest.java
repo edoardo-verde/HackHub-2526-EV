@@ -19,7 +19,7 @@ public class UtenteTest extends BaseTest {
     @Before public void setUpAttributi() {
         utente = new Utente("Leonardo Ingegneri", "leoinge", "leo@ids.it", "password1234");
         nuovoUtenteDto = new NuovoUtenteDto(utente.getNomeCognome(), utente.getUsername(), utente.getEmail(), utente.getPassword());
-        utenteRepository = new UtenteRepository();
+        //utenteRepository = new UtenteRepository();
         utenteService = new UtenteService(utenteRepository);
     }
 
