@@ -3,6 +3,7 @@ package it.unicam.hackhub.service;
 import it.unicam.hackhub.dto.request.DatiPagamentoDto;
 import it.unicam.hackhub.dto.request.NuovoTeamDto;
 import it.unicam.hackhub.exceptions.AccessoNegatoException;
+import it.unicam.hackhub.exceptions.OperazioneNonConsentitaException;
 import it.unicam.hackhub.model.Team;
 import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.model.pagamento.DatiPagamento;
@@ -45,7 +46,7 @@ public class TeamService {
      */
     public Team creaTeam(NuovoTeamDto nuovoTeamDto, Utente richiedente){
         if (teamRepository.findByNome(nuovoTeamDto.nome()).isPresent())
-            throw new IllegalStateException("Team già esistente");
+            throw new OperazioneNonConsentitaException("Team già esistente");
         return teamRepository.save(new Team(nuovoTeamDto.nome(), richiedente));
     }
 
@@ -58,7 +59,7 @@ public class TeamService {
      */
     public void abbandonaTeam(Utente utente) {
         if (!utente.hasTeam())
-            throw new IllegalStateException("L'utente non appartiene ad alcun team.");
+            throw new OperazioneNonConsentitaException("L'utente non appartiene ad alcun team.");
         utente.getTeam().eliminaUtente(utente);
     }
 

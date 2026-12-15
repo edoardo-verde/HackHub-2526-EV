@@ -1,6 +1,7 @@
 package it.unicam.hackhub.model;
 
 import it.unicam.hackhub.exceptions.AccessoNegatoException;
+import it.unicam.hackhub.exceptions.OperazioneNonConsentitaException;
 import it.unicam.hackhub.integration.calendar.PrenotazioneCalendar;
 import it.unicam.hackhub.model.hackathon.Hackathon;
 import it.unicam.hackhub.model.stato.StatoRichiestaSupporto;
@@ -102,7 +103,7 @@ public class RichiestaSupporto extends Entita{
         if (!hackathon.getMentori().contains(richiedente))
             throw new AccessoNegatoException("Solo un mentore dell'hackathon può proporre una call.");
         if (stato != StatoRichiestaSupporto.APERTA)
-            throw new IllegalStateException("Richiesta già gestita.");
+            throw new OperazioneNonConsentitaException("Richiesta già gestita.");
     }
 
     /**

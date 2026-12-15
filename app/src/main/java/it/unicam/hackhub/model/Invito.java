@@ -1,6 +1,7 @@
 package it.unicam.hackhub.model;
 
 import it.unicam.hackhub.exceptions.AccessoNegatoException;
+import it.unicam.hackhub.exceptions.OperazioneNonConsentitaException;
 import it.unicam.hackhub.model.stato.StatoInvito;
 import jakarta.persistence.*;
 
@@ -47,7 +48,7 @@ public class Invito extends Entita{
      */
     public Invito(Utente mittente, Utente invitato){
         if(!mittente.hasTeam())
-            throw new IllegalStateException("Nessun team in cui invitare il destinatario.");
+            throw new OperazioneNonConsentitaException("Nessun team in cui invitare il destinatario.");
         this.mittente = mittente;
         this.invitato = invitato;
         this.team = mittente.getTeam();
@@ -111,7 +112,7 @@ public class Invito extends Entita{
         verificaRichiedente(richiedente);
         verificaPendente();
         if(invitato.hasTeam())
-            throw new IllegalStateException("L'utente fa già parte di un team.");
+            throw new OperazioneNonConsentitaException("L'utente fa già parte di un team.");
         team.aggiungiUtente(invitato);
         setStato(StatoInvito.ACCETTATO);
     }
@@ -146,6 +147,6 @@ public class Invito extends Entita{
 
     private void verificaPendente() {
         if (stato != StatoInvito.PENDENTE)
-            throw new IllegalStateException("Invito già gestito");
+            throw new OperazioneNonConsentitaException("Invito già gestito");
     }
 }

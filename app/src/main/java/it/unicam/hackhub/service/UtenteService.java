@@ -2,6 +2,7 @@ package it.unicam.hackhub.service;
 
 import it.unicam.hackhub.dto.request.NuovoUtenteDto;
 import it.unicam.hackhub.exceptions.AccessoNegatoException;
+import it.unicam.hackhub.exceptions.OperazioneNonConsentitaException;
 import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.repository.UtenteRepository;
 import org.springframework.stereotype.Service;
@@ -41,7 +42,7 @@ public class UtenteService {
                 nuovoUtente.password());
         if(utenteRepository.findByEmail(utente.getEmail()).isPresent() ||
                 utenteRepository.findByUsername(utente.getUsername()).isPresent())
-            throw new IllegalStateException("Email o username non disponibile.");
+            throw new OperazioneNonConsentitaException("Email o username non disponibile.");
         utenteRepository.save(utente);
         return utente;
     }

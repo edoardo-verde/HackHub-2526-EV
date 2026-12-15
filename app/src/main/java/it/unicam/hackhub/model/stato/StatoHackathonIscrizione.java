@@ -12,7 +12,7 @@ public class StatoHackathonIscrizione extends StatoHackathon{
 
     public void verificaIscrizione(Hackathon hackathon, LocalDate oggi){
         if(oggi.isAfter(hackathon.getScadenzaIscrizioni()))
-            throw new IllegalStateException("Le iscrizioni sono chiuse.");
+            throw new OperazioneNonConsentitaException("Le iscrizioni sono chiuse.");
     }
 
     @Override

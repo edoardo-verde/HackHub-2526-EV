@@ -1,5 +1,6 @@
 package it.unicam.hackhub.service;
 
+import it.unicam.hackhub.exceptions.OperazioneNonConsentitaException;
 import it.unicam.hackhub.exceptions.PagamentoFallitoException;
 import it.unicam.hackhub.integration.pagamento.SistemaPagamento;
 import it.unicam.hackhub.model.hackathon.Hackathon;
@@ -74,7 +75,7 @@ public class PagamentoService {
 
     private void verificaPagamentoErogato(Hackathon hackathon){
         if(pagamentoRepository.findByHackathon(hackathon).stream().anyMatch(Pagamento::isErogato))
-            throw new IllegalStateException("Il premio di questo hackathon è già stato erogato.");
+            throw new OperazioneNonConsentitaException("Il premio di questo hackathon è già stato erogato.");
     }
 }
 

@@ -48,7 +48,7 @@ public abstract class StatoHackathon {
     public abstract StatoHackathon prossimo(Hackathon hackathon, LocalDate oggi);
 
     private void nonConsentito(String azione){
-        throw new IllegalStateException("Impossibile " + azione + " nello stato: " + nome);
+        throw new OperazioneNonConsentitaException("Impossibile " + azione + " nello stato: " + nome);
     }
 
 }

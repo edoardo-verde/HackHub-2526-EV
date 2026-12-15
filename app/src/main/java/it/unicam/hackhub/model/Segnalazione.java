@@ -1,6 +1,7 @@
 package it.unicam.hackhub.model;
 
 import it.unicam.hackhub.exceptions.AccessoNegatoException;
+import it.unicam.hackhub.exceptions.OperazioneNonConsentitaException;
 import it.unicam.hackhub.model.hackathon.Hackathon;
 import it.unicam.hackhub.model.stato.StatoSegnalazione;
 import jakarta.persistence.*;
@@ -150,7 +151,7 @@ public class Segnalazione extends Entita{
 
     private void verificaLavorazione(){
         if(statoSegnalazione != StatoSegnalazione.APERTA)
-            throw new IllegalStateException("Segnalazione già lavorata.");
+            throw new OperazioneNonConsentitaException("Segnalazione già lavorata.");
     }
 }
 

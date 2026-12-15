@@ -1,5 +1,6 @@
 package it.unicam.hackhub.model;
 
+import it.unicam.hackhub.exceptions.OperazioneNonConsentitaException;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
@@ -114,7 +115,7 @@ public class Utente extends Entita{
      */
     public Team getTeam() {
         if(team == null)
-            throw new IllegalStateException("L'utente non fa parte di alcun team.");
+            throw new OperazioneNonConsentitaException("L'utente non fa parte di alcun team.");
         return team;
     }
 

@@ -235,7 +235,7 @@ public class Hackathon extends Entita {
     {
         stato.verificaIscrizione(this, oggi);
         if(team.teamImpegnato() || team.getComponenti().size() > dimensioneMaxTeam)
-            throw new IllegalStateException("Impossibile iscrivere questo team.");
+            throw new OperazioneNonConsentitaException("Impossibile iscrivere questo team.");
         this.elencoTeam.add(team);
         team.setHackatonInCorso(this);
     }
@@ -321,7 +321,7 @@ public class Hackathon extends Entita {
         if (!membro.hasTeam() || !elencoTeam.contains(membro.getTeam()))
             throw new AccessoNegatoException("Solo un team iscritto può inviare una sottomissione.");
         if (getSottomissioneDi(membro.getTeam()).isPresent())
-            throw new IllegalStateException("Il team ha già inviato una sottomissione: aggiornala.");
+            throw new OperazioneNonConsentitaException("Il team ha già inviato una sottomissione: aggiornala.");
         sottomissioni.add(sottomissione);
         return sottomissione;
     }
@@ -387,7 +387,7 @@ public class Hackathon extends Entita {
      */
     public boolean sottomissioniValutate(){
         if(sottomissioni.isEmpty())
-            throw new IllegalStateException("Non sono presenti sottomissioni.");
+            throw new OperazioneNonConsentitaException("Non sono presenti sottomissioni.");
         return sottomissioni.stream().allMatch(Sottomissione :: valutata);
     }
 

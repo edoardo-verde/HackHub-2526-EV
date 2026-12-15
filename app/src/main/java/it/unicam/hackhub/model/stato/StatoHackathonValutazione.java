@@ -13,7 +13,7 @@ public class StatoHackathonValutazione extends StatoHackathon{
 
     public void verificaProclamazione(Hackathon hackathon, boolean tutteValutate){
         if(!tutteValutate)
-            throw new IllegalStateException("Non tutte le sottomissioni sono state valutate.");
+            throw new OperazioneNonConsentitaException("Non tutte le sottomissioni sono state valutate.");
     }
 
     @Override

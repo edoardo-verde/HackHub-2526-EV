@@ -55,7 +55,7 @@ public class Pagamento extends Entita {
     public Pagamento(Hackathon hackathon, LocalDateTime data) {
         Team vincitore = hackathon.getTeamVincitore();
         if (vincitore == null)
-            throw new IllegalStateException("Nessun vincitore proclamato per questo hackathon.");
+            throw new OperazioneNonConsentitaException("Nessun vincitore proclamato per questo hackathon.");
         this.hackathon = hackathon;
         this.teamVincitore = vincitore;
         this.importoVincita = hackathon.getPremioInDenaro();
@@ -96,7 +96,7 @@ public class Pagamento extends Entita {
 
     private void verificaDaErogare() {
         if (stato != StatoPagamento.DA_EROGARE)
-            throw new IllegalStateException("Pagamento già concluso.");
+            throw new OperazioneNonConsentitaException("Pagamento già concluso.");
     }
 
     /**
