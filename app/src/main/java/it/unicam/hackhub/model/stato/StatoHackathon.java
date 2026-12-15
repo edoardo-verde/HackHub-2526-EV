@@ -37,7 +37,7 @@ public abstract class StatoHackathon {
 
     public static StatoHackathon daCodice(String codice) {
         return switch (codice.toUpperCase()) {
-            case "ISCRIZIONE" -> new StatoHackathonIscrizione();
+            case "IN_ISCRIZIONE" -> new StatoHackathonIscrizione();
             case "IN_CORSO" -> new StatoHackathonCorso();
             case "IN_VALUTAZIONE" -> new StatoHackathonValutazione();
             case "CONCLUSO" -> new StatoHackathonConcluso();

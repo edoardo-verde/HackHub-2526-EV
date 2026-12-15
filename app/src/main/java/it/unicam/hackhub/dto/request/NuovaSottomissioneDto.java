@@ -1,6 +1,8 @@
 package it.unicam.hackhub.dto.request;
 
+import jakarta.validation.constraints.NotBlank;
+
 public record NuovaSottomissioneDto(
-        String nome,
-        String link
+        @NotBlank String nome,
+        @NotBlank String link
 ) {}
