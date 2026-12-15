@@ -1,6 +1,6 @@
 package it.unicam.hackhub.dto.request;
 
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 /**
  * DTO di richiesta utilizzato dall'organizzatore per proclamare il team vincitore
@@ -8,5 +8,5 @@ import jakarta.validation.constraints.NotBlank;
  *
  * @param idTeam l'identificativo univoco del team designato come vincitore
  */
-public record ProclamazioneDto(@NotBlank Long idTeam) {}
+public record ProclamazioneDto(@NotNull Long idTeam) {}
 

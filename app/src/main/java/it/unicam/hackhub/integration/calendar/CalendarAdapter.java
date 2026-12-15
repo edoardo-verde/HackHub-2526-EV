@@ -1,5 +1,6 @@
 package it.unicam.hackhub.integration.calendar;
 
+import it.unicam.hackhub.exceptions.OperazioneNonConsentitaException;
 import it.unicam.hackhub.model.Team;
 import it.unicam.hackhub.model.Utente;
 
@@ -41,7 +42,12 @@ public class CalendarAdapter implements CalendarService{
     public PrenotazioneCalendar prenota(Utente mentore, Team team, LocalDateTime inizio, Duration durata) {
         List<String> ospiti = team.getComponenti().stream().map(Utente::getEmail).toList();
         long epoch = inizio.atZone(ZoneId.systemDefault()).toEpochSecond();
-        String id = api.bookSlot(mentore.getEmail(), ospiti, epoch, (int) durata.toMinutes());
+        String id;
+        try {
+            id = api.bookSlot(mentore.getEmail(), ospiti, epoch, (int) durata.toMinutes());
+        } catch (RuntimeException e) {
+            throw new OperazioneNonConsentitaException("Prenotazione non riuscita: " + e.getMessage());
+        }
         return new PrenotazioneCalendar(id, inizio, inizio.plus(durata));
     }
 

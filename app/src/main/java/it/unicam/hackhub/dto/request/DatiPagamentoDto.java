@@ -1,5 +1,7 @@
 package it.unicam.hackhub.dto.request;
 
+import jakarta.validation.constraints.NotBlank;
+
 /**
  * DTO di richiesta utilizzato per ricevere i dati di pagamento di un team
  * (es. durante la configurazione del metodo di accredito per le vincite).
@@ -8,7 +10,7 @@ package it.unicam.hackhub.dto.request;
  * @param coordinata      la coordinata associata al metodo di pagamento (es. indirizzo email o codice IBAN)
  */
 public record DatiPagamentoDto(
-        String metodoPagamento,
-        String coordinata
+        @NotBlank String metodoPagamento,
+        @NotBlank String coordinata
 ) {}
 

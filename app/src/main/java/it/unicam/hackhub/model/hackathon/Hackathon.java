@@ -1,6 +1,7 @@
 package it.unicam.hackhub.model.hackathon;
 
 import it.unicam.hackhub.exceptions.AccessoNegatoException;
+import it.unicam.hackhub.exceptions.OperazioneNonConsentitaException;
 import it.unicam.hackhub.model.*;
 import it.unicam.hackhub.model.stato.StatoHackathon;
 import it.unicam.hackhub.model.stato.StatoHackathonConcluso;
@@ -251,6 +252,7 @@ public class Hackathon extends Entita {
             throw new IllegalArgumentException("Team non presente.");
         team.setHackatonInCorso(null);
         elencoTeam.remove(team);
+        sottomissioni.removeIf(s -> s.getTeam().equals(team));
     }
 
     /**

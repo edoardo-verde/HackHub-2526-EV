@@ -1,5 +1,6 @@
 package it.unicam.hackhub.model.stato;
 
+import it.unicam.hackhub.exceptions.OperazioneNonConsentitaException;
 import it.unicam.hackhub.model.hackathon.Hackathon;
 
 import java.time.LocalDate;
@@ -11,7 +12,7 @@ public class StatoHackathonIscrizione extends StatoHackathon{
     }
 
     public void verificaIscrizione(Hackathon hackathon, LocalDate oggi){
-        if(oggi.isAfter(hackathon.getScadenzaIscrizioni()))
+        if(oggi.isBefore(hackathon.getInizioIscrizioni()))
             throw new OperazioneNonConsentitaException("Le iscrizioni sono chiuse.");
     }
 

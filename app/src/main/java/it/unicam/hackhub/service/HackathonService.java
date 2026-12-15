@@ -157,6 +157,7 @@ public class HackathonService{
      * @param utente l'{@link Utente} di cui cercare gli hackathon gestiti
      * @return la lista degli {@link Hackathon} associati allo staff dell'utente
      */
+    @Transactional(readOnly = true)
     public List<Hackathon> getHackathonDoveStaff(Utente utente){
         return hackathons.findByStaff(utente);
     }

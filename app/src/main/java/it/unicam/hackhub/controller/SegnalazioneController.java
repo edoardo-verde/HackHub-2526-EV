@@ -26,7 +26,7 @@ public class SegnalazioneController {
         return SegnalazioneDto.da(segnalazioneService.segnala(dto, utenteCorrente.get()));
     }
 
-    @GetMapping("/hackathons/{idHackathons}/segnalazioni")
+    @GetMapping("/hackathons/{idHackathon}/segnalazioni")
     public List<SegnalazioneDto> segnalazioni(@PathVariable Long idHackathon){
         return segnalazioneService.getSegnalazioni(idHackathon, utenteCorrente.get())
                 .stream().map(SegnalazioneDto::da).toList();

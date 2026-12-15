@@ -5,8 +5,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.MappedSuperclass;
 
-import java.util.Objects;
-
 /**
  * Classe base astratta per tutte le entità persistenti del dominio.
  * Fornisce l'identificativo univoco autogenerato ({@code id}) e implementa

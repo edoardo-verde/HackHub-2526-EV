@@ -4,7 +4,6 @@ import it.unicam.hackhub.model.Sottomissione;
 import it.unicam.hackhub.model.Valutazione;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 /**
  * DTO di risposta che espone i dati riepilogativi di una sottomissione inviata da un team

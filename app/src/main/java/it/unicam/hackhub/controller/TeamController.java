@@ -28,13 +28,13 @@ public class TeamController {
 
     @PostMapping("/abbandona")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void abbandona(@RequestHeader("X-Utente-Id") Long idUtente){
+    public void abbandona(){
         teamService.abbandonaTeam(utenteCorrente.get());
     }
 
     @PutMapping("/dati-pagamento")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void impostaDatiPagamento(@RequestHeader("X-Utente-Id") Long idUtente, @RequestBody DatiPagamentoDto dto){
+    public void impostaDatiPagamento(@Valid @RequestBody DatiPagamentoDto dto){
         teamService.impostaDatiPagamento(utenteCorrente.get(), dto);
     }
 }

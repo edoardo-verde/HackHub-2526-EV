@@ -28,7 +28,7 @@ public class SottomissioneController {
         return SottomissioneDto.da(sottomissioneService.invia(idHackathon, utenteCorrente.get(), dto));
     }
 
-    @PostMapping
+    @PutMapping
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void aggiorna(@PathVariable Long idHackathon, @Valid @RequestBody NuovaSottomissioneDto dto){
         sottomissioneService.aggiorna(idHackathon, utenteCorrente.get(), dto);

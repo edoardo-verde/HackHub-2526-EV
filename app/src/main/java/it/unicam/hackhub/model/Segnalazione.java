@@ -7,7 +7,6 @@ import it.unicam.hackhub.model.stato.StatoSegnalazione;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
-import java.util.NoSuchElementException;
 
 /**
  * Rappresenta una segnalazione effettuata da un mentore nei confronti di un {@link Team}
