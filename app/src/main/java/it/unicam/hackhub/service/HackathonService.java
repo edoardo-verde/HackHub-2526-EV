@@ -48,8 +48,7 @@ public class HackathonService{
 
     public Pagamento proclamaVincitore(long idHackathon, Utente richiedente, long idTeam) {
         Hackathon h = getHackathon(idHackathon);
-        h.proclamaTeamVincitore(
-                teams.findById(idTeam).orElseThrow(() -> new NoSuchElementException("Team non trovato.")), richiedente);
+        h.proclamaTeamVincitore(teams.trova(idTeam), richiedente);
         return pagamentoService.erogaPremio(h);
     }
 

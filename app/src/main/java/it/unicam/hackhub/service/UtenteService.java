@@ -1,6 +1,7 @@
 package it.unicam.hackhub.service;
 
 import it.unicam.hackhub.dto.NuovoUtenteDto;
+import it.unicam.hackhub.exceptions.AccessoNegatoException;
 import it.unicam.hackhub.model.Utente;
 import it.unicam.hackhub.repository.UtenteRepository;
 import org.springframework.stereotype.Service;
@@ -28,5 +29,14 @@ public class UtenteService {
 
     public void cambiaPassword(Utente utente, String vecchiaPsw, String NuovaPsw) {
         utente.cambiaPassword(vecchiaPsw, NuovaPsw);
+    }
+
+    @Transactional(readOnly = true)
+    public Utente login(String username, String password){
+        Utente utente = utenteRepository.findByUsername(username)
+                .orElseThrow(() -> new AccessoNegatoException("Credenziali non valide."));
+        if (!utente.verificaPassword(password))
+            throw new AccessoNegatoException("Credenziali non valide.");
+        return utente;
     }
 }

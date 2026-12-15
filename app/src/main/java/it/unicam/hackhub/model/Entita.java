@@ -19,9 +19,10 @@ public abstract class Entita {
 
     @Override
     public boolean equals(Object o) {
+        if(this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Entita entita = (Entita) o;
-        return Objects.equals(id, entita.id);
+        return id != null && id.equals(entita.id);
     }
 
     @Override

@@ -50,6 +50,10 @@ public class Utente extends Entita{
         this.password = nuova;
     }
 
+    public boolean verificaPassword(String password){
+        return this.password.equals(password);
+    }
+
     public Team getTeam() {
         if(team == null)
             throw new IllegalStateException("L'utente non fa parte di alcun team.");

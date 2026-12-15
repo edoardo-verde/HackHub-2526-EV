@@ -29,11 +29,11 @@ public class InvitoService{
     };
 
     public void accettaInvito(Long idInvito, Utente richiedente) {
-        invitoRepository.getById(idInvito).accettaInvito(richiedente);
+        invitoRepository.trova(idInvito).accettaInvito(richiedente);
     };
 
     public void rifiutaInvito(Long idInvito, Utente richiedente) {
-        invitoRepository.getById(idInvito).rifiutaInvito(richiedente);
+        invitoRepository.trova(idInvito).rifiutaInvito(richiedente);
     };
 
     @Transactional(readOnly = true)
