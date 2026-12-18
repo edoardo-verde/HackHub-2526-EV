@@ -6,3 +6,7 @@ build
 
 #Ignora il database locale
 data/
+
+#ignora i backup automatici e i file di blocco di visual paradigm
+*.vpp.bak*
+*.vpp.lck

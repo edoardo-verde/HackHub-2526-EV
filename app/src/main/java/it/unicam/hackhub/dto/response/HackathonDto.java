@@ -33,7 +33,7 @@ public record HackathonDto(Long id, String nome, String luogo, String stato,
                            LocalDate dataInizio, LocalDate dataFine,
                            BigDecimal premio, int dimensioneMaxTeam,
                            String organizzatore, String giudice,
-                           List<String> mentori, List<String> teamIscritti, String vincitore) {
+                           List<String> mentori, List<String> teamIscritti, String vincitore, String regolamento) {
 
     /**
      * Crea una nuova istanza di {@link HackathonDto} a partire dall'entità di dominio {@link Hackathon}.
@@ -48,7 +48,7 @@ public record HackathonDto(Long id, String nome, String luogo, String stato,
                 h.getOrganizzatore().getUsername(), h.getGiudice().getUsername(),
                 h.getMentori().stream().map(Utente::getUsername).sorted().toList(),
                 h.getElencoTeam().stream().map(Team::getNome).sorted().toList(),
-                h.getTeamVincitore() == null ? null : h.getTeamVincitore().getNome());
+                h.getTeamVincitore() == null ? null : h.getTeamVincitore().getNome(), h.getRegolamento());
     }
 }
 

@@ -173,7 +173,8 @@ public class HackathonService{
                 .setPremioInDenaro(dto.premioInDenaro())
                 .setDimensioneMaxTeam(dto.dimensioneMaxTeam())
                 .setGiudice(trovaUtente(dto.usernameGiudice()))
-                .setOrganizzatore(organizzatore);
+                .setOrganizzatore(organizzatore)
+                .setRegolamento(dto.regolamento());
 
         for(String username : dto.usernameMentori()){
             builder.addMentore(trovaUtente(username));

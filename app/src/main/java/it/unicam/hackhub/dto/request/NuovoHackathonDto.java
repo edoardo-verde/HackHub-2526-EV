@@ -31,6 +31,7 @@ public record NuovoHackathonDto(
         @NotNull @Positive @Digits(integer = 9, fraction = 2) BigDecimal premioInDenaro,
         @Positive int dimensioneMaxTeam,
         @NotBlank String usernameGiudice,
-        @NotEmpty List<String> usernameMentori
+        @NotEmpty List<String> usernameMentori,
+        @NotBlank @Size(max = 5000) String regolamento
 ) {}
 

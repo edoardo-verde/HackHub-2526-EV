@@ -63,6 +63,9 @@ public class Hackathon extends Entita {
     @ManyToOne
     @JoinColumn(name = "team_vincitore_id")
     private Team teamVincitore;
+
+    @Column(nullable = false, length = 5000)
+    private String regolamento;
     /**
      * Costruttore protetto senza argomenti richiesto da JPA.
      */
@@ -82,10 +85,11 @@ public class Hackathon extends Entita {
      * @param giudice              l'utente designato come giudice dell'evento
      * @param organizzatore        l'utente responsabile dell'organizzazione dell'evento
      * @param mentori              l'insieme iniziale dei mentori assegnati all'hackathon
+     * @param regolamento          il regolamento dell'hackathon
      */
     protected Hackathon(String nome, String luogo, LocalDate inizioIscrizioni, LocalDate scadenzaIscrizioni, LocalDate dataInizio,
                         LocalDate dataFine, BigDecimal premioInDenaro, int dimensioneMaxTeam, Utente giudice,
-                        Utente organizzatore, Set<Utente> mentori)
+                        Utente organizzatore, Set<Utente> mentori, String regolamento)
     {
         this.stato = new StatoHackathonIscrizione();
         this.nome = nome;
@@ -99,6 +103,7 @@ public class Hackathon extends Entita {
         this.giudice = giudice;
         this.organizzatore = organizzatore;
         this.mentori.addAll(mentori);
+        this.regolamento = regolamento;
     }
 
     /**
@@ -461,5 +466,14 @@ public class Hackathon extends Entita {
     public void verificaMentore(Utente mentore){
         if(!mentori.contains(mentore))
             throw new AccessoNegatoException("Non risulti essere mentore di questo hackathon");
+    }
+
+    /**
+     * restituisce il regolamento dell'hackathon.
+     *
+     * @return il regolamento di questo hackathon.
+     */
+    public String getRegolamento(){
+        return regolamento;
     }
 }

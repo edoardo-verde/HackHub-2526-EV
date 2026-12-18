@@ -19,6 +19,7 @@ public class HackathonBuilder {
     private int dimensioneMaxTeam;
     private Utente giudice, organizzatore;
     private Set<Utente> mentori;
+    private String regolamento;
 
     /**
      * Inizializza un nuovo builder con un insieme vuoto di mentori.
@@ -149,6 +150,17 @@ public class HackathonBuilder {
     }
 
     /**
+     * Imposta il regolamento dell'hackathon.
+     *
+     * @param regolamento il regolamento da impostare
+     * @return l'istanza corrente del builder
+     */
+    public HackathonBuilder setRegolamento(String regolamento){
+        this.regolamento = regolamento;
+        return this;
+    }
+
+    /**
      * Valida i parametri configurati e crea una nuova istanza di {@link Hackathon}.
      *
      * @return una nuova istanza valida di {@link Hackathon}
@@ -160,7 +172,7 @@ public class HackathonBuilder {
         valida();
         return new Hackathon(
                 nome, luogo, inizioIscrizioni, scadenzaIscrizioni, dataInizio, dataFine, premioInDenaro,
-                dimensioneMaxTeam, giudice, organizzatore, mentori);
+                dimensioneMaxTeam, giudice, organizzatore, mentori, regolamento);
     }
 
     private void valida() {
@@ -180,6 +192,7 @@ public class HackathonBuilder {
         richiedi(organizzatore == null, "Organizzatore obbligatorio.");
         richiedi(mentori.contains(giudice), "Il giudice non può essere un mentore.");
         richiedi(mentori.isEmpty(), "Obbligatorio assegnare almeno un mentore.");
+        richiedi(regolamento == null || regolamento.isBlank(), "Regolamento obbligatorio.");
     }
 
     private void richiedi(boolean condizione, String messaggio) {
