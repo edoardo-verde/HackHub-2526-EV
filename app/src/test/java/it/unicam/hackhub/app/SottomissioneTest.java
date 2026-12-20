@@ -2,45 +2,41 @@ package it.unicam.hackhub.app;
 
 import it.unicam.hackhub.dto.request.NuovaSottomissioneDto;
 import it.unicam.hackhub.model.Sottomissione;
-import it.unicam.hackhub.model.Team;
-import it.unicam.hackhub.model.Utente;
-import it.unicam.hackhub.repository.HackathonRepository;
 import it.unicam.hackhub.service.SottomissioneService;
 import org.junit.Before;
 import org.junit.Test;
 
+import static org.junit.Assert.assertThrows;
+
 public class SottomissioneTest extends BaseTest {
 
-    private Sottomissione sottomissione;
     private SottomissioneService sottomissioneService;
-    //private SottomissioneRepository sottomissioneRepository;
 
     @Before public void setUpAttributi() {
-        sottomissione = new Sottomissione("SottomissioneTest1", new Team("TeamTest", getUtenteDalSet(1)), "1234");
-        //sottomissioneRepository = new SottomissioneRepository();
         sottomissioneService = new SottomissioneService(hackathonRepository);
     }
 
     @Test public void testaSottomissione() {
-        new Sottomissione("SottomissioneTest2", team, "1234");
+        new Sottomissione("SottomissioneTest2", team, "https://github.com/hackhub/demo");
     }
 
-    /*@Test public void testaInvioSottomissione() {
-        sottomissioneService.invia(
-                new Utente("Edoardo Riccardi", "edoricca", "mail@posta.it", "password"),
-                new NuovaSottomissioneDto("Sottomissione1", "1234"));
-    }*/
+    @Test public void testaInvioSottomissione() {
+        NuovaSottomissioneDto dto = new NuovaSottomissioneDto("Sottomissione1", "https://github.com/hackhub/demo");
+
+        //utente senza team:
+        assertThrows(Exception.class, () -> sottomissioneService.invia(1L, getUtenteDalSet(3), dto)).printStackTrace();
+
+        //team non iscritto ad alcun hackathon:
+        assertThrows(Exception.class, () -> sottomissioneService.invia(1L, getUtenteDalSet(0), dto)).printStackTrace();
+    }
 
     @Test public void testaAggiornamentoSottomissione() {
-        sottomissioneService.aggiorna(
-                (long) 1,
-                new Utente("Edoardo Riccardi", "edoricca", "mail@posta.it", "password"),
-                new NuovaSottomissioneDto("Sottomissione1", "1234"));
-    }
+        NuovaSottomissioneDto dto = new NuovaSottomissioneDto("Sottomissione1", "https://github.com/hackhub/demo");
 
-    @Test public void testaGetSottomissioneHackathon() {
-        /*sottomissioneService.getSottomissioniByHackathon(
-                (long) 1,
-                new Utente("Giuseppe Bianchi", "giubianchi", "mail.ids@hackhub.org", "paword"));*/
+        //id hackathon inesistente:
+        assertThrows(Exception.class, () -> sottomissioneService.aggiorna(999L, getUtenteDalSet(0), dto)).printStackTrace();
+
+        //utente senza team su hackathon esistente 1L:
+        assertThrows(Exception.class, () -> sottomissioneService.aggiorna(1L, getUtenteDalSet(3), dto)).printStackTrace();
     }
 }
